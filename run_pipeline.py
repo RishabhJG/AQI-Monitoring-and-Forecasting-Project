@@ -18,6 +18,7 @@ STEPS = [  # (script, arguments, is_download)
     ("02_preprocessing/build_daily_dataset.py", [], False),
     ("03_eda/eda.py", [], False),
     ("04_feature_engineering/build_features.py", [], False),
+    ("04_feature_engineering/build_timeseries_dataset.py", [], False),
     ("05_modeling/train_evaluate.py", [], False),
     ("05_modeling/realistic_weather_evaluation.py", [], False),
     ("07_ground_truth_validation/validate_ground_truth.py", [], False),
@@ -25,6 +26,8 @@ STEPS = [  # (script, arguments, is_download)
     ("08_calibrated_forecast/train_calibration.py", ["--latency", "0"], False),
     ("09_drivers_and_hotspots/hotspot_analysis.py", [], False),
     ("09_drivers_and_hotspots/driver_feature_tests.py", [], False),
+    ("10_trend_outlook/build_trend_outlook.py", [], False),       # 2027-28 monthly trend outlook
+    ("11_ground_survey/analyse_survey.py", [], False),          # household survey (team data)
     ("06_forecast/forecast_next_15_days.py", [], False),   # last: uses stage-1 + stage-2 models
 ]
 skip_dl = "--skip-download" in sys.argv

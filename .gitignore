@@ -1,0 +1,8 @@
+# secrets
+.env
+# python caches
+__pycache__/
+# local editor/preview config
+.claude/
+# raw household survey: contains surveyor (student) names; the anonymised copy is in 11_ground_survey/tables/
+my_datasets/air_pollution_survey_vasna_bhayli_2026-12.csv

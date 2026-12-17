@@ -1,0 +1,5 @@
+group,n,pct,p_value
+Within 100 m,84,60.7,0.0504
+100-500 m,136,62.5,0.0504
+More than 500 m,107,54.2,0.0504
+None nearby,45,40.0,0.0504

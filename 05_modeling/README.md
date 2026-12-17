@@ -115,3 +115,41 @@ Bhuvan also covers 2026, so the test is now run on **both** the validation set (
 - **Accuracy is about 84 %**, but **climatology also scores about 84 %**. Most days fall in the "Moderate" band (101–200), so accuracy alone is a weak test. The better measures are MAE/R², macro precision and recall, and the confusion matrices (`figures/aqi_confusion_matrices.png`).
 - **Macro precision is about 0.41.** The rare classes (Good: 20 days, Very Poor: 2 days in 4 years) are almost never predicted. Regression models pull extremes toward the mean, so peaks such as the 300+ AQI days in February and March 2026 are under-forecast. "Within ±1 category" accuracy is 99.4 %.
 - **Prediction intervals:** each horizon's 80 % interval comes from the 10th–90th percentiles of validation residuals (an empirical, conformal-style interval).
+
+## 8. Time-series models: SARIMAX and N-HiTS (`train_timeseries_models.py`)
+**Input:** the time-series export from `04_feature_engineering/output/timeseries/`. **Protocol:** the same as LightGBM.
+1. Tune on validation, with models fit on train only.
+2. Refit on train + valid.
+3. Test on 2026: one 15-day path per origin, scored on 2026 target days.
+
+There are two weather inputs:
+- **Observed:** ERA5, the same as `test_summary.csv`.
+- **NWP:** the archived real forecasts, leads 1–7.
+
+| Model | Setup | Chosen on validation |
+|---|---|---|
+| SARIMAX | ARMA errors + annual Fourier terms + 11 target-day weather variables, inputs standardized with train stats | AQI: order (2,0,2), K = 2; PM2.5: order (2,0,1), K = 3 |
+| N-HiTS (neuralforecast 3.4.1) | h = 15; past covariates = pollutants + observed weather; future covariates = weather + calendar; global train-stat scaling; mean of 3 seeds | AQI: input 30, 1000 steps, small (64-unit MLP, dropout 0.2); PM2.5: input 30, 300 steps, small |
+
+The full grid is in `results/ts_models/tuning.csv`.
+
+**Test 2026, MAE** (`results/ts_models/comparison_with_lightgbm.csv`):
+| Target | Model | Observed weather, mean h = 1–15 | R² | Category acc. | NWP weather, mean h = 1–7 |
+|---|---|---|---|---|---|
+| AQI | **LightGBM** | **17.18** | 0.735 | 83.7 % | **19.03** |
+| AQI | SARIMAX | 18.91 | 0.695 | 83.4 % | 19.60 |
+| AQI | N-HiTS | 23.34 | 0.559 | 79.2 % | 23.14 |
+| AQI | Climatology | 24.15 | 0.525 | 84.2 % | – |
+| PM2.5 | LightGBM | 8.11 | 0.527 | 75.6 % | 8.50 |
+| PM2.5 | **SARIMAX** | 8.12 | **0.560** | **77.3 %** | **7.99** |
+| PM2.5 | N-HiTS | 9.94 | 0.217 | 71.8 % | 9.91 |
+| PM2.5 | Climatology | 9.10 | 0.415 | 75.5 % | – |
+
+**Reading:**
+- **AQI:** LightGBM is still the best. SARIMAX is close at day 1 (15.1 vs 14.9) and falls behind at longer leads (h = 15: 19.7 vs 17.8).
+- **PM2.5:** SARIMAX ties LightGBM with observed weather and beats it with real forecasts (7.99 vs 8.50 over h = 1–7). It's a candidate stage-1 PM2.5 model.
+- **N-HiTS:** worse than both on both targets. For PM2.5 it's worse than climatology. Its seeds spread 23.7–24.4 (AQI). Its score barely changes between observed and NWP weather, so it makes little use of the weather inputs. One series of about 1,250 days is little data for a neural model.
+
+**Scaling bug found and fixed:** neuralforecast's per-window `scaler_type="robust"` divided festival flags (0 across a whole window) and slow Fourier terms by near-zero ranges. Validation MAE was 33.5. Replacing it with global train-stat standardization gave 20.7.
+
+**Needs:** `neuralforecast` (PyTorch, CPU build) for N-HiTS. Runtime is about 25 min on CPU, mostly SARIMAX re-filtering at every origin. The script isn't part of `run_pipeline.py`. Models are saved in `models_ts/`, and the log in `ts_models_run_log.txt`.

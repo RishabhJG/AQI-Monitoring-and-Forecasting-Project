@@ -1,0 +1,25 @@
+target,model,setting,val_MAE
+aqi,SARIMAX,"order=(1, 0, 0), K=2",16.068
+aqi,SARIMAX,"order=(1, 0, 0), K=3",16.113
+aqi,SARIMAX,"order=(1, 0, 1), K=2",16.143
+aqi,SARIMAX,"order=(1, 0, 1), K=3",16.149
+aqi,SARIMAX,"order=(2, 0, 1), K=2",16.179
+aqi,SARIMAX,"order=(2, 0, 1), K=3",16.123
+aqi,SARIMAX,"order=(2, 0, 2), K=2",16.063
+aqi,SARIMAX,"order=(2, 0, 2), K=3",16.118
+aqi,N-HiTS,"input_size=30, max_steps=300, size=default",20.697
+aqi,N-HiTS,"input_size=30, max_steps=300, size=small",20.001
+aqi,N-HiTS,"input_size=60, max_steps=300, size=small",20.21
+aqi,N-HiTS,"input_size=30, max_steps=1000, size=small",19.929
+pm2_5,SARIMAX,"order=(1, 0, 0), K=2",10.304
+pm2_5,SARIMAX,"order=(1, 0, 0), K=3",10.16
+pm2_5,SARIMAX,"order=(1, 0, 1), K=2",10.378
+pm2_5,SARIMAX,"order=(1, 0, 1), K=3",10.213
+pm2_5,SARIMAX,"order=(2, 0, 1), K=2",10.303
+pm2_5,SARIMAX,"order=(2, 0, 1), K=3",10.131
+pm2_5,SARIMAX,"order=(2, 0, 2), K=2",10.295
+pm2_5,SARIMAX,"order=(2, 0, 2), K=3",10.14
+pm2_5,N-HiTS,"input_size=30, max_steps=300, size=default",11.674
+pm2_5,N-HiTS,"input_size=30, max_steps=300, size=small",11.03
+pm2_5,N-HiTS,"input_size=60, max_steps=300, size=small",11.377
+pm2_5,N-HiTS,"input_size=30, max_steps=1000, size=small",11.281

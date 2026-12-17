@@ -1,0 +1,25 @@
+month,ground_aqi_2026,aqi_expected,aqi_low,aqi_high,ground_pm2_5_2026,pm2_5_low,pm2_5_high,year_to_year_variation_pct,note,category_expected,category_high
+2027-01,,,,,,,,10.8,no 2026 ground baseline (1 days measured),,
+2027-02,153.5,153.5,115.3,191.7,72.9,54.8,91.1,24.9,,Moderate,Moderate
+2027-03,106.8,106.8,92.4,121.3,49.5,42.8,56.2,13.6,,Moderate,Moderate
+2027-04,111.9,111.9,103.1,120.8,51.9,47.8,56.1,7.9,,Moderate,Moderate
+2027-05,99.0,99.0,88.1,109.8,43.4,38.7,48.2,11.0,,Satisfactory,Moderate
+2027-06,87.6,87.6,71.6,103.7,32.1,26.2,37.9,18.3,,Satisfactory,Moderate
+2027-07,94.5,94.5,83.3,105.6,28.8,25.4,32.2,11.8,,Satisfactory,Moderate
+2027-08,79.0,79.0,68.2,89.7,27.2,23.5,31.0,13.6,,Satisfactory,Satisfactory
+2027-09,87.3,87.3,74.7,100.0,27.7,23.7,31.7,14.5,,Satisfactory,Satisfactory
+2027-10,110.8,110.8,105.1,116.5,52.1,49.4,54.8,5.2,,Moderate,Moderate
+2027-11,131.2,131.2,116.4,146.1,62.0,55.0,69.0,11.3,,Moderate,Moderate
+2027-12,123.6,123.6,104.0,143.1,66.7,56.1,77.3,15.9,,Moderate,Moderate
+2028-01,,,,,,,,10.8,no 2026 ground baseline (1 days measured),,
+2028-02,153.5,153.5,115.3,191.7,72.9,54.8,91.1,24.9,,Moderate,Moderate
+2028-03,106.8,106.8,92.4,121.3,49.5,42.8,56.2,13.6,,Moderate,Moderate
+2028-04,111.9,111.9,103.1,120.8,51.9,47.8,56.1,7.9,,Moderate,Moderate
+2028-05,99.0,99.0,88.1,109.8,43.4,38.7,48.2,11.0,,Satisfactory,Moderate
+2028-06,87.6,87.6,71.6,103.7,32.1,26.2,37.9,18.3,,Satisfactory,Moderate
+2028-07,94.5,94.5,83.3,105.6,28.8,25.4,32.2,11.8,,Satisfactory,Moderate
+2028-08,79.0,79.0,68.2,89.7,27.2,23.5,31.0,13.6,,Satisfactory,Satisfactory
+2028-09,87.3,87.3,74.7,100.0,27.7,23.7,31.7,14.5,,Satisfactory,Satisfactory
+2028-10,110.8,110.8,105.1,116.5,52.1,49.4,54.8,5.2,,Moderate,Moderate
+2028-11,131.2,131.2,116.4,146.1,62.0,55.0,69.0,11.3,,Moderate,Moderate
+2028-12,123.6,123.6,104.0,143.1,66.7,56.1,77.3,15.9,,Moderate,Moderate

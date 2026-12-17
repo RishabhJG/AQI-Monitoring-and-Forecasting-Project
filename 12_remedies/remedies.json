@@ -1,0 +1,53 @@
+{
+  "title": "Remedies and precautions for Vasna–Bhayli, Vadodara",
+  "basis": "Built from this project's evidence: CPCB Bapunagar ground data 2026, the 15-day forecast, the 2027–28 trend outlook (phase 10), the household survey of 372 homes (phase 11) and the driver evidence (phase 9). Health guidance is general information, not medical advice.",
+  "headline": [
+    "Air in Vasna–Bhayli is mostly Moderate (AQI 100–200) from October to April and Satisfactory in the monsoon. Expect the same pattern in 2027–28: no tested trend says it will get better on its own.",
+    "The two local causes that residents, the CPCB station and the construction records all point to are construction and road dust, and vehicle exhaust.",
+    "Most households are exposed and unprotected: dust is noticed daily in 50 % of homes, 57 % report breathing-related symptoms, 32 % take no protective step, and only 4 % check the AQI regularly."
+  ],
+  "precautions_by_category": [
+    {"category": "Good", "range": "0–50", "advice": "No special care needed. Good days to air out the house."},
+    {"category": "Satisfactory", "range": "51–100", "advice": "Fine for almost everyone. People with asthma or very sensitive lungs may notice minor discomfort; keep usual medicines at hand."},
+    {"category": "Moderate", "range": "101–200", "advice": "Usual for Vadodara from October to April. People with asthma, lung or heart disease, children and older adults should cut long or hard outdoor exercise near busy roads, especially 7–9 am and 8–10 pm. Keep windows shut during these hours."},
+    {"category": "Poor", "range": "201–300", "advice": "Most people may feel breathing discomfort with long exposure. Move exercise indoors, wear a well-fitted N95/FFP2 mask outdoors, keep windows closed, run a HEPA air purifier if you have one. Sensitive groups should stay indoors as much as possible."},
+    {"category": "Very Poor", "range": "301–400", "advice": "Avoid outdoor activity; postpone outdoor school and sports events. Use N95 masks for any time outside. Anyone with asthma, COPD or heart disease should follow their doctor's action plan and seek care if symptoms worsen."},
+    {"category": "Severe", "range": "401–500", "advice": "Affects healthy people too. Stay indoors with windows closed and a purifier running; go out only when necessary, with an N95 mask. Seek medical help for chest pain, severe breathlessness or wheezing."}
+  ],
+  "household_precautions": [
+    {"title": "Check the AQI before you plan the day", "text": "Use this dashboard's 15-day forecast or the CPCB 'Sameer' app. 39 % of surveyed households have never heard of the AQI; knowing the day's category is the first step to everything else.", "evidence": "Survey: 39 % never heard of AQI, 4 % check regularly."},
+    {"title": "Time your windows and walks", "text": "Pollution peaks at 7–9 am and 8–10 pm, when traffic is heavy and the air near the ground is still. Air out the house in the early afternoon instead, and walk or exercise away from main roads.", "evidence": "CPCB Bapunagar hourly profile; 36 % of residents notice the worst air in the evening."},
+    {"title": "Wear the right mask, the right way", "text": "Cloth and surgical masks stop little fine dust. A well-fitted N95/FFP2 mask works for PM2.5 and PM10. Wear it on Poor days, near construction sites and in traffic.", "evidence": "Survey: 38 % use masks; type not known."},
+    {"title": "Keep dust out of the house", "text": "Clean floors and sills with a damp cloth or mop instead of dry sweeping, which throws fine dust back into the air. Put a doormat at the entrance and keep windows facing a construction site closed on dry, windy days.", "evidence": "Dust settles again on the same day in 40 % of homes; daily dust is far more common within 100 m of a site (66 % vs 38 %)."},
+    {"title": "Protect the people at risk", "text": "Children, older adults, pregnant women and anyone with asthma, COPD or heart disease feel bad air first. Keep their inhalers and medicines ready, and give them the room farthest from the road. On Poor days, a HEPA purifier sized for that room helps.", "evidence": "57 % of households report cough, wheezing or throat irritation; symptoms are more common within 500 m of a main road (56–64 % vs 25–40 %)."},
+    {"title": "Plan around Diwali and the dry months", "text": "Diwali is the biggest single spike: CPCB measured ground PM2.5 about twice the normal level in 2026. Keep windows closed on Diwali night and the day after, and prefer community or green-cracker celebrations. Expect the worst months to be February and October–December.", "evidence": "84 % of residents name Diwali; 2027–28 outlook from phase 10."}
+  ],
+  "remedies_by_source": [
+    {"source": "Construction dust", "priority": "High",
+     "evidence": "Bhayli is Vadodara's #1 GujRERA hotspot (60 of 770 projects in your file; PIN 391410 is #1). PM10 is about 2.1× PM2.5 (coarse dust). Homes within 100 m of a site report daily dust 66 % of the time vs 38 % with none nearby. 34 % of residents chose 'cover construction sites' as the most useful action.",
+     "actions": ["Cover and screen every site: barricades of adequate height, green nets on buildings under construction, covered stockpiles of sand and cement.", "Water sprinkling or fog guns on dry, windy days, especially February–May and October–November.", "Wheel-washing at site exits and covered trucks for sand, soil and debris.", "Builders' associations and VMC: inspect the Bhayli cluster regularly and act on complaints; publish site-wise compliance.", "Housing societies: report uncovered sites near homes to VMC with photos."]},
+    {"source": "Road dust and traffic", "priority": "High",
+     "evidence": "CO sets the ground AQI on 55 % of days; pollution peaks at 7–9 am and 8–10 pm; new vehicle registrations stay at the 2026 high level; 73 % of residents see more traffic than 2–3 years ago and 73 % name vehicles as a source.",
+     "actions": ["Mechanical (vacuum) sweeping and water spraying of main roads such as Vasna–Bhayli Road and Bhayli canal road; pave or green the unpaved shoulders that throw up dust.", "Better signal timing and no-parking enforcement at congested junctions to cut idling.", "Car-pooling, school buses and better city-bus links for daily trips; switch to EVs where possible (EV share of new vehicles reached 8.8 % in 2026 and is still rising).", "Regular PUC checks; repair visibly smoky vehicles."]},
+    {"source": "Garbage and open burning", "priority": "Medium",
+     "evidence": "23 % of residents see garbage burning daily or often. Satellite fire products can't detect small local burning, so this comes from residents, not instruments.",
+     "actions": ["Reliable door-to-door waste collection, including dry leaves and construction debris, so nothing is left to burn.", "Report burning to VMC; societies can appoint a volunteer to follow up.", "Compost garden waste instead of burning it."]},
+    {"source": "Festivals", "priority": "Seasonal",
+     "evidence": "Diwali roughly doubled ground PM2.5 in 2026; 84 % of residents notice it; Holi, Uttarayan and New Year are named by about 20 % each.",
+     "actions": ["Community celebrations in open grounds instead of crackers in every lane; green crackers only, within permitted hours.", "Issue a forecast-based alert from this dashboard 2–3 days before Diwali."]},
+    {"source": "Green cover", "priority": "Supporting",
+     "evidence": "Built-up land in the Vadodara area rose from 24.6 % (2017) to 31.6 % (2026). Households with no greenery rated the air bad more often (57 % vs 40 %), though not significantly. 34 % chose planting trees as the most useful action.",
+     "actions": ["Dense green belts of local, dust-tolerant species along main roads and around construction clusters, where they also trap dust.", "Keep open soil covered with grass or ground cover so it doesn't turn into dust.", "Societies: plant along compound walls facing roads and sites."]},
+    {"source": "Awareness", "priority": "Supporting",
+     "evidence": "63 % have never heard of PM2.5 and 32 % take no protective step.",
+     "actions": ["School and society sessions on reading the AQI and choosing the right mask.", "Display the daily forecast category at society gates or in WhatsApp groups.", "Use this dashboard's assistant to answer residents' questions in plain language."]}
+  ],
+  "who_does_what": [
+    {"who": "Residents", "what": "Check the AQI, time windows and walks, use N95 masks on Poor days, damp-clean, protect vulnerable family members, report burning and uncovered sites."},
+    {"who": "Housing societies / RWAs", "what": "Share the daily forecast, plant along boundary walls, keep common areas paved or green, follow up complaints with VMC."},
+    {"who": "Builders", "what": "Barricades, green nets, covered material, sprinkling, wheel-wash, covered trucks; extra care on dry, windy days."},
+    {"who": "VMC", "what": "Road sweeping and spraying, shoulder paving, waste collection, enforcement against burning and uncovered sites, green belts, traffic management."},
+    {"who": "Schools", "what": "Move sports indoors on Poor days, teach AQI basics, run school buses."}
+  ],
+  "seasonal_calendar_note": "From the 2027–28 outlook: the highest-risk months are February, March–April and October–December (Moderate, with Poor days possible); June–September is the cleanest period (mostly Satisfactory). Dust control is most important in the dry months; Diwali needs a separate alert."
+}

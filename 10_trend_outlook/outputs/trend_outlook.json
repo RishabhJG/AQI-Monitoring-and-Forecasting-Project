@@ -1,0 +1,9377 @@
+{
+ "generated": "2026-12-16",
+ "horizon": [
+  "2027-01",
+  "2028-12"
+ ],
+ "method": "Monthly OLS: level + month-of-year + linear slope (HAC errors). The slope is used only if p < 0.05 and it beats the seasonal-naive baseline (latest 12 months repeated) in a 2025-26 backtest; otherwise the latest year is repeated. 80 % ranges.",
+ "summary": [
+  {
+   "series": "cams_aqi",
+   "group": "pollution",
+   "label": "CAMS AQI (model scale, ozone-led)",
+   "unit": "AQI",
+   "start": "2022-08",
+   "end": "2026-12",
+   "months": 53,
+   "slope_per_year": 4.0406,
+   "slope_pct_per_year": 3.05,
+   "p_value": 0.0013,
+   "backtest_mae_trend": 12.4817,
+   "backtest_mae_flat": 10.839,
+   "projection": "flat (latest year repeated)",
+   "mean_2026": 139.269,
+   "mean_2027": 139.269,
+   "mean_2028": 139.269,
+   "direction": "long-term rise, not projected (failed 2025-26 test)"
+  },
+  {
+   "series": "cams_pm2_5",
+   "group": "pollution",
+   "label": "CAMS PM2.5 (model scale)",
+   "unit": "µg/m³",
+   "start": "2022-08",
+   "end": "2026-12",
+   "months": 53,
+   "slope_per_year": -0.3772,
+   "slope_pct_per_year": -1.17,
+   "p_value": 0.5323,
+   "backtest_mae_trend": 6.0835,
+   "backtest_mae_flat": 4.0225,
+   "projection": "flat (latest year repeated)",
+   "mean_2026": 32.816,
+   "mean_2027": 32.816,
+   "mean_2028": 32.816,
+   "direction": "no clear trend"
+  },
+  {
+   "series": "merra2_aod",
+   "group": "pollution",
+   "label": "Aerosol optical depth (MERRA-2)",
+   "unit": "AOD",
+   "start": "2017-01",
+   "end": "2026-09",
+   "months": 117,
+   "slope_per_year": 0.0095,
+   "slope_pct_per_year": 1.63,
+   "p_value": 0.0117,
+   "backtest_mae_trend": 0.1326,
+   "backtest_mae_flat": 0.1335,
+   "projection": "trend",
+   "mean_2026": 0.63,
+   "mean_2027": 0.635,
+   "mean_2028": 0.645,
+   "direction": "rising"
+  },
+  {
+   "series": "s5p_no2",
+   "group": "pollution",
+   "label": "NO₂ column, traffic/combustion (Sentinel-5P)",
+   "unit": "µmol/m²",
+   "start": "2018-07",
+   "end": "2026-11",
+   "months": 101,
+   "slope_per_year": 0.6163,
+   "slope_pct_per_year": 1.22,
+   "p_value": 0.1278,
+   "backtest_mae_trend": 7.8894,
+   "backtest_mae_flat": 6.1281,
+   "projection": "flat (latest year repeated)",
+   "mean_2026": 50.359,
+   "mean_2027": 51.282,
+   "mean_2028": 51.282,
+   "direction": "no clear trend"
+  },
+  {
+   "series": "ahmedabad_aqi",
+   "group": "regional",
+   "label": "Ahmedabad CPCB bulletin AQI (regional reference)",
+   "unit": "AQI",
+   "start": "2017-01",
+   "end": "2026-10",
+   "months": 111,
+   "slope_per_year": -6.825,
+   "slope_pct_per_year": -5.38,
+   "p_value": 0.0,
+   "backtest_mae_trend": 18.7321,
+   "backtest_mae_flat": 11.8599,
+   "projection": "flat (latest year repeated)",
+   "mean_2026": 107.6,
+   "mean_2027": 113.609,
+   "mean_2028": 113.609,
+   "direction": "long-term fall, not projected (failed 2025-26 test)"
+  },
+  {
+   "series": "veh_regs",
+   "group": "driver",
+   "label": "New vehicle registrations, Vadodara RTO",
+   "unit": "per month",
+   "start": "2017-01",
+   "end": "2026-09",
+   "months": 117,
+   "slope_per_year": 330.3612,
+   "slope_pct_per_year": 3.31,
+   "p_value": 0.0235,
+   "backtest_mae_trend": 2632.4721,
+   "backtest_mae_flat": 2593.0,
+   "projection": "flat (latest year repeated)",
+   "mean_2026": 12300.222,
+   "mean_2027": 13636.417,
+   "mean_2028": 13636.417,
+   "direction": "long-term rise, not projected (failed 2025-26 test)"
+  },
+  {
+   "series": "veh_ev",
+   "group": "driver",
+   "label": "New electric vehicles, Vadodara RTO",
+   "unit": "per month",
+   "start": "2017-01",
+   "end": "2026-09",
+   "months": 117,
+   "slope_per_year": 116.26,
+   "slope_pct_per_year": 35.18,
+   "p_value": 0.0,
+   "backtest_mae_trend": 199.5233,
+   "backtest_mae_flat": 322.381,
+   "projection": "trend",
+   "mean_2026": 1078.556,
+   "mean_2027": 991.211,
+   "mean_2028": 1107.657,
+   "direction": "rising"
+  },
+  {
+   "series": "rera_active",
+   "group": "driver",
+   "label": "Active GujRERA construction projects, Vadodara",
+   "unit": "projects",
+   "start": "2017-01",
+   "end": "2026-12",
+   "months": 120,
+   "slope_per_year": 51.6509,
+   "slope_pct_per_year": 4.29,
+   "p_value": 0.0,
+   "backtest_mae_trend": 274.419,
+   "backtest_mae_flat": 111.75,
+   "projection": "flat (latest year repeated)",
+   "mean_2026": 1234.417,
+   "mean_2027": 1234.417,
+   "mean_2028": 1234.417,
+   "direction": "long-term rise, not projected (failed 2025-26 test)"
+  },
+  {
+   "series": "rera_bhayli",
+   "group": "driver",
+   "label": "Active GujRERA projects in Bhayli (PIN 391410)",
+   "unit": "projects",
+   "start": "2017-01",
+   "end": "2026-12",
+   "months": 120,
+   "slope_per_year": -3.3037,
+   "slope_pct_per_year": -3.87,
+   "p_value": 0.0092,
+   "backtest_mae_trend": 32.2249,
+   "backtest_mae_flat": 21.5,
+   "projection": "flat (latest year repeated)",
+   "mean_2026": 89.417,
+   "mean_2027": 89.417,
+   "mean_2028": 89.417,
+   "direction": "long-term fall, not projected (failed 2025-26 test)"
+  },
+  {
+   "series": "built_share",
+   "group": "driver",
+   "label": "Built-up land share, Vadodara box",
+   "unit": "%",
+   "start": "2017-01",
+   "end": "2026-12",
+   "months": 120,
+   "slope_per_year": 0.7808,
+   "slope_pct_per_year": 2.76,
+   "p_value": 0.0,
+   "backtest_mae_trend": 1.7638,
+   "backtest_mae_flat": 0.92,
+   "projection": "flat (latest year repeated)",
+   "mean_2026": 31.6,
+   "mean_2027": 31.6,
+   "mean_2028": 31.6,
+   "direction": "long-term rise, not projected (failed 2025-26 test)"
+  },
+  {
+   "series": "tree_share",
+   "group": "driver",
+   "label": "Tree cover share, Vadodara box",
+   "unit": "%",
+   "start": "2017-01",
+   "end": "2026-12",
+   "months": 120,
+   "slope_per_year": 0.626,
+   "slope_pct_per_year": 4.77,
+   "p_value": 0.0001,
+   "backtest_mae_trend": 3.4797,
+   "backtest_mae_flat": 3.24,
+   "projection": "flat (latest year repeated)",
+   "mean_2026": 17.24,
+   "mean_2027": 17.24,
+   "mean_2028": 17.24,
+   "direction": "long-term rise, not projected (failed 2025-26 test)"
+  },
+  {
+   "series": "nightlight",
+   "group": "driver",
+   "label": "Night-time lights (VIIRS), urban activity",
+   "unit": "nW/cm²/sr",
+   "start": "2017-01",
+   "end": "2026-09",
+   "months": 117,
+   "slope_per_year": 0.5727,
+   "slope_pct_per_year": 6.6,
+   "p_value": 0.0,
+   "backtest_mae_trend": 1.4748,
+   "backtest_mae_flat": 1.6505,
+   "projection": "trend",
+   "mean_2026": 11.399,
+   "mean_2027": 11.919,
+   "mean_2028": 12.493,
+   "direction": "rising"
+  },
+  {
+   "series": "temp",
+   "group": "weather",
+   "label": "Mean temperature (ERA5)",
+   "unit": "°C",
+   "start": "2017-01",
+   "end": "2026-11",
+   "months": 119,
+   "slope_per_year": -0.0282,
+   "slope_pct_per_year": -0.1,
+   "p_value": 0.2968,
+   "backtest_mae_trend": 0.7967,
+   "backtest_mae_flat": 0.824,
+   "projection": "flat (latest year repeated)",
+   "mean_2026": 28.653,
+   "mean_2027": 28.047,
+   "mean_2028": 28.047,
+   "direction": "no clear trend"
+  },
+  {
+   "series": "rain",
+   "group": "weather",
+   "label": "Rainfall (ERA5)",
+   "unit": "mm/month",
+   "start": "2017-01",
+   "end": "2026-11",
+   "months": 119,
+   "slope_per_year": 3.8162,
+   "slope_pct_per_year": 4.45,
+   "p_value": 0.1205,
+   "backtest_mae_trend": 62.5164,
+   "backtest_mae_flat": 86.0739,
+   "projection": "flat (latest year repeated)",
+   "mean_2026": 82.364,
+   "mean_2027": 75.5,
+   "mean_2028": 75.5,
+   "direction": "no clear trend"
+  },
+  {
+   "series": "wind",
+   "group": "weather",
+   "label": "Mean wind speed (ERA5)",
+   "unit": "km/h",
+   "start": "2017-01",
+   "end": "2026-11",
+   "months": 119,
+   "slope_per_year": -0.0226,
+   "slope_pct_per_year": -0.24,
+   "p_value": 0.4247,
+   "backtest_mae_trend": 0.7659,
+   "backtest_mae_flat": 0.8416,
+   "projection": "flat (latest year repeated)",
+   "mean_2026": 10.008,
+   "mean_2027": 9.84,
+   "mean_2028": 9.84,
+   "direction": "no clear trend"
+  }
+ ],
+ "series": {
+  "cams_aqi": {
+   "history": [
+    {
+     "month": "2022-08",
+     "value": 78.1074
+    },
+    {
+     "month": "2022-09",
+     "value": 112.47
+    },
+    {
+     "month": "2022-10",
+     "value": 139.629
+    },
+    {
+     "month": "2022-11",
+     "value": 140.5933
+    },
+    {
+     "month": "2022-12",
+     "value": 118.7355
+    },
+    {
+     "month": "2023-01",
+     "value": 134.4645
+    },
+    {
+     "month": "2023-02",
+     "value": 127.4214
+    },
+    {
+     "month": "2023-03",
+     "value": 162.6097
+    },
+    {
+     "month": "2023-04",
+     "value": 163.0167
+    },
+    {
+     "month": "2023-05",
+     "value": 147.329
+    },
+    {
+     "month": "2023-06",
+     "value": 84.8533
+    },
+    {
+     "month": "2023-07",
+     "value": 70.4742
+    },
+    {
+     "month": "2023-08",
+     "value": 65.2806
+    },
+    {
+     "month": "2023-09",
+     "value": 104.0433
+    },
+    {
+     "month": "2023-10",
+     "value": 181.9258
+    },
+    {
+     "month": "2023-11",
+     "value": 141.4367
+    },
+    {
+     "month": "2023-12",
+     "value": 127.8387
+    },
+    {
+     "month": "2024-01",
+     "value": 136.2065
+    },
+    {
+     "month": "2024-02",
+     "value": 145.2966
+    },
+    {
+     "month": "2024-03",
+     "value": 183.3452
+    },
+    {
+     "month": "2024-04",
+     "value": 173.86
+    },
+    {
+     "month": "2024-05",
+     "value": 170.0
+    },
+    {
+     "month": "2024-06",
+     "value": 100.1633
+    },
+    {
+     "month": "2024-07",
+     "value": 70.6484
+    },
+    {
+     "month": "2024-08",
+     "value": 67.0613
+    },
+    {
+     "month": "2024-09",
+     "value": 101.63
+    },
+    {
+     "month": "2024-10",
+     "value": 160.2871
+    },
+    {
+     "month": "2024-11",
+     "value": 155.8333
+    },
+    {
+     "month": "2024-12",
+     "value": 157.2323
+    },
+    {
+     "month": "2025-01",
+     "value": 146.5677
+    },
+    {
+     "month": "2025-02",
+     "value": 153.15
+    },
+    {
+     "month": "2025-03",
+     "value": 191.6516
+    },
+    {
+     "month": "2025-04",
+     "value": 187.6867
+    },
+    {
+     "month": "2025-05",
+     "value": 152.2645
+    },
+    {
+     "month": "2025-06",
+     "value": 106.6
+    },
+    {
+     "month": "2025-07",
+     "value": 71.7258
+    },
+    {
+     "month": "2025-08",
+     "value": 75.7516
+    },
+    {
+     "month": "2025-09",
+     "value": 102.5967
+    },
+    {
+     "month": "2025-10",
+     "value": 137.5484
+    },
+    {
+     "month": "2025-11",
+     "value": 156.8133
+    },
+    {
+     "month": "2025-12",
+     "value": 136.9903
+    },
+    {
+     "month": "2026-01",
+     "value": 142.0452
+    },
+    {
+     "month": "2026-02",
+     "value": 175.5214
+    },
+    {
+     "month": "2026-03",
+     "value": 169.6677
+    },
+    {
+     "month": "2026-04",
+     "value": 174.75
+    },
+    {
+     "month": "2026-05",
+     "value": 141.2581
+    },
+    {
+     "month": "2026-06",
+     "value": 96.9567
+    },
+    {
+     "month": "2026-07",
+     "value": 77.6903
+    },
+    {
+     "month": "2026-08",
+     "value": 73.6903
+    },
+    {
+     "month": "2026-09",
+     "value": 113.1667
+    },
+    {
+     "month": "2026-10",
+     "value": 185.471
+    },
+    {
+     "month": "2026-11",
+     "value": 163.1367
+    },
+    {
+     "month": "2026-12",
+     "value": 157.8786
+    }
+   ],
+   "projection": [
+    {
+     "month": "2027-01",
+     "mean": 142.0452,
+     "low80": 124.3097,
+     "high80": 164.4166
+    },
+    {
+     "month": "2027-02",
+     "mean": 175.5214,
+     "low80": 157.7859,
+     "high80": 197.8929
+    },
+    {
+     "month": "2027-03",
+     "mean": 169.6677,
+     "low80": 151.9323,
+     "high80": 192.0392
+    },
+    {
+     "month": "2027-04",
+     "mean": 174.75,
+     "low80": 157.0145,
+     "high80": 197.1214
+    },
+    {
+     "month": "2027-05",
+     "mean": 141.2581,
+     "low80": 123.5226,
+     "high80": 163.6295
+    },
+    {
+     "month": "2027-06",
+     "mean": 96.9567,
+     "low80": 79.2212,
+     "high80": 119.3281
+    },
+    {
+     "month": "2027-07",
+     "mean": 77.6903,
+     "low80": 59.9548,
+     "high80": 100.0618
+    },
+    {
+     "month": "2027-08",
+     "mean": 73.6903,
+     "low80": 55.9548,
+     "high80": 96.0618
+    },
+    {
+     "month": "2027-09",
+     "mean": 113.1667,
+     "low80": 95.4312,
+     "high80": 135.5381
+    },
+    {
+     "month": "2027-10",
+     "mean": 185.471,
+     "low80": 167.7355,
+     "high80": 207.8424
+    },
+    {
+     "month": "2027-11",
+     "mean": 163.1367,
+     "low80": 145.4012,
+     "high80": 185.5081
+    },
+    {
+     "month": "2027-12",
+     "mean": 157.8786,
+     "low80": 140.1431,
+     "high80": 180.25
+    },
+    {
+     "month": "2028-01",
+     "mean": 142.0452,
+     "low80": 124.3097,
+     "high80": 164.4166
+    },
+    {
+     "month": "2028-02",
+     "mean": 175.5214,
+     "low80": 157.7859,
+     "high80": 197.8929
+    },
+    {
+     "month": "2028-03",
+     "mean": 169.6677,
+     "low80": 151.9323,
+     "high80": 192.0392
+    },
+    {
+     "month": "2028-04",
+     "mean": 174.75,
+     "low80": 157.0145,
+     "high80": 197.1214
+    },
+    {
+     "month": "2028-05",
+     "mean": 141.2581,
+     "low80": 123.5226,
+     "high80": 163.6295
+    },
+    {
+     "month": "2028-06",
+     "mean": 96.9567,
+     "low80": 79.2212,
+     "high80": 119.3281
+    },
+    {
+     "month": "2028-07",
+     "mean": 77.6903,
+     "low80": 59.9548,
+     "high80": 100.0618
+    },
+    {
+     "month": "2028-08",
+     "mean": 73.6903,
+     "low80": 55.9548,
+     "high80": 96.0618
+    },
+    {
+     "month": "2028-09",
+     "mean": 113.1667,
+     "low80": 95.4312,
+     "high80": 135.5381
+    },
+    {
+     "month": "2028-10",
+     "mean": 185.471,
+     "low80": 167.7355,
+     "high80": 207.8424
+    },
+    {
+     "month": "2028-11",
+     "mean": 163.1367,
+     "low80": 145.4012,
+     "high80": 185.5081
+    },
+    {
+     "month": "2028-12",
+     "mean": 157.8786,
+     "low80": 140.1431,
+     "high80": 180.25
+    }
+   ]
+  },
+  "cams_pm2_5": {
+   "history": [
+    {
+     "month": "2022-08",
+     "value": 19.7202
+    },
+    {
+     "month": "2022-09",
+     "value": 29.6417
+    },
+    {
+     "month": "2022-10",
+     "value": 42.3294
+    },
+    {
+     "month": "2022-11",
+     "value": 53.4993
+    },
+    {
+     "month": "2022-12",
+     "value": 49.9308
+    },
+    {
+     "month": "2023-01",
+     "value": 57.4267
+    },
+    {
+     "month": "2023-02",
+     "value": 40.2054
+    },
+    {
+     "month": "2023-03",
+     "value": 38.4609
+    },
+    {
+     "month": "2023-04",
+     "value": 29.3692
+    },
+    {
+     "month": "2023-05",
+     "value": 21.573
+    },
+    {
+     "month": "2023-06",
+     "value": 14.9079
+    },
+    {
+     "month": "2023-07",
+     "value": 15.052
+    },
+    {
+     "month": "2023-08",
+     "value": 15.7163
+    },
+    {
+     "month": "2023-09",
+     "value": 20.6386
+    },
+    {
+     "month": "2023-10",
+     "value": 41.3945
+    },
+    {
+     "month": "2023-11",
+     "value": 45.73
+    },
+    {
+     "month": "2023-12",
+     "value": 41.5921
+    },
+    {
+     "month": "2024-01",
+     "value": 44.6618
+    },
+    {
+     "month": "2024-02",
+     "value": 33.3057
+    },
+    {
+     "month": "2024-03",
+     "value": 29.827
+    },
+    {
+     "month": "2024-04",
+     "value": 25.8006
+    },
+    {
+     "month": "2024-05",
+     "value": 22.3558
+    },
+    {
+     "month": "2024-06",
+     "value": 18.9064
+    },
+    {
+     "month": "2024-07",
+     "value": 17.8024
+    },
+    {
+     "month": "2024-08",
+     "value": 15.1362
+    },
+    {
+     "month": "2024-09",
+     "value": 22.6119
+    },
+    {
+     "month": "2024-10",
+     "value": 38.0328
+    },
+    {
+     "month": "2024-11",
+     "value": 48.6736
+    },
+    {
+     "month": "2024-12",
+     "value": 51.5905
+    },
+    {
+     "month": "2025-01",
+     "value": 48.0333
+    },
+    {
+     "month": "2025-02",
+     "value": 34.9841
+    },
+    {
+     "month": "2025-03",
+     "value": 29.8488
+    },
+    {
+     "month": "2025-04",
+     "value": 25.7419
+    },
+    {
+     "month": "2025-05",
+     "value": 26.9001
+    },
+    {
+     "month": "2025-06",
+     "value": 22.1869
+    },
+    {
+     "month": "2025-07",
+     "value": 20.0952
+    },
+    {
+     "month": "2025-08",
+     "value": 17.97
+    },
+    {
+     "month": "2025-09",
+     "value": 22.5086
+    },
+    {
+     "month": "2025-10",
+     "value": 37.8161
+    },
+    {
+     "month": "2025-11",
+     "value": 53.2483
+    },
+    {
+     "month": "2025-12",
+     "value": 34.0293
+    },
+    {
+     "month": "2026-01",
+     "value": 51.0845
+    },
+    {
+     "month": "2026-02",
+     "value": 55.7345
+    },
+    {
+     "month": "2026-03",
+     "value": 29.7204
+    },
+    {
+     "month": "2026-04",
+     "value": 24.5442
+    },
+    {
+     "month": "2026-05",
+     "value": 21.6776
+    },
+    {
+     "month": "2026-06",
+     "value": 22.7264
+    },
+    {
+     "month": "2026-07",
+     "value": 18.5344
+    },
+    {
+     "month": "2026-08",
+     "value": 20.7106
+    },
+    {
+     "month": "2026-09",
+     "value": 23.4006
+    },
+    {
+     "month": "2026-10",
+     "value": 38.8142
+    },
+    {
+     "month": "2026-11",
+     "value": 40.4811
+    },
+    {
+     "month": "2026-12",
+     "value": 46.369
+    }
+   ],
+   "projection": [
+    {
+     "month": "2027-01",
+     "mean": 51.0845,
+     "low80": 42.4507,
+     "high80": 55.6289
+    },
+    {
+     "month": "2027-02",
+     "mean": 55.7345,
+     "low80": 47.1007,
+     "high80": 60.2789
+    },
+    {
+     "month": "2027-03",
+     "mean": 29.7204,
+     "low80": 21.0866,
+     "high80": 34.2648
+    },
+    {
+     "month": "2027-04",
+     "mean": 24.5442,
+     "low80": 15.9103,
+     "high80": 29.0885
+    },
+    {
+     "month": "2027-05",
+     "mean": 21.6776,
+     "low80": 13.0437,
+     "high80": 26.2219
+    },
+    {
+     "month": "2027-06",
+     "mean": 22.7264,
+     "low80": 14.0925,
+     "high80": 27.2707
+    },
+    {
+     "month": "2027-07",
+     "mean": 18.5344,
+     "low80": 9.9005,
+     "high80": 23.0788
+    },
+    {
+     "month": "2027-08",
+     "mean": 20.7106,
+     "low80": 12.0767,
+     "high80": 25.255
+    },
+    {
+     "month": "2027-09",
+     "mean": 23.4006,
+     "low80": 14.7667,
+     "high80": 27.9449
+    },
+    {
+     "month": "2027-10",
+     "mean": 38.8142,
+     "low80": 30.1804,
+     "high80": 43.3586
+    },
+    {
+     "month": "2027-11",
+     "mean": 40.4811,
+     "low80": 31.8472,
+     "high80": 45.0255
+    },
+    {
+     "month": "2027-12",
+     "mean": 46.369,
+     "low80": 37.7352,
+     "high80": 50.9134
+    },
+    {
+     "month": "2028-01",
+     "mean": 51.0845,
+     "low80": 42.4507,
+     "high80": 55.6289
+    },
+    {
+     "month": "2028-02",
+     "mean": 55.7345,
+     "low80": 47.1007,
+     "high80": 60.2789
+    },
+    {
+     "month": "2028-03",
+     "mean": 29.7204,
+     "low80": 21.0866,
+     "high80": 34.2648
+    },
+    {
+     "month": "2028-04",
+     "mean": 24.5442,
+     "low80": 15.9103,
+     "high80": 29.0885
+    },
+    {
+     "month": "2028-05",
+     "mean": 21.6776,
+     "low80": 13.0437,
+     "high80": 26.2219
+    },
+    {
+     "month": "2028-06",
+     "mean": 22.7264,
+     "low80": 14.0925,
+     "high80": 27.2707
+    },
+    {
+     "month": "2028-07",
+     "mean": 18.5344,
+     "low80": 9.9005,
+     "high80": 23.0788
+    },
+    {
+     "month": "2028-08",
+     "mean": 20.7106,
+     "low80": 12.0767,
+     "high80": 25.255
+    },
+    {
+     "month": "2028-09",
+     "mean": 23.4006,
+     "low80": 14.7667,
+     "high80": 27.9449
+    },
+    {
+     "month": "2028-10",
+     "mean": 38.8142,
+     "low80": 30.1804,
+     "high80": 43.3586
+    },
+    {
+     "month": "2028-11",
+     "mean": 40.4811,
+     "low80": 31.8472,
+     "high80": 45.0255
+    },
+    {
+     "month": "2028-12",
+     "mean": 46.369,
+     "low80": 37.7352,
+     "high80": 50.9134
+    }
+   ]
+  },
+  "merra2_aod": {
+   "history": [
+    {
+     "month": "2017-01",
+     "value": 0.3858
+    },
+    {
+     "month": "2017-02",
+     "value": 0.2796
+    },
+    {
+     "month": "2017-03",
+     "value": 0.2894
+    },
+    {
+     "month": "2017-04",
+     "value": 0.2817
+    },
+    {
+     "month": "2017-05",
+     "value": 0.3477
+    },
+    {
+     "month": "2017-06",
+     "value": 0.634
+    },
+    {
+     "month": "2017-07",
+     "value": 0.8165
+    },
+    {
+     "month": "2017-08",
+     "value": 0.9755
+    },
+    {
+     "month": "2017-09",
+     "value": 0.8453
+    },
+    {
+     "month": "2017-10",
+     "value": 0.4597
+    },
+    {
+     "month": "2017-11",
+     "value": 0.5073
+    },
+    {
+     "month": "2017-12",
+     "value": 0.4506
+    },
+    {
+     "month": "2018-01",
+     "value": 0.3297
+    },
+    {
+     "month": "2018-02",
+     "value": 0.3993
+    },
+    {
+     "month": "2018-03",
+     "value": 0.3923
+    },
+    {
+     "month": "2018-04",
+     "value": 0.353
+    },
+    {
+     "month": "2018-05",
+     "value": 0.4126
+    },
+    {
+     "month": "2018-06",
+     "value": 0.8327
+    },
+    {
+     "month": "2018-07",
+     "value": 1.19
+    },
+    {
+     "month": "2018-08",
+     "value": 1.1968
+    },
+    {
+     "month": "2018-09",
+     "value": 0.624
+    },
+    {
+     "month": "2018-10",
+     "value": 0.4452
+    },
+    {
+     "month": "2018-11",
+     "value": 0.4103
+    },
+    {
+     "month": "2018-12",
+     "value": 0.3565
+    },
+    {
+     "month": "2019-01",
+     "value": 0.3148
+    },
+    {
+     "month": "2019-02",
+     "value": 0.3825
+    },
+    {
+     "month": "2019-03",
+     "value": 0.2816
+    },
+    {
+     "month": "2019-04",
+     "value": 0.309
+    },
+    {
+     "month": "2019-05",
+     "value": 0.3003
+    },
+    {
+     "month": "2019-06",
+     "value": 0.635
+    },
+    {
+     "month": "2019-07",
+     "value": 1.0345
+    },
+    {
+     "month": "2019-08",
+     "value": 1.0103
+    },
+    {
+     "month": "2019-09",
+     "value": 0.844
+    },
+    {
+     "month": "2019-10",
+     "value": 0.5477
+    },
+    {
+     "month": "2019-11",
+     "value": 0.5237
+    },
+    {
+     "month": "2019-12",
+     "value": 0.5745
+    },
+    {
+     "month": "2020-01",
+     "value": 0.3713
+    },
+    {
+     "month": "2020-02",
+     "value": 0.3424
+    },
+    {
+     "month": "2020-03",
+     "value": 0.3155
+    },
+    {
+     "month": "2020-04",
+     "value": 0.301
+    },
+    {
+     "month": "2020-05",
+     "value": 0.2732
+    },
+    {
+     "month": "2020-06",
+     "value": 0.6943
+    },
+    {
+     "month": "2020-07",
+     "value": 0.6916
+    },
+    {
+     "month": "2020-08",
+     "value": 0.8326
+    },
+    {
+     "month": "2020-09",
+     "value": 1.007
+    },
+    {
+     "month": "2020-10",
+     "value": 0.5574
+    },
+    {
+     "month": "2020-11",
+     "value": 0.497
+    },
+    {
+     "month": "2020-12",
+     "value": 0.4474
+    },
+    {
+     "month": "2021-01",
+     "value": 0.5635
+    },
+    {
+     "month": "2021-02",
+     "value": 0.3661
+    },
+    {
+     "month": "2021-03",
+     "value": 0.3345
+    },
+    {
+     "month": "2021-04",
+     "value": 0.3887
+    },
+    {
+     "month": "2021-05",
+     "value": 0.4258
+    },
+    {
+     "month": "2021-06",
+     "value": 0.7427
+    },
+    {
+     "month": "2021-07",
+     "value": 0.9371
+    },
+    {
+     "month": "2021-08",
+     "value": 0.9887
+    },
+    {
+     "month": "2021-09",
+     "value": 0.794
+    },
+    {
+     "month": "2021-10",
+     "value": 0.5423
+    },
+    {
+     "month": "2021-11",
+     "value": 0.595
+    },
+    {
+     "month": "2021-12",
+     "value": 0.77
+    },
+    {
+     "month": "2022-01",
+     "value": 0.44
+    },
+    {
+     "month": "2022-02",
+     "value": 0.2907
+    },
+    {
+     "month": "2022-03",
+     "value": 0.4774
+    },
+    {
+     "month": "2022-04",
+     "value": 0.36
+    },
+    {
+     "month": "2022-05",
+     "value": 0.4948
+    },
+    {
+     "month": "2022-06",
+     "value": 0.6187
+    },
+    {
+     "month": "2022-07",
+     "value": 0.8135
+    },
+    {
+     "month": "2022-08",
+     "value": 0.7984
+    },
+    {
+     "month": "2022-09",
+     "value": 0.7363
+    },
+    {
+     "month": "2022-10",
+     "value": 0.4442
+    },
+    {
+     "month": "2022-11",
+     "value": 0.4007
+    },
+    {
+     "month": "2022-12",
+     "value": 0.3974
+    },
+    {
+     "month": "2023-01",
+     "value": 0.559
+    },
+    {
+     "month": "2023-02",
+     "value": 0.1986
+    },
+    {
+     "month": "2023-03",
+     "value": 0.5681
+    },
+    {
+     "month": "2023-04",
+     "value": 0.368
+    },
+    {
+     "month": "2023-05",
+     "value": 0.3371
+    },
+    {
+     "month": "2023-06",
+     "value": 0.717
+    },
+    {
+     "month": "2023-07",
+     "value": 0.9432
+    },
+    {
+     "month": "2023-08",
+     "value": 1.171
+    },
+    {
+     "month": "2023-09",
+     "value": 0.7447
+    },
+    {
+     "month": "2023-10",
+     "value": 0.4752
+    },
+    {
+     "month": "2023-11",
+     "value": 0.6893
+    },
+    {
+     "month": "2023-12",
+     "value": 0.5229
+    },
+    {
+     "month": "2024-01",
+     "value": 0.5452
+    },
+    {
+     "month": "2024-02",
+     "value": 0.3631
+    },
+    {
+     "month": "2024-03",
+     "value": 0.3352
+    },
+    {
+     "month": "2024-04",
+     "value": 0.4267
+    },
+    {
+     "month": "2024-05",
+     "value": 0.4342
+    },
+    {
+     "month": "2024-06",
+     "value": 0.678
+    },
+    {
+     "month": "2024-07",
+     "value": 0.9803
+    },
+    {
+     "month": "2024-08",
+     "value": 1.1181
+    },
+    {
+     "month": "2024-09",
+     "value": 0.929
+    },
+    {
+     "month": "2024-10",
+     "value": 0.6055
+    },
+    {
+     "month": "2024-11",
+     "value": 0.5593
+    },
+    {
+     "month": "2024-12",
+     "value": 0.6626
+    },
+    {
+     "month": "2025-01",
+     "value": 0.4677
+    },
+    {
+     "month": "2025-02",
+     "value": 0.3132
+    },
+    {
+     "month": "2025-03",
+     "value": 0.3106
+    },
+    {
+     "month": "2025-04",
+     "value": 0.3503
+    },
+    {
+     "month": "2025-05",
+     "value": 0.6581
+    },
+    {
+     "month": "2025-06",
+     "value": 0.8983
+    },
+    {
+     "month": "2025-07",
+     "value": 1.1703
+    },
+    {
+     "month": "2025-08",
+     "value": 1.0187
+    },
+    {
+     "month": "2025-09",
+     "value": 0.9017
+    },
+    {
+     "month": "2025-10",
+     "value": 0.6103
+    },
+    {
+     "month": "2025-11",
+     "value": 0.4827
+    },
+    {
+     "month": "2025-12",
+     "value": 0.269
+    },
+    {
+     "month": "2026-01",
+     "value": 0.6684
+    },
+    {
+     "month": "2026-02",
+     "value": 0.7314
+    },
+    {
+     "month": "2026-03",
+     "value": 0.2568
+    },
+    {
+     "month": "2026-04",
+     "value": 0.34
+    },
+    {
+     "month": "2026-05",
+     "value": 0.3413
+    },
+    {
+     "month": "2026-06",
+     "value": 0.5363
+    },
+    {
+     "month": "2026-07",
+     "value": 1.0897
+    },
+    {
+     "month": "2026-08",
+     "value": 1.0581
+    },
+    {
+     "month": "2026-09",
+     "value": 0.6503
+    }
+   ],
+   "projection": [
+    {
+     "month": "2027-01",
+     "mean": 0.5168,
+     "low80": 0.3629,
+     "high80": 0.6707
+    },
+    {
+     "month": "2027-02",
+     "mean": 0.4189,
+     "low80": 0.2608,
+     "high80": 0.577
+    },
+    {
+     "month": "2027-03",
+     "mean": 0.4113,
+     "low80": 0.2565,
+     "high80": 0.566
+    },
+    {
+     "month": "2027-04",
+     "mean": 0.4037,
+     "low80": 0.2534,
+     "high80": 0.5539
+    },
+    {
+     "month": "2027-05",
+     "mean": 0.4675,
+     "low80": 0.3101,
+     "high80": 0.6249
+    },
+    {
+     "month": "2027-06",
+     "mean": 0.7498,
+     "low80": 0.5913,
+     "high80": 0.9083
+    },
+    {
+     "month": "2027-07",
+     "mean": 1.0189,
+     "low80": 0.8601,
+     "high80": 1.1777
+    },
+    {
+     "month": "2027-08",
+     "mean": 1.069,
+     "low80": 0.9121,
+     "high80": 1.226
+    },
+    {
+     "month": "2027-09",
+     "mean": 0.8599,
+     "low80": 0.6986,
+     "high80": 1.0212
+    },
+    {
+     "month": "2027-10",
+     "mean": 0.5778,
+     "low80": 0.4248,
+     "high80": 0.7308
+    },
+    {
+     "month": "2027-11",
+     "mean": 0.5753,
+     "low80": 0.4207,
+     "high80": 0.73
+    },
+    {
+     "month": "2027-12",
+     "mean": 0.5515,
+     "low80": 0.388,
+     "high80": 0.715
+    },
+    {
+     "month": "2028-01",
+     "mean": 0.5263,
+     "low80": 0.3716,
+     "high80": 0.6809
+    },
+    {
+     "month": "2028-02",
+     "mean": 0.4284,
+     "low80": 0.2695,
+     "high80": 0.5873
+    },
+    {
+     "month": "2028-03",
+     "mean": 0.4208,
+     "low80": 0.2654,
+     "high80": 0.5762
+    },
+    {
+     "month": "2028-04",
+     "mean": 0.4132,
+     "low80": 0.2621,
+     "high80": 0.5643
+    },
+    {
+     "month": "2028-05",
+     "mean": 0.477,
+     "low80": 0.3184,
+     "high80": 0.6357
+    },
+    {
+     "month": "2028-06",
+     "mean": 0.7593,
+     "low80": 0.5998,
+     "high80": 0.9189
+    },
+    {
+     "month": "2028-07",
+     "mean": 1.0284,
+     "low80": 0.8692,
+     "high80": 1.1876
+    },
+    {
+     "month": "2028-08",
+     "mean": 1.0785,
+     "low80": 0.9209,
+     "high80": 1.2361
+    },
+    {
+     "month": "2028-09",
+     "mean": 0.8694,
+     "low80": 0.7066,
+     "high80": 1.0322
+    },
+    {
+     "month": "2028-10",
+     "mean": 0.5873,
+     "low80": 0.4332,
+     "high80": 0.7414
+    },
+    {
+     "month": "2028-11",
+     "mean": 0.5849,
+     "low80": 0.4292,
+     "high80": 0.7405
+    },
+    {
+     "month": "2028-12",
+     "mean": 0.561,
+     "low80": 0.3966,
+     "high80": 0.7254
+    }
+   ]
+  },
+  "s5p_no2": {
+   "history": [
+    {
+     "month": "2018-07",
+     "value": 25.5869
+    },
+    {
+     "month": "2018-08",
+     "value": 22.9794
+    },
+    {
+     "month": "2018-09",
+     "value": 38.1667
+    },
+    {
+     "month": "2018-10",
+     "value": 63.4037
+    },
+    {
+     "month": "2018-11",
+     "value": 61.0946
+    },
+    {
+     "month": "2018-12",
+     "value": 68.3746
+    },
+    {
+     "month": "2019-01",
+     "value": 66.4971
+    },
+    {
+     "month": "2019-02",
+     "value": 59.7945
+    },
+    {
+     "month": "2019-03",
+     "value": 61.0605
+    },
+    {
+     "month": "2019-04",
+     "value": 53.7324
+    },
+    {
+     "month": "2019-05",
+     "value": 40.3573
+    },
+    {
+     "month": "2019-06",
+     "value": 36.0459
+    },
+    {
+     "month": "2019-07",
+     "value": 29.3714
+    },
+    {
+     "month": "2019-08",
+     "value": 27.2567
+    },
+    {
+     "month": "2019-09",
+     "value": 30.2615
+    },
+    {
+     "month": "2019-10",
+     "value": 35.6796
+    },
+    {
+     "month": "2019-11",
+     "value": 44.8513
+    },
+    {
+     "month": "2019-12",
+     "value": 51.6452
+    },
+    {
+     "month": "2020-01",
+     "value": 57.0803
+    },
+    {
+     "month": "2020-02",
+     "value": 58.4787
+    },
+    {
+     "month": "2020-03",
+     "value": 49.7518
+    },
+    {
+     "month": "2020-04",
+     "value": 39.3794
+    },
+    {
+     "month": "2020-05",
+     "value": 39.4614
+    },
+    {
+     "month": "2020-06",
+     "value": 41.5854
+    },
+    {
+     "month": "2020-07",
+     "value": 26.4418
+    },
+    {
+     "month": "2020-08",
+     "value": 22.173
+    },
+    {
+     "month": "2020-09",
+     "value": 34.6251
+    },
+    {
+     "month": "2020-10",
+     "value": 49.3123
+    },
+    {
+     "month": "2020-11",
+     "value": 53.6212
+    },
+    {
+     "month": "2020-12",
+     "value": 63.9228
+    },
+    {
+     "month": "2021-01",
+     "value": 78.6803
+    },
+    {
+     "month": "2021-02",
+     "value": 76.7823
+    },
+    {
+     "month": "2021-03",
+     "value": 74.8354
+    },
+    {
+     "month": "2021-04",
+     "value": 56.902
+    },
+    {
+     "month": "2021-05",
+     "value": 39.4417
+    },
+    {
+     "month": "2021-06",
+     "value": 35.2581
+    },
+    {
+     "month": "2021-07",
+     "value": 28.0019
+    },
+    {
+     "month": "2021-08",
+     "value": 25.2668
+    },
+    {
+     "month": "2021-09",
+     "value": 32.5458
+    },
+    {
+     "month": "2021-10",
+     "value": 49.7814
+    },
+    {
+     "month": "2021-11",
+     "value": 55.0189
+    },
+    {
+     "month": "2021-12",
+     "value": 66.999
+    },
+    {
+     "month": "2022-01",
+     "value": 64.3665
+    },
+    {
+     "month": "2022-02",
+     "value": 76.2878
+    },
+    {
+     "month": "2022-03",
+     "value": 68.0379
+    },
+    {
+     "month": "2022-04",
+     "value": 62.7576
+    },
+    {
+     "month": "2022-05",
+     "value": 37.0946
+    },
+    {
+     "month": "2022-06",
+     "value": 41.8701
+    },
+    {
+     "month": "2022-07",
+     "value": 29.698
+    },
+    {
+     "month": "2022-08",
+     "value": 32.8649
+    },
+    {
+     "month": "2022-09",
+     "value": 42.8155
+    },
+    {
+     "month": "2022-10",
+     "value": 55.3277
+    },
+    {
+     "month": "2022-11",
+     "value": 69.8863
+    },
+    {
+     "month": "2022-12",
+     "value": 77.3305
+    },
+    {
+     "month": "2023-01",
+     "value": 73.1321
+    },
+    {
+     "month": "2023-02",
+     "value": 84.4959
+    },
+    {
+     "month": "2023-03",
+     "value": 65.6004
+    },
+    {
+     "month": "2023-04",
+     "value": 58.0229
+    },
+    {
+     "month": "2023-05",
+     "value": 47.5677
+    },
+    {
+     "month": "2023-06",
+     "value": 38.1438
+    },
+    {
+     "month": "2023-07",
+     "value": 30.7948
+    },
+    {
+     "month": "2023-08",
+     "value": 26.5576
+    },
+    {
+     "month": "2023-09",
+     "value": 53.3462
+    },
+    {
+     "month": "2023-10",
+     "value": 66.6368
+    },
+    {
+     "month": "2023-11",
+     "value": 60.5549
+    },
+    {
+     "month": "2023-12",
+     "value": 58.3684
+    },
+    {
+     "month": "2024-01",
+     "value": 67.3229
+    },
+    {
+     "month": "2024-02",
+     "value": 65.5094
+    },
+    {
+     "month": "2024-03",
+     "value": 68.2115
+    },
+    {
+     "month": "2024-04",
+     "value": 56.2437
+    },
+    {
+     "month": "2024-05",
+     "value": 55.9121
+    },
+    {
+     "month": "2024-06",
+     "value": 47.9733
+    },
+    {
+     "month": "2024-07",
+     "value": 32.8009
+    },
+    {
+     "month": "2024-08",
+     "value": 33.1668
+    },
+    {
+     "month": "2024-09",
+     "value": 37.3443
+    },
+    {
+     "month": "2024-10",
+     "value": 59.7104
+    },
+    {
+     "month": "2024-11",
+     "value": 57.5869
+    },
+    {
+     "month": "2024-12",
+     "value": 69.3488
+    },
+    {
+     "month": "2025-01",
+     "value": 67.7141
+    },
+    {
+     "month": "2025-02",
+     "value": 72.9363
+    },
+    {
+     "month": "2025-03",
+     "value": 65.2936
+    },
+    {
+     "month": "2025-04",
+     "value": 52.6418
+    },
+    {
+     "month": "2025-05",
+     "value": 42.9383
+    },
+    {
+     "month": "2025-06",
+     "value": 37.3495
+    },
+    {
+     "month": "2025-07",
+     "value": 24.865
+    },
+    {
+     "month": "2025-08",
+     "value": 27.5082
+    },
+    {
+     "month": "2025-09",
+     "value": 39.5343
+    },
+    {
+     "month": "2025-10",
+     "value": 47.0042
+    },
+    {
+     "month": "2025-11",
+     "value": 52.9629
+    },
+    {
+     "month": "2025-12",
+     "value": 61.4337
+    },
+    {
+     "month": "2026-01",
+     "value": 62.6306
+    },
+    {
+     "month": "2026-02",
+     "value": 61.544
+    },
+    {
+     "month": "2026-03",
+     "value": 71.1763
+    },
+    {
+     "month": "2026-04",
+     "value": 53.8496
+    },
+    {
+     "month": "2026-05",
+     "value": 41.4522
+    },
+    {
+     "month": "2026-06",
+     "value": 39.8359
+    },
+    {
+     "month": "2026-07",
+     "value": 33.5932
+    },
+    {
+     "month": "2026-08",
+     "value": 21.9094
+    },
+    {
+     "month": "2026-09",
+     "value": 41.0275
+    },
+    {
+     "month": "2026-10",
+     "value": 65.84
+    },
+    {
+     "month": "2026-11",
+     "value": 61.0914
+    }
+   ],
+   "projection": [
+    {
+     "month": "2027-01",
+     "mean": 62.6306,
+     "low80": 49.7103,
+     "high80": 72.8122
+    },
+    {
+     "month": "2027-02",
+     "mean": 61.544,
+     "low80": 48.6237,
+     "high80": 71.7256
+    },
+    {
+     "month": "2027-03",
+     "mean": 71.1763,
+     "low80": 58.256,
+     "high80": 81.3579
+    },
+    {
+     "month": "2027-04",
+     "mean": 53.8496,
+     "low80": 40.9293,
+     "high80": 64.0312
+    },
+    {
+     "month": "2027-05",
+     "mean": 41.4522,
+     "low80": 28.5319,
+     "high80": 51.6339
+    },
+    {
+     "month": "2027-06",
+     "mean": 39.8359,
+     "low80": 26.9156,
+     "high80": 50.0175
+    },
+    {
+     "month": "2027-07",
+     "mean": 33.5932,
+     "low80": 20.6729,
+     "high80": 43.7748
+    },
+    {
+     "month": "2027-08",
+     "mean": 21.9094,
+     "low80": 8.9892,
+     "high80": 32.0911
+    },
+    {
+     "month": "2027-09",
+     "mean": 41.0275,
+     "low80": 28.1072,
+     "high80": 51.2092
+    },
+    {
+     "month": "2027-10",
+     "mean": 65.84,
+     "low80": 52.9197,
+     "high80": 76.0217
+    },
+    {
+     "month": "2027-11",
+     "mean": 61.0914,
+     "low80": 48.1711,
+     "high80": 71.2731
+    },
+    {
+     "month": "2027-12",
+     "mean": 61.4337,
+     "low80": 48.5134,
+     "high80": 71.6154
+    },
+    {
+     "month": "2028-01",
+     "mean": 62.6306,
+     "low80": 49.7103,
+     "high80": 72.8122
+    },
+    {
+     "month": "2028-02",
+     "mean": 61.544,
+     "low80": 48.6237,
+     "high80": 71.7256
+    },
+    {
+     "month": "2028-03",
+     "mean": 71.1763,
+     "low80": 58.256,
+     "high80": 81.3579
+    },
+    {
+     "month": "2028-04",
+     "mean": 53.8496,
+     "low80": 40.9293,
+     "high80": 64.0312
+    },
+    {
+     "month": "2028-05",
+     "mean": 41.4522,
+     "low80": 28.5319,
+     "high80": 51.6339
+    },
+    {
+     "month": "2028-06",
+     "mean": 39.8359,
+     "low80": 26.9156,
+     "high80": 50.0175
+    },
+    {
+     "month": "2028-07",
+     "mean": 33.5932,
+     "low80": 20.6729,
+     "high80": 43.7748
+    },
+    {
+     "month": "2028-08",
+     "mean": 21.9094,
+     "low80": 8.9892,
+     "high80": 32.0911
+    },
+    {
+     "month": "2028-09",
+     "mean": 41.0275,
+     "low80": 28.1072,
+     "high80": 51.2092
+    },
+    {
+     "month": "2028-10",
+     "mean": 65.84,
+     "low80": 52.9197,
+     "high80": 76.0217
+    },
+    {
+     "month": "2028-11",
+     "mean": 61.0914,
+     "low80": 48.1711,
+     "high80": 71.2731
+    },
+    {
+     "month": "2028-12",
+     "mean": 61.4337,
+     "low80": 48.5134,
+     "high80": 71.6154
+    }
+   ]
+  },
+  "ahmedabad_aqi": {
+   "history": [
+    {
+     "month": "2017-01",
+     "value": 182.4194
+    },
+    {
+     "month": "2017-02",
+     "value": 252.6667
+    },
+    {
+     "month": "2017-03",
+     "value": 188.0
+    },
+    {
+     "month": "2017-11",
+     "value": 227.1364
+    },
+    {
+     "month": "2017-12",
+     "value": 151.3448
+    },
+    {
+     "month": "2018-01",
+     "value": 187.1071
+    },
+    {
+     "month": "2018-02",
+     "value": 220.76
+    },
+    {
+     "month": "2018-03",
+     "value": 201.069
+    },
+    {
+     "month": "2018-04",
+     "value": 174.8667
+    },
+    {
+     "month": "2018-05",
+     "value": 104.5517
+    },
+    {
+     "month": "2018-06",
+     "value": 108.5862
+    },
+    {
+     "month": "2018-07",
+     "value": 107.5
+    },
+    {
+     "month": "2018-08",
+     "value": 88.5
+    },
+    {
+     "month": "2018-09",
+     "value": 108.0
+    },
+    {
+     "month": "2018-10",
+     "value": 217.8
+    },
+    {
+     "month": "2018-11",
+     "value": 204.3333
+    },
+    {
+     "month": "2018-12",
+     "value": 181.4286
+    },
+    {
+     "month": "2019-01",
+     "value": 179.0
+    },
+    {
+     "month": "2019-02",
+     "value": 128.75
+    },
+    {
+     "month": "2019-03",
+     "value": 141.6452
+    },
+    {
+     "month": "2019-04",
+     "value": 190.1923
+    },
+    {
+     "month": "2019-05",
+     "value": 128.8
+    },
+    {
+     "month": "2019-06",
+     "value": 182.7778
+    },
+    {
+     "month": "2019-07",
+     "value": 137.3448
+    },
+    {
+     "month": "2019-08",
+     "value": 128.1667
+    },
+    {
+     "month": "2019-09",
+     "value": 133.96
+    },
+    {
+     "month": "2019-10",
+     "value": 184.1034
+    },
+    {
+     "month": "2019-11",
+     "value": 164.069
+    },
+    {
+     "month": "2019-12",
+     "value": 129.4231
+    },
+    {
+     "month": "2020-01",
+     "value": 119.3913
+    },
+    {
+     "month": "2020-02",
+     "value": 152.4483
+    },
+    {
+     "month": "2020-03",
+     "value": 103.2857
+    },
+    {
+     "month": "2020-04",
+     "value": 99.0667
+    },
+    {
+     "month": "2020-05",
+     "value": 170.0968
+    },
+    {
+     "month": "2020-06",
+     "value": 76.28
+    },
+    {
+     "month": "2020-07",
+     "value": 73.0
+    },
+    {
+     "month": "2020-08",
+     "value": 69.0323
+    },
+    {
+     "month": "2020-09",
+     "value": 89.0667
+    },
+    {
+     "month": "2020-10",
+     "value": 132.871
+    },
+    {
+     "month": "2020-11",
+     "value": 167.0
+    },
+    {
+     "month": "2020-12",
+     "value": 154.0323
+    },
+    {
+     "month": "2021-01",
+     "value": 164.1
+    },
+    {
+     "month": "2021-02",
+     "value": 165.1786
+    },
+    {
+     "month": "2021-03",
+     "value": 178.1
+    },
+    {
+     "month": "2021-04",
+     "value": 149.7241
+    },
+    {
+     "month": "2021-05",
+     "value": 131.7
+    },
+    {
+     "month": "2021-06",
+     "value": 94.9
+    },
+    {
+     "month": "2021-07",
+     "value": 73.0
+    },
+    {
+     "month": "2021-08",
+     "value": 71.129
+    },
+    {
+     "month": "2021-09",
+     "value": 64.5667
+    },
+    {
+     "month": "2021-10",
+     "value": 111.4839
+    },
+    {
+     "month": "2021-11",
+     "value": 140.5
+    },
+    {
+     "month": "2021-12",
+     "value": 133.8387
+    },
+    {
+     "month": "2022-01",
+     "value": 124.2258
+    },
+    {
+     "month": "2022-02",
+     "value": 151.8929
+    },
+    {
+     "month": "2022-03",
+     "value": 154.129
+    },
+    {
+     "month": "2022-04",
+     "value": 129.2
+    },
+    {
+     "month": "2022-05",
+     "value": 153.5484
+    },
+    {
+     "month": "2022-06",
+     "value": 90.4333
+    },
+    {
+     "month": "2022-07",
+     "value": 72.8667
+    },
+    {
+     "month": "2022-08",
+     "value": 72.3667
+    },
+    {
+     "month": "2022-09",
+     "value": 70.6667
+    },
+    {
+     "month": "2022-10",
+     "value": 137.1935
+    },
+    {
+     "month": "2022-11",
+     "value": 131.9
+    },
+    {
+     "month": "2022-12",
+     "value": 122.931
+    },
+    {
+     "month": "2023-01",
+     "value": 130.0
+    },
+    {
+     "month": "2023-02",
+     "value": 157.8214
+    },
+    {
+     "month": "2023-03",
+     "value": 129.129
+    },
+    {
+     "month": "2023-04",
+     "value": 115.3333
+    },
+    {
+     "month": "2023-05",
+     "value": 112.2581
+    },
+    {
+     "month": "2023-06",
+     "value": 82.2667
+    },
+    {
+     "month": "2023-07",
+     "value": 80.5484
+    },
+    {
+     "month": "2023-08",
+     "value": 74.3548
+    },
+    {
+     "month": "2023-09",
+     "value": 76.7
+    },
+    {
+     "month": "2023-10",
+     "value": 122.9677
+    },
+    {
+     "month": "2023-11",
+     "value": 134.9
+    },
+    {
+     "month": "2023-12",
+     "value": 108.871
+    },
+    {
+     "month": "2024-01",
+     "value": 133.4839
+    },
+    {
+     "month": "2024-02",
+     "value": 125.6552
+    },
+    {
+     "month": "2024-03",
+     "value": 138.2258
+    },
+    {
+     "month": "2024-04",
+     "value": 119.9333
+    },
+    {
+     "month": "2024-05",
+     "value": 134.3548
+    },
+    {
+     "month": "2024-06",
+     "value": 101.3667
+    },
+    {
+     "month": "2024-07",
+     "value": 72.6129
+    },
+    {
+     "month": "2024-08",
+     "value": 58.6452
+    },
+    {
+     "month": "2024-09",
+     "value": 70.7667
+    },
+    {
+     "month": "2024-10",
+     "value": 124.8387
+    },
+    {
+     "month": "2024-11",
+     "value": 152.9667
+    },
+    {
+     "month": "2024-12",
+     "value": 140.8065
+    },
+    {
+     "month": "2025-01",
+     "value": 126.5
+    },
+    {
+     "month": "2025-02",
+     "value": 140.8571
+    },
+    {
+     "month": "2025-03",
+     "value": 139.8065
+    },
+    {
+     "month": "2025-04",
+     "value": 119.5333
+    },
+    {
+     "month": "2025-05",
+     "value": 95.3548
+    },
+    {
+     "month": "2025-06",
+     "value": 84.0
+    },
+    {
+     "month": "2025-07",
+     "value": 64.3871
+    },
+    {
+     "month": "2025-08",
+     "value": 53.2581
+    },
+    {
+     "month": "2025-09",
+     "value": 63.9667
+    },
+    {
+     "month": "2025-10",
+     "value": 103.2581
+    },
+    {
+     "month": "2025-11",
+     "value": 152.3667
+    },
+    {
+     "month": "2025-12",
+     "value": 134.9355
+    },
+    {
+     "month": "2026-01",
+     "value": 129.3226
+    },
+    {
+     "month": "2026-02",
+     "value": 139.5714
+    },
+    {
+     "month": "2026-03",
+     "value": 124.2258
+    },
+    {
+     "month": "2026-04",
+     "value": 116.5667
+    },
+    {
+     "month": "2026-05",
+     "value": 104.2903
+    },
+    {
+     "month": "2026-06",
+     "value": 85.8966
+    },
+    {
+     "month": "2026-07",
+     "value": 71.7742
+    },
+    {
+     "month": "2026-08",
+     "value": 83.8065
+    },
+    {
+     "month": "2026-09",
+     "value": 82.8667
+    },
+    {
+     "month": "2026-10",
+     "value": 137.68
+    }
+   ],
+   "projection": [
+    {
+     "month": "2027-01",
+     "mean": 129.3226,
+     "low80": 95.9321,
+     "high80": 154.74
+    },
+    {
+     "month": "2027-02",
+     "mean": 139.5714,
+     "low80": 106.1809,
+     "high80": 164.9888
+    },
+    {
+     "month": "2027-03",
+     "mean": 124.2258,
+     "low80": 90.8353,
+     "high80": 149.6432
+    },
+    {
+     "month": "2027-04",
+     "mean": 116.5667,
+     "low80": 83.1762,
+     "high80": 141.9841
+    },
+    {
+     "month": "2027-05",
+     "mean": 104.2903,
+     "low80": 70.8998,
+     "high80": 129.7077
+    },
+    {
+     "month": "2027-06",
+     "mean": 85.8966,
+     "low80": 52.5061,
+     "high80": 111.3139
+    },
+    {
+     "month": "2027-07",
+     "mean": 71.7742,
+     "low80": 38.3837,
+     "high80": 97.1916
+    },
+    {
+     "month": "2027-08",
+     "mean": 83.8065,
+     "low80": 50.416,
+     "high80": 109.2238
+    },
+    {
+     "month": "2027-09",
+     "mean": 82.8667,
+     "low80": 49.4762,
+     "high80": 108.2841
+    },
+    {
+     "month": "2027-10",
+     "mean": 137.68,
+     "low80": 104.2895,
+     "high80": 163.0974
+    },
+    {
+     "month": "2027-11",
+     "mean": 152.3667,
+     "low80": 118.9762,
+     "high80": 177.7841
+    },
+    {
+     "month": "2027-12",
+     "mean": 134.9355,
+     "low80": 101.545,
+     "high80": 160.3529
+    },
+    {
+     "month": "2028-01",
+     "mean": 129.3226,
+     "low80": 95.9321,
+     "high80": 154.74
+    },
+    {
+     "month": "2028-02",
+     "mean": 139.5714,
+     "low80": 106.1809,
+     "high80": 164.9888
+    },
+    {
+     "month": "2028-03",
+     "mean": 124.2258,
+     "low80": 90.8353,
+     "high80": 149.6432
+    },
+    {
+     "month": "2028-04",
+     "mean": 116.5667,
+     "low80": 83.1762,
+     "high80": 141.9841
+    },
+    {
+     "month": "2028-05",
+     "mean": 104.2903,
+     "low80": 70.8998,
+     "high80": 129.7077
+    },
+    {
+     "month": "2028-06",
+     "mean": 85.8966,
+     "low80": 52.5061,
+     "high80": 111.3139
+    },
+    {
+     "month": "2028-07",
+     "mean": 71.7742,
+     "low80": 38.3837,
+     "high80": 97.1916
+    },
+    {
+     "month": "2028-08",
+     "mean": 83.8065,
+     "low80": 50.416,
+     "high80": 109.2238
+    },
+    {
+     "month": "2028-09",
+     "mean": 82.8667,
+     "low80": 49.4762,
+     "high80": 108.2841
+    },
+    {
+     "month": "2028-10",
+     "mean": 137.68,
+     "low80": 104.2895,
+     "high80": 163.0974
+    },
+    {
+     "month": "2028-11",
+     "mean": 152.3667,
+     "low80": 118.9762,
+     "high80": 177.7841
+    },
+    {
+     "month": "2028-12",
+     "mean": 134.9355,
+     "low80": 101.545,
+     "high80": 160.3529
+    }
+   ]
+  },
+  "veh_regs": {
+   "history": [
+    {
+     "month": "2017-01",
+     "value": 8674.0
+    },
+    {
+     "month": "2017-02",
+     "value": 9515.0
+    },
+    {
+     "month": "2017-03",
+     "value": 9466.0
+    },
+    {
+     "month": "2017-04",
+     "value": 11327.0
+    },
+    {
+     "month": "2017-05",
+     "value": 9368.0
+    },
+    {
+     "month": "2017-06",
+     "value": 9591.0
+    },
+    {
+     "month": "2017-07",
+     "value": 6732.0
+    },
+    {
+     "month": "2017-08",
+     "value": 10666.0
+    },
+    {
+     "month": "2017-09",
+     "value": 9463.0
+    },
+    {
+     "month": "2017-10",
+     "value": 14360.0
+    },
+    {
+     "month": "2017-11",
+     "value": 17435.0
+    },
+    {
+     "month": "2017-12",
+     "value": 8969.0
+    },
+    {
+     "month": "2018-01",
+     "value": 11293.0
+    },
+    {
+     "month": "2018-02",
+     "value": 10604.0
+    },
+    {
+     "month": "2018-03",
+     "value": 10482.0
+    },
+    {
+     "month": "2018-04",
+     "value": 10824.0
+    },
+    {
+     "month": "2018-05",
+     "value": 10303.0
+    },
+    {
+     "month": "2018-06",
+     "value": 9872.0
+    },
+    {
+     "month": "2018-07",
+     "value": 10061.0
+    },
+    {
+     "month": "2018-08",
+     "value": 9176.0
+    },
+    {
+     "month": "2018-09",
+     "value": 10037.0
+    },
+    {
+     "month": "2018-10",
+     "value": 14470.0
+    },
+    {
+     "month": "2018-11",
+     "value": 15019.0
+    },
+    {
+     "month": "2018-12",
+     "value": 10450.0
+    },
+    {
+     "month": "2019-01",
+     "value": 9148.0
+    },
+    {
+     "month": "2019-02",
+     "value": 9398.0
+    },
+    {
+     "month": "2019-03",
+     "value": 8431.0
+    },
+    {
+     "month": "2019-04",
+     "value": 9655.0
+    },
+    {
+     "month": "2019-05",
+     "value": 8962.0
+    },
+    {
+     "month": "2019-06",
+     "value": 7885.0
+    },
+    {
+     "month": "2019-07",
+     "value": 8567.0
+    },
+    {
+     "month": "2019-08",
+     "value": 7741.0
+    },
+    {
+     "month": "2019-09",
+     "value": 7187.0
+    },
+    {
+     "month": "2019-10",
+     "value": 18138.0
+    },
+    {
+     "month": "2019-11",
+     "value": 12972.0
+    },
+    {
+     "month": "2019-12",
+     "value": 8206.0
+    },
+    {
+     "month": "2020-01",
+     "value": 8699.0
+    },
+    {
+     "month": "2020-02",
+     "value": 8786.0
+    },
+    {
+     "month": "2020-03",
+     "value": 8183.0
+    },
+    {
+     "month": "2020-04",
+     "value": 431.0
+    },
+    {
+     "month": "2020-05",
+     "value": 443.0
+    },
+    {
+     "month": "2020-06",
+     "value": 5125.0
+    },
+    {
+     "month": "2020-07",
+     "value": 5059.0
+    },
+    {
+     "month": "2020-08",
+     "value": 5705.0
+    },
+    {
+     "month": "2020-09",
+     "value": 4701.0
+    },
+    {
+     "month": "2020-10",
+     "value": 9998.0
+    },
+    {
+     "month": "2020-11",
+     "value": 10040.0
+    },
+    {
+     "month": "2020-12",
+     "value": 7786.0
+    },
+    {
+     "month": "2021-01",
+     "value": 7365.0
+    },
+    {
+     "month": "2021-02",
+     "value": 7566.0
+    },
+    {
+     "month": "2021-03",
+     "value": 7270.0
+    },
+    {
+     "month": "2021-04",
+     "value": 4736.0
+    },
+    {
+     "month": "2021-05",
+     "value": 2754.0
+    },
+    {
+     "month": "2021-06",
+     "value": 5403.0
+    },
+    {
+     "month": "2021-07",
+     "value": 6788.0
+    },
+    {
+     "month": "2021-08",
+     "value": 5536.0
+    },
+    {
+     "month": "2021-09",
+     "value": 6943.0
+    },
+    {
+     "month": "2021-10",
+     "value": 8240.0
+    },
+    {
+     "month": "2021-11",
+     "value": 11457.0
+    },
+    {
+     "month": "2021-12",
+     "value": 8731.0
+    },
+    {
+     "month": "2022-01",
+     "value": 5002.0
+    },
+    {
+     "month": "2022-02",
+     "value": 7234.0
+    },
+    {
+     "month": "2022-03",
+     "value": 9244.0
+    },
+    {
+     "month": "2022-04",
+     "value": 9325.0
+    },
+    {
+     "month": "2022-05",
+     "value": 5910.0
+    },
+    {
+     "month": "2022-06",
+     "value": 9183.0
+    },
+    {
+     "month": "2022-07",
+     "value": 8848.0
+    },
+    {
+     "month": "2022-08",
+     "value": 7075.0
+    },
+    {
+     "month": "2022-09",
+     "value": 8697.0
+    },
+    {
+     "month": "2022-10",
+     "value": 12800.0
+    },
+    {
+     "month": "2022-11",
+     "value": 15332.0
+    },
+    {
+     "month": "2022-12",
+     "value": 9679.0
+    },
+    {
+     "month": "2023-01",
+     "value": 8100.0
+    },
+    {
+     "month": "2023-02",
+     "value": 8768.0
+    },
+    {
+     "month": "2023-03",
+     "value": 8252.0
+    },
+    {
+     "month": "2023-04",
+     "value": 9453.0
+    },
+    {
+     "month": "2023-05",
+     "value": 8957.0
+    },
+    {
+     "month": "2023-06",
+     "value": 6894.0
+    },
+    {
+     "month": "2023-07",
+     "value": 10061.0
+    },
+    {
+     "month": "2023-08",
+     "value": 9411.0
+    },
+    {
+     "month": "2023-09",
+     "value": 12171.0
+    },
+    {
+     "month": "2023-10",
+     "value": 16846.0
+    },
+    {
+     "month": "2023-11",
+     "value": 14105.0
+    },
+    {
+     "month": "2023-12",
+     "value": 10062.0
+    },
+    {
+     "month": "2024-01",
+     "value": 9913.0
+    },
+    {
+     "month": "2024-02",
+     "value": 8818.0
+    },
+    {
+     "month": "2024-03",
+     "value": 9203.0
+    },
+    {
+     "month": "2024-04",
+     "value": 9967.0
+    },
+    {
+     "month": "2024-05",
+     "value": 9216.0
+    },
+    {
+     "month": "2024-06",
+     "value": 8361.0
+    },
+    {
+     "month": "2024-07",
+     "value": 9892.0
+    },
+    {
+     "month": "2024-08",
+     "value": 8719.0
+    },
+    {
+     "month": "2024-09",
+     "value": 9146.0
+    },
+    {
+     "month": "2024-10",
+     "value": 21981.0
+    },
+    {
+     "month": "2024-11",
+     "value": 21981.0
+    },
+    {
+     "month": "2024-12",
+     "value": 21981.0
+    },
+    {
+     "month": "2025-01",
+     "value": 10863.0
+    },
+    {
+     "month": "2025-02",
+     "value": 9345.0
+    },
+    {
+     "month": "2025-03",
+     "value": 9827.0
+    },
+    {
+     "month": "2025-04",
+     "value": 10289.0
+    },
+    {
+     "month": "2025-05",
+     "value": 9190.0
+    },
+    {
+     "month": "2025-06",
+     "value": 9416.0
+    },
+    {
+     "month": "2025-07",
+     "value": 10960.0
+    },
+    {
+     "month": "2025-08",
+     "value": 11669.0
+    },
+    {
+     "month": "2025-09",
+     "value": 11530.0
+    },
+    {
+     "month": "2025-10",
+     "value": 24017.0
+    },
+    {
+     "month": "2025-11",
+     "value": 17045.0
+    },
+    {
+     "month": "2025-12",
+     "value": 11873.0
+    },
+    {
+     "month": "2026-01",
+     "value": 13398.0
+    },
+    {
+     "month": "2026-02",
+     "value": 11946.0
+    },
+    {
+     "month": "2026-03",
+     "value": 12129.0
+    },
+    {
+     "month": "2026-04",
+     "value": 11364.0
+    },
+    {
+     "month": "2026-05",
+     "value": 10828.0
+    },
+    {
+     "month": "2026-06",
+     "value": 11211.0
+    },
+    {
+     "month": "2026-07",
+     "value": 13512.0
+    },
+    {
+     "month": "2026-08",
+     "value": 12385.0
+    },
+    {
+     "month": "2026-09",
+     "value": 13929.0
+    }
+   ],
+   "projection": [
+    {
+     "month": "2027-01",
+     "mean": 13398.0,
+     "low80": 11328.2,
+     "high80": 16910.8
+    },
+    {
+     "month": "2027-02",
+     "mean": 11946.0,
+     "low80": 9876.2,
+     "high80": 15458.8
+    },
+    {
+     "month": "2027-03",
+     "mean": 12129.0,
+     "low80": 10059.2,
+     "high80": 15641.8
+    },
+    {
+     "month": "2027-04",
+     "mean": 11364.0,
+     "low80": 9294.2,
+     "high80": 14876.8
+    },
+    {
+     "month": "2027-05",
+     "mean": 10828.0,
+     "low80": 8758.2,
+     "high80": 14340.8
+    },
+    {
+     "month": "2027-06",
+     "mean": 11211.0,
+     "low80": 9141.2,
+     "high80": 14723.8
+    },
+    {
+     "month": "2027-07",
+     "mean": 13512.0,
+     "low80": 11442.2,
+     "high80": 17024.8
+    },
+    {
+     "month": "2027-08",
+     "mean": 12385.0,
+     "low80": 10315.2,
+     "high80": 15897.8
+    },
+    {
+     "month": "2027-09",
+     "mean": 13929.0,
+     "low80": 11859.2,
+     "high80": 17441.8
+    },
+    {
+     "month": "2027-10",
+     "mean": 24017.0,
+     "low80": 21947.2,
+     "high80": 27529.8
+    },
+    {
+     "month": "2027-11",
+     "mean": 17045.0,
+     "low80": 14975.2,
+     "high80": 20557.8
+    },
+    {
+     "month": "2027-12",
+     "mean": 11873.0,
+     "low80": 9803.2,
+     "high80": 15385.8
+    },
+    {
+     "month": "2028-01",
+     "mean": 13398.0,
+     "low80": 11328.2,
+     "high80": 16910.8
+    },
+    {
+     "month": "2028-02",
+     "mean": 11946.0,
+     "low80": 9876.2,
+     "high80": 15458.8
+    },
+    {
+     "month": "2028-03",
+     "mean": 12129.0,
+     "low80": 10059.2,
+     "high80": 15641.8
+    },
+    {
+     "month": "2028-04",
+     "mean": 11364.0,
+     "low80": 9294.2,
+     "high80": 14876.8
+    },
+    {
+     "month": "2028-05",
+     "mean": 10828.0,
+     "low80": 8758.2,
+     "high80": 14340.8
+    },
+    {
+     "month": "2028-06",
+     "mean": 11211.0,
+     "low80": 9141.2,
+     "high80": 14723.8
+    },
+    {
+     "month": "2028-07",
+     "mean": 13512.0,
+     "low80": 11442.2,
+     "high80": 17024.8
+    },
+    {
+     "month": "2028-08",
+     "mean": 12385.0,
+     "low80": 10315.2,
+     "high80": 15897.8
+    },
+    {
+     "month": "2028-09",
+     "mean": 13929.0,
+     "low80": 11859.2,
+     "high80": 17441.8
+    },
+    {
+     "month": "2028-10",
+     "mean": 24017.0,
+     "low80": 21947.2,
+     "high80": 27529.8
+    },
+    {
+     "month": "2028-11",
+     "mean": 17045.0,
+     "low80": 14975.2,
+     "high80": 20557.8
+    },
+    {
+     "month": "2028-12",
+     "mean": 11873.0,
+     "low80": 9803.2,
+     "high80": 15385.8
+    }
+   ]
+  },
+  "veh_ev": {
+   "history": [
+    {
+     "month": "2017-01",
+     "value": 0.0
+    },
+    {
+     "month": "2017-02",
+     "value": 3.0
+    },
+    {
+     "month": "2017-03",
+     "value": 0.0
+    },
+    {
+     "month": "2017-04",
+     "value": 35.0
+    },
+    {
+     "month": "2017-05",
+     "value": 3.0
+    },
+    {
+     "month": "2017-06",
+     "value": 1.0
+    },
+    {
+     "month": "2017-07",
+     "value": 0.0
+    },
+    {
+     "month": "2017-08",
+     "value": 0.0
+    },
+    {
+     "month": "2017-09",
+     "value": 3.0
+    },
+    {
+     "month": "2017-10",
+     "value": 0.0
+    },
+    {
+     "month": "2017-11",
+     "value": 2.0
+    },
+    {
+     "month": "2017-12",
+     "value": 1.0
+    },
+    {
+     "month": "2018-01",
+     "value": 7.0
+    },
+    {
+     "month": "2018-02",
+     "value": 1.0
+    },
+    {
+     "month": "2018-03",
+     "value": 1.0
+    },
+    {
+     "month": "2018-04",
+     "value": 5.0
+    },
+    {
+     "month": "2018-05",
+     "value": 9.0
+    },
+    {
+     "month": "2018-06",
+     "value": 3.0
+    },
+    {
+     "month": "2018-07",
+     "value": 2.0
+    },
+    {
+     "month": "2018-08",
+     "value": 0.0
+    },
+    {
+     "month": "2018-09",
+     "value": 8.0
+    },
+    {
+     "month": "2018-10",
+     "value": 5.0
+    },
+    {
+     "month": "2018-11",
+     "value": 4.0
+    },
+    {
+     "month": "2018-12",
+     "value": 12.0
+    },
+    {
+     "month": "2019-01",
+     "value": 14.0
+    },
+    {
+     "month": "2019-02",
+     "value": 8.0
+    },
+    {
+     "month": "2019-03",
+     "value": 17.0
+    },
+    {
+     "month": "2019-04",
+     "value": 5.0
+    },
+    {
+     "month": "2019-05",
+     "value": 15.0
+    },
+    {
+     "month": "2019-06",
+     "value": 1.0
+    },
+    {
+     "month": "2019-07",
+     "value": 3.0
+    },
+    {
+     "month": "2019-08",
+     "value": 2.0
+    },
+    {
+     "month": "2019-09",
+     "value": 7.0
+    },
+    {
+     "month": "2019-10",
+     "value": 7.0
+    },
+    {
+     "month": "2019-11",
+     "value": 2.0
+    },
+    {
+     "month": "2019-12",
+     "value": 1.0
+    },
+    {
+     "month": "2020-01",
+     "value": 16.0
+    },
+    {
+     "month": "2020-02",
+     "value": 3.0
+    },
+    {
+     "month": "2020-03",
+     "value": 7.0
+    },
+    {
+     "month": "2020-04",
+     "value": 0.0
+    },
+    {
+     "month": "2020-05",
+     "value": 0.0
+    },
+    {
+     "month": "2020-06",
+     "value": 5.0
+    },
+    {
+     "month": "2020-07",
+     "value": 5.0
+    },
+    {
+     "month": "2020-08",
+     "value": 7.0
+    },
+    {
+     "month": "2020-09",
+     "value": 5.0
+    },
+    {
+     "month": "2020-10",
+     "value": 4.0
+    },
+    {
+     "month": "2020-11",
+     "value": 9.0
+    },
+    {
+     "month": "2020-12",
+     "value": 7.0
+    },
+    {
+     "month": "2021-01",
+     "value": 23.0
+    },
+    {
+     "month": "2021-02",
+     "value": 32.0
+    },
+    {
+     "month": "2021-03",
+     "value": 77.0
+    },
+    {
+     "month": "2021-04",
+     "value": 18.0
+    },
+    {
+     "month": "2021-05",
+     "value": 7.0
+    },
+    {
+     "month": "2021-06",
+     "value": 19.0
+    },
+    {
+     "month": "2021-07",
+     "value": 16.0
+    },
+    {
+     "month": "2021-08",
+     "value": 20.0
+    },
+    {
+     "month": "2021-09",
+     "value": 61.0
+    },
+    {
+     "month": "2021-10",
+     "value": 51.0
+    },
+    {
+     "month": "2021-11",
+     "value": 45.0
+    },
+    {
+     "month": "2021-12",
+     "value": 89.0
+    },
+    {
+     "month": "2022-01",
+     "value": 98.0
+    },
+    {
+     "month": "2022-02",
+     "value": 117.0
+    },
+    {
+     "month": "2022-03",
+     "value": 325.0
+    },
+    {
+     "month": "2022-04",
+     "value": 578.0
+    },
+    {
+     "month": "2022-05",
+     "value": 404.0
+    },
+    {
+     "month": "2022-06",
+     "value": 429.0
+    },
+    {
+     "month": "2022-07",
+     "value": 362.0
+    },
+    {
+     "month": "2022-08",
+     "value": 288.0
+    },
+    {
+     "month": "2022-09",
+     "value": 458.0
+    },
+    {
+     "month": "2022-10",
+     "value": 494.0
+    },
+    {
+     "month": "2022-11",
+     "value": 794.0
+    },
+    {
+     "month": "2022-12",
+     "value": 665.0
+    },
+    {
+     "month": "2023-01",
+     "value": 502.0
+    },
+    {
+     "month": "2023-02",
+     "value": 548.0
+    },
+    {
+     "month": "2023-03",
+     "value": 808.0
+    },
+    {
+     "month": "2023-04",
+     "value": 778.0
+    },
+    {
+     "month": "2023-05",
+     "value": 1066.0
+    },
+    {
+     "month": "2023-06",
+     "value": 201.0
+    },
+    {
+     "month": "2023-07",
+     "value": 551.0
+    },
+    {
+     "month": "2023-08",
+     "value": 423.0
+    },
+    {
+     "month": "2023-09",
+     "value": 565.0
+    },
+    {
+     "month": "2023-10",
+     "value": 798.0
+    },
+    {
+     "month": "2023-11",
+     "value": 561.0
+    },
+    {
+     "month": "2023-12",
+     "value": 427.0
+    },
+    {
+     "month": "2024-01",
+     "value": 532.0
+    },
+    {
+     "month": "2024-02",
+     "value": 516.0
+    },
+    {
+     "month": "2024-03",
+     "value": 840.0
+    },
+    {
+     "month": "2024-04",
+     "value": 464.0
+    },
+    {
+     "month": "2024-05",
+     "value": 515.0
+    },
+    {
+     "month": "2024-06",
+     "value": 532.0
+    },
+    {
+     "month": "2024-07",
+     "value": 732.0
+    },
+    {
+     "month": "2024-08",
+     "value": 512.0
+    },
+    {
+     "month": "2024-09",
+     "value": 536.0
+    },
+    {
+     "month": "2024-10",
+     "value": 1036.0
+    },
+    {
+     "month": "2024-11",
+     "value": 1036.0
+    },
+    {
+     "month": "2024-12",
+     "value": 1036.0
+    },
+    {
+     "month": "2025-01",
+     "value": 490.0
+    },
+    {
+     "month": "2025-02",
+     "value": 384.0
+    },
+    {
+     "month": "2025-03",
+     "value": 642.0
+    },
+    {
+     "month": "2025-04",
+     "value": 612.0
+    },
+    {
+     "month": "2025-05",
+     "value": 643.0
+    },
+    {
+     "month": "2025-06",
+     "value": 690.0
+    },
+    {
+     "month": "2025-07",
+     "value": 642.0
+    },
+    {
+     "month": "2025-08",
+     "value": 643.0
+    },
+    {
+     "month": "2025-09",
+     "value": 808.0
+    },
+    {
+     "month": "2025-10",
+     "value": 817.0
+    },
+    {
+     "month": "2025-11",
+     "value": 695.0
+    },
+    {
+     "month": "2025-12",
+     "value": 653.0
+    },
+    {
+     "month": "2026-01",
+     "value": 693.0
+    },
+    {
+     "month": "2026-02",
+     "value": 578.0
+    },
+    {
+     "month": "2026-03",
+     "value": 1093.0
+    },
+    {
+     "month": "2026-04",
+     "value": 1023.0
+    },
+    {
+     "month": "2026-05",
+     "value": 1067.0
+    },
+    {
+     "month": "2026-06",
+     "value": 1255.0
+    },
+    {
+     "month": "2026-07",
+     "value": 1446.0
+    },
+    {
+     "month": "2026-08",
+     "value": 1105.0
+    },
+    {
+     "month": "2026-09",
+     "value": 1447.0
+    }
+   ],
+   "projection": [
+    {
+     "month": "2027-01",
+     "mean": 876.8745,
+     "low80": 602.0419,
+     "high80": 1151.707
+    },
+    {
+     "month": "2027-02",
+     "mean": 858.3745,
+     "low80": 581.778,
+     "high80": 1134.971
+    },
+    {
+     "month": "2027-03",
+     "mean": 1042.503,
+     "low80": 759.4686,
+     "high80": 1325.5374
+    },
+    {
+     "month": "2027-04",
+     "mean": 1010.8363,
+     "low80": 726.9271,
+     "high80": 1294.7455
+    },
+    {
+     "month": "2027-05",
+     "mean": 1034.2807,
+     "low80": 741.1234,
+     "high80": 1327.4381
+    },
+    {
+     "month": "2027-06",
+     "mean": 967.8363,
+     "low80": 675.8334,
+     "high80": 1259.8392
+    },
+    {
+     "month": "2027-07",
+     "mean": 1015.2108,
+     "low80": 715.8874,
+     "high80": 1314.5342
+    },
+    {
+     "month": "2027-08",
+     "mean": 939.3108,
+     "low80": 655.9983,
+     "high80": 1222.6233
+    },
+    {
+     "month": "2027-09",
+     "mean": 1029.1108,
+     "low80": 733.4565,
+     "high80": 1324.7651
+    },
+    {
+     "month": "2027-10",
+     "mean": 1054.3253,
+     "low80": 767.6082,
+     "high80": 1341.0424
+    },
+    {
+     "month": "2027-11",
+     "mean": 1047.2142,
+     "low80": 755.6531,
+     "high80": 1338.7753
+    },
+    {
+     "month": "2027-12",
+     "mean": 1018.6586,
+     "low80": 730.0674,
+     "high80": 1307.2499
+    },
+    {
+     "month": "2028-01",
+     "mean": 993.0549,
+     "low80": 713.7648,
+     "high80": 1272.3451
+    },
+    {
+     "month": "2028-02",
+     "mean": 974.5549,
+     "low80": 693.5875,
+     "high80": 1255.5223
+    },
+    {
+     "month": "2028-03",
+     "mean": 1159.0017,
+     "low80": 870.6044,
+     "high80": 1447.399
+    },
+    {
+     "month": "2028-04",
+     "mean": 1127.3351,
+     "low80": 838.2107,
+     "high80": 1416.4594
+    },
+    {
+     "month": "2028-05",
+     "mean": 1150.7795,
+     "low80": 851.9819,
+     "high80": 1449.5771
+    },
+    {
+     "month": "2028-06",
+     "mean": 1084.3351,
+     "low80": 786.3364,
+     "high80": 1382.3337
+    },
+    {
+     "month": "2028-07",
+     "mean": 1131.7096,
+     "low80": 825.39,
+     "high80": 1438.0292
+    },
+    {
+     "month": "2028-08",
+     "mean": 1055.8096,
+     "low80": 766.6749,
+     "high80": 1344.9442
+    },
+    {
+     "month": "2028-09",
+     "mean": 1145.6096,
+     "low80": 843.3534,
+     "high80": 1447.8658
+    },
+    {
+     "month": "2028-10",
+     "mean": 1170.8241,
+     "low80": 878.6696,
+     "high80": 1462.9785
+    },
+    {
+     "month": "2028-11",
+     "mean": 1163.7129,
+     "low80": 866.4628,
+     "high80": 1460.9631
+    },
+    {
+     "month": "2028-12",
+     "mean": 1135.1574,
+     "low80": 840.9419,
+     "high80": 1429.3729
+    }
+   ]
+  },
+  "rera_active": {
+   "history": [
+    {
+     "month": "2017-01",
+     "value": 726.0
+    },
+    {
+     "month": "2017-02",
+     "value": 740.0
+    },
+    {
+     "month": "2017-03",
+     "value": 758.0
+    },
+    {
+     "month": "2017-04",
+     "value": 791.0
+    },
+    {
+     "month": "2017-05",
+     "value": 814.0
+    },
+    {
+     "month": "2017-06",
+     "value": 830.0
+    },
+    {
+     "month": "2017-07",
+     "value": 843.0
+    },
+    {
+     "month": "2017-08",
+     "value": 851.0
+    },
+    {
+     "month": "2017-09",
+     "value": 876.0
+    },
+    {
+     "month": "2017-10",
+     "value": 890.0
+    },
+    {
+     "month": "2017-11",
+     "value": 902.0
+    },
+    {
+     "month": "2017-12",
+     "value": 912.0
+    },
+    {
+     "month": "2018-01",
+     "value": 931.0
+    },
+    {
+     "month": "2018-02",
+     "value": 950.0
+    },
+    {
+     "month": "2018-03",
+     "value": 962.0
+    },
+    {
+     "month": "2018-04",
+     "value": 975.0
+    },
+    {
+     "month": "2018-05",
+     "value": 1005.0
+    },
+    {
+     "month": "2018-06",
+     "value": 1022.0
+    },
+    {
+     "month": "2018-07",
+     "value": 1033.0
+    },
+    {
+     "month": "2018-08",
+     "value": 1035.0
+    },
+    {
+     "month": "2018-09",
+     "value": 1048.0
+    },
+    {
+     "month": "2018-10",
+     "value": 1061.0
+    },
+    {
+     "month": "2018-11",
+     "value": 1070.0
+    },
+    {
+     "month": "2018-12",
+     "value": 1092.0
+    },
+    {
+     "month": "2019-01",
+     "value": 1079.0
+    },
+    {
+     "month": "2019-02",
+     "value": 1103.0
+    },
+    {
+     "month": "2019-03",
+     "value": 1126.0
+    },
+    {
+     "month": "2019-04",
+     "value": 1110.0
+    },
+    {
+     "month": "2019-05",
+     "value": 1117.0
+    },
+    {
+     "month": "2019-06",
+     "value": 1129.0
+    },
+    {
+     "month": "2019-07",
+     "value": 1128.0
+    },
+    {
+     "month": "2019-08",
+     "value": 1131.0
+    },
+    {
+     "month": "2019-09",
+     "value": 1129.0
+    },
+    {
+     "month": "2019-10",
+     "value": 1135.0
+    },
+    {
+     "month": "2019-11",
+     "value": 1141.0
+    },
+    {
+     "month": "2019-12",
+     "value": 1144.0
+    },
+    {
+     "month": "2020-01",
+     "value": 1060.0
+    },
+    {
+     "month": "2020-02",
+     "value": 1072.0
+    },
+    {
+     "month": "2020-03",
+     "value": 1084.0
+    },
+    {
+     "month": "2020-04",
+     "value": 1061.0
+    },
+    {
+     "month": "2020-05",
+     "value": 1064.0
+    },
+    {
+     "month": "2020-06",
+     "value": 1081.0
+    },
+    {
+     "month": "2020-07",
+     "value": 1099.0
+    },
+    {
+     "month": "2020-08",
+     "value": 1122.0
+    },
+    {
+     "month": "2020-09",
+     "value": 1144.0
+    },
+    {
+     "month": "2020-10",
+     "value": 1136.0
+    },
+    {
+     "month": "2020-11",
+     "value": 1165.0
+    },
+    {
+     "month": "2020-12",
+     "value": 1188.0
+    },
+    {
+     "month": "2021-01",
+     "value": 1186.0
+    },
+    {
+     "month": "2021-02",
+     "value": 1202.0
+    },
+    {
+     "month": "2021-03",
+     "value": 1217.0
+    },
+    {
+     "month": "2021-04",
+     "value": 1225.0
+    },
+    {
+     "month": "2021-05",
+     "value": 1237.0
+    },
+    {
+     "month": "2021-06",
+     "value": 1261.0
+    },
+    {
+     "month": "2021-07",
+     "value": 1192.0
+    },
+    {
+     "month": "2021-08",
+     "value": 1212.0
+    },
+    {
+     "month": "2021-09",
+     "value": 1222.0
+    },
+    {
+     "month": "2021-10",
+     "value": 1234.0
+    },
+    {
+     "month": "2021-11",
+     "value": 1249.0
+    },
+    {
+     "month": "2021-12",
+     "value": 1265.0
+    },
+    {
+     "month": "2022-01",
+     "value": 1271.0
+    },
+    {
+     "month": "2022-02",
+     "value": 1278.0
+    },
+    {
+     "month": "2022-03",
+     "value": 1307.0
+    },
+    {
+     "month": "2022-04",
+     "value": 1316.0
+    },
+    {
+     "month": "2022-05",
+     "value": 1327.0
+    },
+    {
+     "month": "2022-06",
+     "value": 1352.0
+    },
+    {
+     "month": "2022-07",
+     "value": 1298.0
+    },
+    {
+     "month": "2022-08",
+     "value": 1320.0
+    },
+    {
+     "month": "2022-09",
+     "value": 1347.0
+    },
+    {
+     "month": "2022-10",
+     "value": 1335.0
+    },
+    {
+     "month": "2022-11",
+     "value": 1353.0
+    },
+    {
+     "month": "2022-12",
+     "value": 1362.0
+    },
+    {
+     "month": "2023-01",
+     "value": 1359.0
+    },
+    {
+     "month": "2023-02",
+     "value": 1371.0
+    },
+    {
+     "month": "2023-03",
+     "value": 1384.0
+    },
+    {
+     "month": "2023-04",
+     "value": 1402.0
+    },
+    {
+     "month": "2023-05",
+     "value": 1426.0
+    },
+    {
+     "month": "2023-06",
+     "value": 1445.0
+    },
+    {
+     "month": "2023-07",
+     "value": 1361.0
+    },
+    {
+     "month": "2023-08",
+     "value": 1372.0
+    },
+    {
+     "month": "2023-09",
+     "value": 1387.0
+    },
+    {
+     "month": "2023-10",
+     "value": 1378.0
+    },
+    {
+     "month": "2023-11",
+     "value": 1386.0
+    },
+    {
+     "month": "2023-12",
+     "value": 1399.0
+    },
+    {
+     "month": "2024-01",
+     "value": 1389.0
+    },
+    {
+     "month": "2024-02",
+     "value": 1405.0
+    },
+    {
+     "month": "2024-03",
+     "value": 1422.0
+    },
+    {
+     "month": "2024-04",
+     "value": 1427.0
+    },
+    {
+     "month": "2024-05",
+     "value": 1440.0
+    },
+    {
+     "month": "2024-06",
+     "value": 1452.0
+    },
+    {
+     "month": "2024-07",
+     "value": 1403.0
+    },
+    {
+     "month": "2024-08",
+     "value": 1405.0
+    },
+    {
+     "month": "2024-09",
+     "value": 1409.0
+    },
+    {
+     "month": "2024-10",
+     "value": 1409.0
+    },
+    {
+     "month": "2024-11",
+     "value": 1412.0
+    },
+    {
+     "month": "2024-12",
+     "value": 1419.0
+    },
+    {
+     "month": "2025-01",
+     "value": 1374.0
+    },
+    {
+     "month": "2025-02",
+     "value": 1387.0
+    },
+    {
+     "month": "2025-03",
+     "value": 1399.0
+    },
+    {
+     "month": "2025-04",
+     "value": 1386.0
+    },
+    {
+     "month": "2025-05",
+     "value": 1398.0
+    },
+    {
+     "month": "2025-06",
+     "value": 1406.0
+    },
+    {
+     "month": "2025-07",
+     "value": 1340.0
+    },
+    {
+     "month": "2025-08",
+     "value": 1342.0
+    },
+    {
+     "month": "2025-09",
+     "value": 1359.0
+    },
+    {
+     "month": "2025-10",
+     "value": 1360.0
+    },
+    {
+     "month": "2025-11",
+     "value": 1363.0
+    },
+    {
+     "month": "2025-12",
+     "value": 1375.0
+    },
+    {
+     "month": "2026-01",
+     "value": 1264.0
+    },
+    {
+     "month": "2026-02",
+     "value": 1274.0
+    },
+    {
+     "month": "2026-03",
+     "value": 1278.0
+    },
+    {
+     "month": "2026-04",
+     "value": 1244.0
+    },
+    {
+     "month": "2026-05",
+     "value": 1249.0
+    },
+    {
+     "month": "2026-06",
+     "value": 1255.0
+    },
+    {
+     "month": "2026-07",
+     "value": 1222.0
+    },
+    {
+     "month": "2026-08",
+     "value": 1212.0
+    },
+    {
+     "month": "2026-09",
+     "value": 1214.0
+    },
+    {
+     "month": "2026-10",
+     "value": 1207.0
+    },
+    {
+     "month": "2026-11",
+     "value": 1197.0
+    },
+    {
+     "month": "2026-12",
+     "value": 1197.0
+    }
+   ],
+   "projection": [
+    {
+     "month": "2027-01",
+     "mean": 1264.0,
+     "low80": 1146.5,
+     "high80": 1435.9
+    },
+    {
+     "month": "2027-02",
+     "mean": 1274.0,
+     "low80": 1156.5,
+     "high80": 1445.9
+    },
+    {
+     "month": "2027-03",
+     "mean": 1278.0,
+     "low80": 1160.5,
+     "high80": 1449.9
+    },
+    {
+     "month": "2027-04",
+     "mean": 1244.0,
+     "low80": 1126.5,
+     "high80": 1415.9
+    },
+    {
+     "month": "2027-05",
+     "mean": 1249.0,
+     "low80": 1131.5,
+     "high80": 1420.9
+    },
+    {
+     "month": "2027-06",
+     "mean": 1255.0,
+     "low80": 1137.5,
+     "high80": 1426.9
+    },
+    {
+     "month": "2027-07",
+     "mean": 1222.0,
+     "low80": 1104.5,
+     "high80": 1393.9
+    },
+    {
+     "month": "2027-08",
+     "mean": 1212.0,
+     "low80": 1094.5,
+     "high80": 1383.9
+    },
+    {
+     "month": "2027-09",
+     "mean": 1214.0,
+     "low80": 1096.5,
+     "high80": 1385.9
+    },
+    {
+     "month": "2027-10",
+     "mean": 1207.0,
+     "low80": 1089.5,
+     "high80": 1378.9
+    },
+    {
+     "month": "2027-11",
+     "mean": 1197.0,
+     "low80": 1079.5,
+     "high80": 1368.9
+    },
+    {
+     "month": "2027-12",
+     "mean": 1197.0,
+     "low80": 1079.5,
+     "high80": 1368.9
+    },
+    {
+     "month": "2028-01",
+     "mean": 1264.0,
+     "low80": 1146.5,
+     "high80": 1435.9
+    },
+    {
+     "month": "2028-02",
+     "mean": 1274.0,
+     "low80": 1156.5,
+     "high80": 1445.9
+    },
+    {
+     "month": "2028-03",
+     "mean": 1278.0,
+     "low80": 1160.5,
+     "high80": 1449.9
+    },
+    {
+     "month": "2028-04",
+     "mean": 1244.0,
+     "low80": 1126.5,
+     "high80": 1415.9
+    },
+    {
+     "month": "2028-05",
+     "mean": 1249.0,
+     "low80": 1131.5,
+     "high80": 1420.9
+    },
+    {
+     "month": "2028-06",
+     "mean": 1255.0,
+     "low80": 1137.5,
+     "high80": 1426.9
+    },
+    {
+     "month": "2028-07",
+     "mean": 1222.0,
+     "low80": 1104.5,
+     "high80": 1393.9
+    },
+    {
+     "month": "2028-08",
+     "mean": 1212.0,
+     "low80": 1094.5,
+     "high80": 1383.9
+    },
+    {
+     "month": "2028-09",
+     "mean": 1214.0,
+     "low80": 1096.5,
+     "high80": 1385.9
+    },
+    {
+     "month": "2028-10",
+     "mean": 1207.0,
+     "low80": 1089.5,
+     "high80": 1378.9
+    },
+    {
+     "month": "2028-11",
+     "mean": 1197.0,
+     "low80": 1079.5,
+     "high80": 1368.9
+    },
+    {
+     "month": "2028-12",
+     "mean": 1197.0,
+     "low80": 1079.5,
+     "high80": 1368.9
+    }
+   ]
+  },
+  "rera_bhayli": {
+   "history": [
+    {
+     "month": "2017-01",
+     "value": 73.0
+    },
+    {
+     "month": "2017-02",
+     "value": 77.0
+    },
+    {
+     "month": "2017-03",
+     "value": 79.0
+    },
+    {
+     "month": "2017-04",
+     "value": 82.0
+    },
+    {
+     "month": "2017-05",
+     "value": 83.0
+    },
+    {
+     "month": "2017-06",
+     "value": 87.0
+    },
+    {
+     "month": "2017-07",
+     "value": 88.0
+    },
+    {
+     "month": "2017-08",
+     "value": 89.0
+    },
+    {
+     "month": "2017-09",
+     "value": 89.0
+    },
+    {
+     "month": "2017-10",
+     "value": 91.0
+    },
+    {
+     "month": "2017-11",
+     "value": 92.0
+    },
+    {
+     "month": "2017-12",
+     "value": 92.0
+    },
+    {
+     "month": "2018-01",
+     "value": 95.0
+    },
+    {
+     "month": "2018-02",
+     "value": 97.0
+    },
+    {
+     "month": "2018-03",
+     "value": 98.0
+    },
+    {
+     "month": "2018-04",
+     "value": 99.0
+    },
+    {
+     "month": "2018-05",
+     "value": 100.0
+    },
+    {
+     "month": "2018-06",
+     "value": 101.0
+    },
+    {
+     "month": "2018-07",
+     "value": 105.0
+    },
+    {
+     "month": "2018-08",
+     "value": 106.0
+    },
+    {
+     "month": "2018-09",
+     "value": 111.0
+    },
+    {
+     "month": "2018-10",
+     "value": 113.0
+    },
+    {
+     "month": "2018-11",
+     "value": 114.0
+    },
+    {
+     "month": "2018-12",
+     "value": 115.0
+    },
+    {
+     "month": "2019-01",
+     "value": 115.0
+    },
+    {
+     "month": "2019-02",
+     "value": 119.0
+    },
+    {
+     "month": "2019-03",
+     "value": 121.0
+    },
+    {
+     "month": "2019-04",
+     "value": 119.0
+    },
+    {
+     "month": "2019-05",
+     "value": 118.0
+    },
+    {
+     "month": "2019-06",
+     "value": 119.0
+    },
+    {
+     "month": "2019-07",
+     "value": 118.0
+    },
+    {
+     "month": "2019-08",
+     "value": 117.0
+    },
+    {
+     "month": "2019-09",
+     "value": 117.0
+    },
+    {
+     "month": "2019-10",
+     "value": 114.0
+    },
+    {
+     "month": "2019-11",
+     "value": 113.0
+    },
+    {
+     "month": "2019-12",
+     "value": 113.0
+    },
+    {
+     "month": "2020-01",
+     "value": 105.0
+    },
+    {
+     "month": "2020-02",
+     "value": 105.0
+    },
+    {
+     "month": "2020-03",
+     "value": 104.0
+    },
+    {
+     "month": "2020-04",
+     "value": 103.0
+    },
+    {
+     "month": "2020-05",
+     "value": 103.0
+    },
+    {
+     "month": "2020-06",
+     "value": 103.0
+    },
+    {
+     "month": "2020-07",
+     "value": 103.0
+    },
+    {
+     "month": "2020-08",
+     "value": 102.0
+    },
+    {
+     "month": "2020-09",
+     "value": 102.0
+    },
+    {
+     "month": "2020-10",
+     "value": 99.0
+    },
+    {
+     "month": "2020-11",
+     "value": 99.0
+    },
+    {
+     "month": "2020-12",
+     "value": 99.0
+    },
+    {
+     "month": "2021-01",
+     "value": 96.0
+    },
+    {
+     "month": "2021-02",
+     "value": 94.0
+    },
+    {
+     "month": "2021-03",
+     "value": 92.0
+    },
+    {
+     "month": "2021-04",
+     "value": 92.0
+    },
+    {
+     "month": "2021-05",
+     "value": 91.0
+    },
+    {
+     "month": "2021-06",
+     "value": 91.0
+    },
+    {
+     "month": "2021-07",
+     "value": 83.0
+    },
+    {
+     "month": "2021-08",
+     "value": 83.0
+    },
+    {
+     "month": "2021-09",
+     "value": 81.0
+    },
+    {
+     "month": "2021-10",
+     "value": 78.0
+    },
+    {
+     "month": "2021-11",
+     "value": 79.0
+    },
+    {
+     "month": "2021-12",
+     "value": 80.0
+    },
+    {
+     "month": "2022-01",
+     "value": 78.0
+    },
+    {
+     "month": "2022-02",
+     "value": 77.0
+    },
+    {
+     "month": "2022-03",
+     "value": 77.0
+    },
+    {
+     "month": "2022-04",
+     "value": 74.0
+    },
+    {
+     "month": "2022-05",
+     "value": 74.0
+    },
+    {
+     "month": "2022-06",
+     "value": 75.0
+    },
+    {
+     "month": "2022-07",
+     "value": 68.0
+    },
+    {
+     "month": "2022-08",
+     "value": 67.0
+    },
+    {
+     "month": "2022-09",
+     "value": 66.0
+    },
+    {
+     "month": "2022-10",
+     "value": 59.0
+    },
+    {
+     "month": "2022-11",
+     "value": 59.0
+    },
+    {
+     "month": "2022-12",
+     "value": 60.0
+    },
+    {
+     "month": "2023-01",
+     "value": 60.0
+    },
+    {
+     "month": "2023-02",
+     "value": 60.0
+    },
+    {
+     "month": "2023-03",
+     "value": 58.0
+    },
+    {
+     "month": "2023-04",
+     "value": 59.0
+    },
+    {
+     "month": "2023-05",
+     "value": 59.0
+    },
+    {
+     "month": "2023-06",
+     "value": 60.0
+    },
+    {
+     "month": "2023-07",
+     "value": 53.0
+    },
+    {
+     "month": "2023-08",
+     "value": 54.0
+    },
+    {
+     "month": "2023-09",
+     "value": 54.0
+    },
+    {
+     "month": "2023-10",
+     "value": 51.0
+    },
+    {
+     "month": "2023-11",
+     "value": 53.0
+    },
+    {
+     "month": "2023-12",
+     "value": 57.0
+    },
+    {
+     "month": "2024-01",
+     "value": 59.0
+    },
+    {
+     "month": "2024-02",
+     "value": 61.0
+    },
+    {
+     "month": "2024-03",
+     "value": 61.0
+    },
+    {
+     "month": "2024-04",
+     "value": 62.0
+    },
+    {
+     "month": "2024-05",
+     "value": 65.0
+    },
+    {
+     "month": "2024-06",
+     "value": 67.0
+    },
+    {
+     "month": "2024-07",
+     "value": 61.0
+    },
+    {
+     "month": "2024-08",
+     "value": 63.0
+    },
+    {
+     "month": "2024-09",
+     "value": 63.0
+    },
+    {
+     "month": "2024-10",
+     "value": 63.0
+    },
+    {
+     "month": "2024-11",
+     "value": 65.0
+    },
+    {
+     "month": "2024-12",
+     "value": 67.0
+    },
+    {
+     "month": "2025-01",
+     "value": 71.0
+    },
+    {
+     "month": "2025-02",
+     "value": 72.0
+    },
+    {
+     "month": "2025-03",
+     "value": 71.0
+    },
+    {
+     "month": "2025-04",
+     "value": 75.0
+    },
+    {
+     "month": "2025-05",
+     "value": 80.0
+    },
+    {
+     "month": "2025-06",
+     "value": 82.0
+    },
+    {
+     "month": "2025-07",
+     "value": 81.0
+    },
+    {
+     "month": "2025-08",
+     "value": 82.0
+    },
+    {
+     "month": "2025-09",
+     "value": 85.0
+    },
+    {
+     "month": "2025-10",
+     "value": 85.0
+    },
+    {
+     "month": "2025-11",
+     "value": 84.0
+    },
+    {
+     "month": "2025-12",
+     "value": 89.0
+    },
+    {
+     "month": "2026-01",
+     "value": 89.0
+    },
+    {
+     "month": "2026-02",
+     "value": 88.0
+    },
+    {
+     "month": "2026-03",
+     "value": 89.0
+    },
+    {
+     "month": "2026-04",
+     "value": 90.0
+    },
+    {
+     "month": "2026-05",
+     "value": 91.0
+    },
+    {
+     "month": "2026-06",
+     "value": 92.0
+    },
+    {
+     "month": "2026-07",
+     "value": 89.0
+    },
+    {
+     "month": "2026-08",
+     "value": 90.0
+    },
+    {
+     "month": "2026-09",
+     "value": 90.0
+    },
+    {
+     "month": "2026-10",
+     "value": 91.0
+    },
+    {
+     "month": "2026-11",
+     "value": 87.0
+    },
+    {
+     "month": "2026-12",
+     "value": 87.0
+    }
+   ],
+   "projection": [
+    {
+     "month": "2027-01",
+     "mean": 89.0,
+     "low80": 70.1,
+     "high80": 110.8
+    },
+    {
+     "month": "2027-02",
+     "mean": 88.0,
+     "low80": 69.1,
+     "high80": 109.8
+    },
+    {
+     "month": "2027-03",
+     "mean": 89.0,
+     "low80": 70.1,
+     "high80": 110.8
+    },
+    {
+     "month": "2027-04",
+     "mean": 90.0,
+     "low80": 71.1,
+     "high80": 111.8
+    },
+    {
+     "month": "2027-05",
+     "mean": 91.0,
+     "low80": 72.1,
+     "high80": 112.8
+    },
+    {
+     "month": "2027-06",
+     "mean": 92.0,
+     "low80": 73.1,
+     "high80": 113.8
+    },
+    {
+     "month": "2027-07",
+     "mean": 89.0,
+     "low80": 70.1,
+     "high80": 110.8
+    },
+    {
+     "month": "2027-08",
+     "mean": 90.0,
+     "low80": 71.1,
+     "high80": 111.8
+    },
+    {
+     "month": "2027-09",
+     "mean": 90.0,
+     "low80": 71.1,
+     "high80": 111.8
+    },
+    {
+     "month": "2027-10",
+     "mean": 91.0,
+     "low80": 72.1,
+     "high80": 112.8
+    },
+    {
+     "month": "2027-11",
+     "mean": 87.0,
+     "low80": 68.1,
+     "high80": 108.8
+    },
+    {
+     "month": "2027-12",
+     "mean": 87.0,
+     "low80": 68.1,
+     "high80": 108.8
+    },
+    {
+     "month": "2028-01",
+     "mean": 89.0,
+     "low80": 70.1,
+     "high80": 110.8
+    },
+    {
+     "month": "2028-02",
+     "mean": 88.0,
+     "low80": 69.1,
+     "high80": 109.8
+    },
+    {
+     "month": "2028-03",
+     "mean": 89.0,
+     "low80": 70.1,
+     "high80": 110.8
+    },
+    {
+     "month": "2028-04",
+     "mean": 90.0,
+     "low80": 71.1,
+     "high80": 111.8
+    },
+    {
+     "month": "2028-05",
+     "mean": 91.0,
+     "low80": 72.1,
+     "high80": 112.8
+    },
+    {
+     "month": "2028-06",
+     "mean": 92.0,
+     "low80": 73.1,
+     "high80": 113.8
+    },
+    {
+     "month": "2028-07",
+     "mean": 89.0,
+     "low80": 70.1,
+     "high80": 110.8
+    },
+    {
+     "month": "2028-08",
+     "mean": 90.0,
+     "low80": 71.1,
+     "high80": 111.8
+    },
+    {
+     "month": "2028-09",
+     "mean": 90.0,
+     "low80": 71.1,
+     "high80": 111.8
+    },
+    {
+     "month": "2028-10",
+     "mean": 91.0,
+     "low80": 72.1,
+     "high80": 112.8
+    },
+    {
+     "month": "2028-11",
+     "mean": 87.0,
+     "low80": 68.1,
+     "high80": 108.8
+    },
+    {
+     "month": "2028-12",
+     "mean": 87.0,
+     "low80": 68.1,
+     "high80": 108.8
+    }
+   ]
+  },
+  "built_share": {
+   "history": [
+    {
+     "month": "2017-01",
+     "value": 24.63
+    },
+    {
+     "month": "2017-02",
+     "value": 24.63
+    },
+    {
+     "month": "2017-03",
+     "value": 24.63
+    },
+    {
+     "month": "2017-04",
+     "value": 24.63
+    },
+    {
+     "month": "2017-05",
+     "value": 24.63
+    },
+    {
+     "month": "2017-06",
+     "value": 24.63
+    },
+    {
+     "month": "2017-07",
+     "value": 24.63
+    },
+    {
+     "month": "2017-08",
+     "value": 24.63
+    },
+    {
+     "month": "2017-09",
+     "value": 24.63
+    },
+    {
+     "month": "2017-10",
+     "value": 24.63
+    },
+    {
+     "month": "2017-11",
+     "value": 24.63
+    },
+    {
+     "month": "2017-12",
+     "value": 24.63
+    },
+    {
+     "month": "2018-01",
+     "value": 25.8
+    },
+    {
+     "month": "2018-02",
+     "value": 25.8
+    },
+    {
+     "month": "2018-03",
+     "value": 25.8
+    },
+    {
+     "month": "2018-04",
+     "value": 25.8
+    },
+    {
+     "month": "2018-05",
+     "value": 25.8
+    },
+    {
+     "month": "2018-06",
+     "value": 25.8
+    },
+    {
+     "month": "2018-07",
+     "value": 25.8
+    },
+    {
+     "month": "2018-08",
+     "value": 25.8
+    },
+    {
+     "month": "2018-09",
+     "value": 25.8
+    },
+    {
+     "month": "2018-10",
+     "value": 25.8
+    },
+    {
+     "month": "2018-11",
+     "value": 25.8
+    },
+    {
+     "month": "2018-12",
+     "value": 25.8
+    },
+    {
+     "month": "2019-01",
+     "value": 25.94
+    },
+    {
+     "month": "2019-02",
+     "value": 25.94
+    },
+    {
+     "month": "2019-03",
+     "value": 25.94
+    },
+    {
+     "month": "2019-04",
+     "value": 25.94
+    },
+    {
+     "month": "2019-05",
+     "value": 25.94
+    },
+    {
+     "month": "2019-06",
+     "value": 25.94
+    },
+    {
+     "month": "2019-07",
+     "value": 25.94
+    },
+    {
+     "month": "2019-08",
+     "value": 25.94
+    },
+    {
+     "month": "2019-09",
+     "value": 25.94
+    },
+    {
+     "month": "2019-10",
+     "value": 25.94
+    },
+    {
+     "month": "2019-11",
+     "value": 25.94
+    },
+    {
+     "month": "2019-12",
+     "value": 25.94
+    },
+    {
+     "month": "2020-01",
+     "value": 26.99
+    },
+    {
+     "month": "2020-02",
+     "value": 26.99
+    },
+    {
+     "month": "2020-03",
+     "value": 26.99
+    },
+    {
+     "month": "2020-04",
+     "value": 26.99
+    },
+    {
+     "month": "2020-05",
+     "value": 26.99
+    },
+    {
+     "month": "2020-06",
+     "value": 26.99
+    },
+    {
+     "month": "2020-07",
+     "value": 26.99
+    },
+    {
+     "month": "2020-08",
+     "value": 26.99
+    },
+    {
+     "month": "2020-09",
+     "value": 26.99
+    },
+    {
+     "month": "2020-10",
+     "value": 26.99
+    },
+    {
+     "month": "2020-11",
+     "value": 26.99
+    },
+    {
+     "month": "2020-12",
+     "value": 26.99
+    },
+    {
+     "month": "2021-01",
+     "value": 27.57
+    },
+    {
+     "month": "2021-02",
+     "value": 27.57
+    },
+    {
+     "month": "2021-03",
+     "value": 27.57
+    },
+    {
+     "month": "2021-04",
+     "value": 27.57
+    },
+    {
+     "month": "2021-05",
+     "value": 27.57
+    },
+    {
+     "month": "2021-06",
+     "value": 27.57
+    },
+    {
+     "month": "2021-07",
+     "value": 27.57
+    },
+    {
+     "month": "2021-08",
+     "value": 27.57
+    },
+    {
+     "month": "2021-09",
+     "value": 27.57
+    },
+    {
+     "month": "2021-10",
+     "value": 27.57
+    },
+    {
+     "month": "2021-11",
+     "value": 27.57
+    },
+    {
+     "month": "2021-12",
+     "value": 27.57
+    },
+    {
+     "month": "2022-01",
+     "value": 28.93
+    },
+    {
+     "month": "2022-02",
+     "value": 28.93
+    },
+    {
+     "month": "2022-03",
+     "value": 28.93
+    },
+    {
+     "month": "2022-04",
+     "value": 28.93
+    },
+    {
+     "month": "2022-05",
+     "value": 28.93
+    },
+    {
+     "month": "2022-06",
+     "value": 28.93
+    },
+    {
+     "month": "2022-07",
+     "value": 28.93
+    },
+    {
+     "month": "2022-08",
+     "value": 28.93
+    },
+    {
+     "month": "2022-09",
+     "value": 28.93
+    },
+    {
+     "month": "2022-10",
+     "value": 28.93
+    },
+    {
+     "month": "2022-11",
+     "value": 28.93
+    },
+    {
+     "month": "2022-12",
+     "value": 28.93
+    },
+    {
+     "month": "2023-01",
+     "value": 30.5
+    },
+    {
+     "month": "2023-02",
+     "value": 30.5
+    },
+    {
+     "month": "2023-03",
+     "value": 30.5
+    },
+    {
+     "month": "2023-04",
+     "value": 30.5
+    },
+    {
+     "month": "2023-05",
+     "value": 30.5
+    },
+    {
+     "month": "2023-06",
+     "value": 30.5
+    },
+    {
+     "month": "2023-07",
+     "value": 30.5
+    },
+    {
+     "month": "2023-08",
+     "value": 30.5
+    },
+    {
+     "month": "2023-09",
+     "value": 30.5
+    },
+    {
+     "month": "2023-10",
+     "value": 30.5
+    },
+    {
+     "month": "2023-11",
+     "value": 30.5
+    },
+    {
+     "month": "2023-12",
+     "value": 30.5
+    },
+    {
+     "month": "2024-01",
+     "value": 31.27
+    },
+    {
+     "month": "2024-02",
+     "value": 31.27
+    },
+    {
+     "month": "2024-03",
+     "value": 31.27
+    },
+    {
+     "month": "2024-04",
+     "value": 31.27
+    },
+    {
+     "month": "2024-05",
+     "value": 31.27
+    },
+    {
+     "month": "2024-06",
+     "value": 31.27
+    },
+    {
+     "month": "2024-07",
+     "value": 31.27
+    },
+    {
+     "month": "2024-08",
+     "value": 31.27
+    },
+    {
+     "month": "2024-09",
+     "value": 31.27
+    },
+    {
+     "month": "2024-10",
+     "value": 31.27
+    },
+    {
+     "month": "2024-11",
+     "value": 31.27
+    },
+    {
+     "month": "2024-12",
+     "value": 31.27
+    },
+    {
+     "month": "2025-01",
+     "value": 29.76
+    },
+    {
+     "month": "2025-02",
+     "value": 29.76
+    },
+    {
+     "month": "2025-03",
+     "value": 29.76
+    },
+    {
+     "month": "2025-04",
+     "value": 29.76
+    },
+    {
+     "month": "2025-05",
+     "value": 29.76
+    },
+    {
+     "month": "2025-06",
+     "value": 29.76
+    },
+    {
+     "month": "2025-07",
+     "value": 29.76
+    },
+    {
+     "month": "2025-08",
+     "value": 29.76
+    },
+    {
+     "month": "2025-09",
+     "value": 29.76
+    },
+    {
+     "month": "2025-10",
+     "value": 29.76
+    },
+    {
+     "month": "2025-11",
+     "value": 29.76
+    },
+    {
+     "month": "2025-12",
+     "value": 29.76
+    },
+    {
+     "month": "2026-01",
+     "value": 31.6
+    },
+    {
+     "month": "2026-02",
+     "value": 31.6
+    },
+    {
+     "month": "2026-03",
+     "value": 31.6
+    },
+    {
+     "month": "2026-04",
+     "value": 31.6
+    },
+    {
+     "month": "2026-05",
+     "value": 31.6
+    },
+    {
+     "month": "2026-06",
+     "value": 31.6
+    },
+    {
+     "month": "2026-07",
+     "value": 31.6
+    },
+    {
+     "month": "2026-08",
+     "value": 31.6
+    },
+    {
+     "month": "2026-09",
+     "value": 31.6
+    },
+    {
+     "month": "2026-10",
+     "value": 31.6
+    },
+    {
+     "month": "2026-11",
+     "value": 31.6
+    },
+    {
+     "month": "2026-12",
+     "value": 31.6
+    }
+   ],
+   "projection": [
+    {
+     "month": "2027-01",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    },
+    {
+     "month": "2027-02",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    },
+    {
+     "month": "2027-03",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    },
+    {
+     "month": "2027-04",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    },
+    {
+     "month": "2027-05",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    },
+    {
+     "month": "2027-06",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    },
+    {
+     "month": "2027-07",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    },
+    {
+     "month": "2027-08",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    },
+    {
+     "month": "2027-09",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    },
+    {
+     "month": "2027-10",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    },
+    {
+     "month": "2027-11",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    },
+    {
+     "month": "2027-12",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    },
+    {
+     "month": "2028-01",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    },
+    {
+     "month": "2028-02",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    },
+    {
+     "month": "2028-03",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    },
+    {
+     "month": "2028-04",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    },
+    {
+     "month": "2028-05",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    },
+    {
+     "month": "2028-06",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    },
+    {
+     "month": "2028-07",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    },
+    {
+     "month": "2028-08",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    },
+    {
+     "month": "2028-09",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    },
+    {
+     "month": "2028-10",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    },
+    {
+     "month": "2028-11",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    },
+    {
+     "month": "2028-12",
+     "mean": 31.6,
+     "low80": 30.09,
+     "high80": 33.44
+    }
+   ]
+  },
+  "tree_share": {
+   "history": [
+    {
+     "month": "2017-01",
+     "value": 13.36
+    },
+    {
+     "month": "2017-02",
+     "value": 13.36
+    },
+    {
+     "month": "2017-03",
+     "value": 13.36
+    },
+    {
+     "month": "2017-04",
+     "value": 13.36
+    },
+    {
+     "month": "2017-05",
+     "value": 13.36
+    },
+    {
+     "month": "2017-06",
+     "value": 13.36
+    },
+    {
+     "month": "2017-07",
+     "value": 13.36
+    },
+    {
+     "month": "2017-08",
+     "value": 13.36
+    },
+    {
+     "month": "2017-09",
+     "value": 13.36
+    },
+    {
+     "month": "2017-10",
+     "value": 13.36
+    },
+    {
+     "month": "2017-11",
+     "value": 13.36
+    },
+    {
+     "month": "2017-12",
+     "value": 13.36
+    },
+    {
+     "month": "2018-01",
+     "value": 10.2
+    },
+    {
+     "month": "2018-02",
+     "value": 10.2
+    },
+    {
+     "month": "2018-03",
+     "value": 10.2
+    },
+    {
+     "month": "2018-04",
+     "value": 10.2
+    },
+    {
+     "month": "2018-05",
+     "value": 10.2
+    },
+    {
+     "month": "2018-06",
+     "value": 10.2
+    },
+    {
+     "month": "2018-07",
+     "value": 10.2
+    },
+    {
+     "month": "2018-08",
+     "value": 10.2
+    },
+    {
+     "month": "2018-09",
+     "value": 10.2
+    },
+    {
+     "month": "2018-10",
+     "value": 10.2
+    },
+    {
+     "month": "2018-11",
+     "value": 10.2
+    },
+    {
+     "month": "2018-12",
+     "value": 10.2
+    },
+    {
+     "month": "2019-01",
+     "value": 8.68
+    },
+    {
+     "month": "2019-02",
+     "value": 8.68
+    },
+    {
+     "month": "2019-03",
+     "value": 8.68
+    },
+    {
+     "month": "2019-04",
+     "value": 8.68
+    },
+    {
+     "month": "2019-05",
+     "value": 8.68
+    },
+    {
+     "month": "2019-06",
+     "value": 8.68
+    },
+    {
+     "month": "2019-07",
+     "value": 8.68
+    },
+    {
+     "month": "2019-08",
+     "value": 8.68
+    },
+    {
+     "month": "2019-09",
+     "value": 8.68
+    },
+    {
+     "month": "2019-10",
+     "value": 8.68
+    },
+    {
+     "month": "2019-11",
+     "value": 8.68
+    },
+    {
+     "month": "2019-12",
+     "value": 8.68
+    },
+    {
+     "month": "2020-01",
+     "value": 12.77
+    },
+    {
+     "month": "2020-02",
+     "value": 12.77
+    },
+    {
+     "month": "2020-03",
+     "value": 12.77
+    },
+    {
+     "month": "2020-04",
+     "value": 12.77
+    },
+    {
+     "month": "2020-05",
+     "value": 12.77
+    },
+    {
+     "month": "2020-06",
+     "value": 12.77
+    },
+    {
+     "month": "2020-07",
+     "value": 12.77
+    },
+    {
+     "month": "2020-08",
+     "value": 12.77
+    },
+    {
+     "month": "2020-09",
+     "value": 12.77
+    },
+    {
+     "month": "2020-10",
+     "value": 12.77
+    },
+    {
+     "month": "2020-11",
+     "value": 12.77
+    },
+    {
+     "month": "2020-12",
+     "value": 12.77
+    },
+    {
+     "month": "2021-01",
+     "value": 13.58
+    },
+    {
+     "month": "2021-02",
+     "value": 13.58
+    },
+    {
+     "month": "2021-03",
+     "value": 13.58
+    },
+    {
+     "month": "2021-04",
+     "value": 13.58
+    },
+    {
+     "month": "2021-05",
+     "value": 13.58
+    },
+    {
+     "month": "2021-06",
+     "value": 13.58
+    },
+    {
+     "month": "2021-07",
+     "value": 13.58
+    },
+    {
+     "month": "2021-08",
+     "value": 13.58
+    },
+    {
+     "month": "2021-09",
+     "value": 13.58
+    },
+    {
+     "month": "2021-10",
+     "value": 13.58
+    },
+    {
+     "month": "2021-11",
+     "value": 13.58
+    },
+    {
+     "month": "2021-12",
+     "value": 13.58
+    },
+    {
+     "month": "2022-01",
+     "value": 13.45
+    },
+    {
+     "month": "2022-02",
+     "value": 13.45
+    },
+    {
+     "month": "2022-03",
+     "value": 13.45
+    },
+    {
+     "month": "2022-04",
+     "value": 13.45
+    },
+    {
+     "month": "2022-05",
+     "value": 13.45
+    },
+    {
+     "month": "2022-06",
+     "value": 13.45
+    },
+    {
+     "month": "2022-07",
+     "value": 13.45
+    },
+    {
+     "month": "2022-08",
+     "value": 13.45
+    },
+    {
+     "month": "2022-09",
+     "value": 13.45
+    },
+    {
+     "month": "2022-10",
+     "value": 13.45
+    },
+    {
+     "month": "2022-11",
+     "value": 13.45
+    },
+    {
+     "month": "2022-12",
+     "value": 13.45
+    },
+    {
+     "month": "2023-01",
+     "value": 11.36
+    },
+    {
+     "month": "2023-02",
+     "value": 11.36
+    },
+    {
+     "month": "2023-03",
+     "value": 11.36
+    },
+    {
+     "month": "2023-04",
+     "value": 11.36
+    },
+    {
+     "month": "2023-05",
+     "value": 11.36
+    },
+    {
+     "month": "2023-06",
+     "value": 11.36
+    },
+    {
+     "month": "2023-07",
+     "value": 11.36
+    },
+    {
+     "month": "2023-08",
+     "value": 11.36
+    },
+    {
+     "month": "2023-09",
+     "value": 11.36
+    },
+    {
+     "month": "2023-10",
+     "value": 11.36
+    },
+    {
+     "month": "2023-11",
+     "value": 11.36
+    },
+    {
+     "month": "2023-12",
+     "value": 11.36
+    },
+    {
+     "month": "2024-01",
+     "value": 13.8
+    },
+    {
+     "month": "2024-02",
+     "value": 13.8
+    },
+    {
+     "month": "2024-03",
+     "value": 13.8
+    },
+    {
+     "month": "2024-04",
+     "value": 13.8
+    },
+    {
+     "month": "2024-05",
+     "value": 13.8
+    },
+    {
+     "month": "2024-06",
+     "value": 13.8
+    },
+    {
+     "month": "2024-07",
+     "value": 13.8
+    },
+    {
+     "month": "2024-08",
+     "value": 13.8
+    },
+    {
+     "month": "2024-09",
+     "value": 13.8
+    },
+    {
+     "month": "2024-10",
+     "value": 13.8
+    },
+    {
+     "month": "2024-11",
+     "value": 13.8
+    },
+    {
+     "month": "2024-12",
+     "value": 13.8
+    },
+    {
+     "month": "2025-01",
+     "value": 16.84
+    },
+    {
+     "month": "2025-02",
+     "value": 16.84
+    },
+    {
+     "month": "2025-03",
+     "value": 16.84
+    },
+    {
+     "month": "2025-04",
+     "value": 16.84
+    },
+    {
+     "month": "2025-05",
+     "value": 16.84
+    },
+    {
+     "month": "2025-06",
+     "value": 16.84
+    },
+    {
+     "month": "2025-07",
+     "value": 16.84
+    },
+    {
+     "month": "2025-08",
+     "value": 16.84
+    },
+    {
+     "month": "2025-09",
+     "value": 16.84
+    },
+    {
+     "month": "2025-10",
+     "value": 16.84
+    },
+    {
+     "month": "2025-11",
+     "value": 16.84
+    },
+    {
+     "month": "2025-12",
+     "value": 16.84
+    },
+    {
+     "month": "2026-01",
+     "value": 17.24
+    },
+    {
+     "month": "2026-02",
+     "value": 17.24
+    },
+    {
+     "month": "2026-03",
+     "value": 17.24
+    },
+    {
+     "month": "2026-04",
+     "value": 17.24
+    },
+    {
+     "month": "2026-05",
+     "value": 17.24
+    },
+    {
+     "month": "2026-06",
+     "value": 17.24
+    },
+    {
+     "month": "2026-07",
+     "value": 17.24
+    },
+    {
+     "month": "2026-08",
+     "value": 17.24
+    },
+    {
+     "month": "2026-09",
+     "value": 17.24
+    },
+    {
+     "month": "2026-10",
+     "value": 17.24
+    },
+    {
+     "month": "2026-11",
+     "value": 17.24
+    },
+    {
+     "month": "2026-12",
+     "value": 17.24
+    }
+   ],
+   "projection": [
+    {
+     "month": "2027-01",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    },
+    {
+     "month": "2027-02",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    },
+    {
+     "month": "2027-03",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    },
+    {
+     "month": "2027-04",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    },
+    {
+     "month": "2027-05",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    },
+    {
+     "month": "2027-06",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    },
+    {
+     "month": "2027-07",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    },
+    {
+     "month": "2027-08",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    },
+    {
+     "month": "2027-09",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    },
+    {
+     "month": "2027-10",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    },
+    {
+     "month": "2027-11",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    },
+    {
+     "month": "2027-12",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    },
+    {
+     "month": "2028-01",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    },
+    {
+     "month": "2028-02",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    },
+    {
+     "month": "2028-03",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    },
+    {
+     "month": "2028-04",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    },
+    {
+     "month": "2028-05",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    },
+    {
+     "month": "2028-06",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    },
+    {
+     "month": "2028-07",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    },
+    {
+     "month": "2028-08",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    },
+    {
+     "month": "2028-09",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    },
+    {
+     "month": "2028-10",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    },
+    {
+     "month": "2028-11",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    },
+    {
+     "month": "2028-12",
+     "mean": 17.24,
+     "low80": 14.08,
+     "high80": 20.28
+    }
+   ]
+  },
+  "nightlight": {
+   "history": [
+    {
+     "month": "2017-01",
+     "value": 7.62
+    },
+    {
+     "month": "2017-02",
+     "value": 7.73
+    },
+    {
+     "month": "2017-03",
+     "value": 6.97
+    },
+    {
+     "month": "2017-04",
+     "value": 7.47
+    },
+    {
+     "month": "2017-05",
+     "value": 7.09
+    },
+    {
+     "month": "2017-06",
+     "value": 6.03
+    },
+    {
+     "month": "2017-07",
+     "value": 4.97
+    },
+    {
+     "month": "2017-08",
+     "value": 5.36
+    },
+    {
+     "month": "2017-09",
+     "value": 7.3
+    },
+    {
+     "month": "2017-10",
+     "value": 7.61
+    },
+    {
+     "month": "2017-11",
+     "value": 7.36
+    },
+    {
+     "month": "2017-12",
+     "value": 7.3
+    },
+    {
+     "month": "2018-01",
+     "value": 7.4
+    },
+    {
+     "month": "2018-02",
+     "value": 8.2
+    },
+    {
+     "month": "2018-03",
+     "value": 7.62
+    },
+    {
+     "month": "2018-04",
+     "value": 7.46
+    },
+    {
+     "month": "2018-05",
+     "value": 7.18
+    },
+    {
+     "month": "2018-06",
+     "value": 6.95
+    },
+    {
+     "month": "2018-07",
+     "value": 0.0
+    },
+    {
+     "month": "2018-08",
+     "value": 1.68
+    },
+    {
+     "month": "2018-09",
+     "value": 7.37
+    },
+    {
+     "month": "2018-10",
+     "value": 8.15
+    },
+    {
+     "month": "2018-11",
+     "value": 8.01
+    },
+    {
+     "month": "2018-12",
+     "value": 8.44
+    },
+    {
+     "month": "2019-01",
+     "value": 8.84
+    },
+    {
+     "month": "2019-02",
+     "value": 8.52
+    },
+    {
+     "month": "2019-03",
+     "value": 8.71
+    },
+    {
+     "month": "2019-04",
+     "value": 8.66
+    },
+    {
+     "month": "2019-05",
+     "value": 7.93
+    },
+    {
+     "month": "2019-06",
+     "value": 7.8
+    },
+    {
+     "month": "2019-07",
+     "value": 6.33
+    },
+    {
+     "month": "2019-08",
+     "value": 4.26
+    },
+    {
+     "month": "2019-09",
+     "value": 5.89
+    },
+    {
+     "month": "2019-10",
+     "value": 8.6
+    },
+    {
+     "month": "2019-11",
+     "value": 8.13
+    },
+    {
+     "month": "2019-12",
+     "value": 8.71
+    },
+    {
+     "month": "2020-01",
+     "value": 9.43
+    },
+    {
+     "month": "2020-02",
+     "value": 9.43
+    },
+    {
+     "month": "2020-03",
+     "value": 8.64
+    },
+    {
+     "month": "2020-04",
+     "value": 7.57
+    },
+    {
+     "month": "2020-05",
+     "value": 7.48
+    },
+    {
+     "month": "2020-06",
+     "value": 9.93
+    },
+    {
+     "month": "2020-07",
+     "value": 7.17
+    },
+    {
+     "month": "2020-08",
+     "value": 5.4
+    },
+    {
+     "month": "2020-09",
+     "value": 2.83
+    },
+    {
+     "month": "2020-10",
+     "value": 7.22
+    },
+    {
+     "month": "2020-11",
+     "value": 8.69
+    },
+    {
+     "month": "2020-12",
+     "value": 7.93
+    },
+    {
+     "month": "2021-01",
+     "value": 8.68
+    },
+    {
+     "month": "2021-02",
+     "value": 8.26
+    },
+    {
+     "month": "2021-03",
+     "value": 8.46
+    },
+    {
+     "month": "2021-04",
+     "value": 8.57
+    },
+    {
+     "month": "2021-05",
+     "value": 8.03
+    },
+    {
+     "month": "2021-06",
+     "value": 7.52
+    },
+    {
+     "month": "2021-07",
+     "value": 7.14
+    },
+    {
+     "month": "2021-08",
+     "value": 7.58
+    },
+    {
+     "month": "2021-09",
+     "value": 4.2
+    },
+    {
+     "month": "2021-10",
+     "value": 7.69
+    },
+    {
+     "month": "2021-11",
+     "value": 9.15
+    },
+    {
+     "month": "2021-12",
+     "value": 8.08
+    },
+    {
+     "month": "2022-01",
+     "value": 9.12
+    },
+    {
+     "month": "2022-02",
+     "value": 9.12
+    },
+    {
+     "month": "2022-03",
+     "value": 9.13
+    },
+    {
+     "month": "2022-04",
+     "value": 9.17
+    },
+    {
+     "month": "2022-05",
+     "value": 9.01
+    },
+    {
+     "month": "2022-06",
+     "value": 9.11
+    },
+    {
+     "month": "2022-07",
+     "value": 0.13
+    },
+    {
+     "month": "2022-08",
+     "value": 6.64
+    },
+    {
+     "month": "2022-09",
+     "value": 8.62
+    },
+    {
+     "month": "2022-10",
+     "value": 9.55
+    },
+    {
+     "month": "2022-11",
+     "value": 9.56
+    },
+    {
+     "month": "2022-12",
+     "value": 10.38
+    },
+    {
+     "month": "2023-01",
+     "value": 10.29
+    },
+    {
+     "month": "2023-02",
+     "value": 10.73
+    },
+    {
+     "month": "2023-03",
+     "value": 9.98
+    },
+    {
+     "month": "2023-04",
+     "value": 11.05
+    },
+    {
+     "month": "2023-05",
+     "value": 10.29
+    },
+    {
+     "month": "2023-06",
+     "value": 8.5
+    },
+    {
+     "month": "2023-07",
+     "value": 4.46
+    },
+    {
+     "month": "2023-08",
+     "value": 8.84
+    },
+    {
+     "month": "2023-09",
+     "value": 8.69
+    },
+    {
+     "month": "2023-10",
+     "value": 11.21
+    },
+    {
+     "month": "2023-11",
+     "value": 10.53
+    },
+    {
+     "month": "2023-12",
+     "value": 11.43
+    },
+    {
+     "month": "2024-01",
+     "value": 10.75
+    },
+    {
+     "month": "2024-02",
+     "value": 11.42
+    },
+    {
+     "month": "2024-03",
+     "value": 11.99
+    },
+    {
+     "month": "2024-04",
+     "value": 11.37
+    },
+    {
+     "month": "2024-05",
+     "value": 11.36
+    },
+    {
+     "month": "2024-06",
+     "value": 11.08
+    },
+    {
+     "month": "2024-07",
+     "value": 6.55
+    },
+    {
+     "month": "2024-08",
+     "value": 7.5
+    },
+    {
+     "month": "2024-09",
+     "value": 8.53
+    },
+    {
+     "month": "2024-10",
+     "value": 11.31
+    },
+    {
+     "month": "2024-11",
+     "value": 11.66
+    },
+    {
+     "month": "2024-12",
+     "value": 11.77
+    },
+    {
+     "month": "2025-01",
+     "value": 13.21
+    },
+    {
+     "month": "2025-02",
+     "value": 12.36
+    },
+    {
+     "month": "2025-03",
+     "value": 10.96
+    },
+    {
+     "month": "2025-04",
+     "value": 12.2
+    },
+    {
+     "month": "2025-05",
+     "value": 11.12
+    },
+    {
+     "month": "2025-06",
+     "value": 12.4
+    },
+    {
+     "month": "2025-07",
+     "value": 0.52
+    },
+    {
+     "month": "2025-08",
+     "value": 9.34
+    },
+    {
+     "month": "2025-09",
+     "value": 12.55
+    },
+    {
+     "month": "2025-10",
+     "value": 12.83
+    },
+    {
+     "month": "2025-11",
+     "value": 11.36
+    },
+    {
+     "month": "2025-12",
+     "value": 13.86
+    },
+    {
+     "month": "2026-01",
+     "value": 13.0
+    },
+    {
+     "month": "2026-02",
+     "value": 12.54
+    },
+    {
+     "month": "2026-03",
+     "value": 12.67
+    },
+    {
+     "month": "2026-04",
+     "value": 13.09
+    },
+    {
+     "month": "2026-05",
+     "value": 12.14
+    },
+    {
+     "month": "2026-06",
+     "value": 11.56
+    },
+    {
+     "month": "2026-07",
+     "value": 9.64
+    },
+    {
+     "month": "2026-08",
+     "value": 7.59
+    },
+    {
+     "month": "2026-09",
+     "value": 10.36
+    }
+   ],
+   "projection": [
+    {
+     "month": "2027-01",
+     "mean": 12.9835,
+     "low80": 11.0568,
+     "high80": 14.9102
+    },
+    {
+     "month": "2027-02",
+     "mean": 12.9805,
+     "low80": 11.0694,
+     "high80": 14.8916
+    },
+    {
+     "month": "2027-03",
+     "mean": 12.6638,
+     "low80": 10.7441,
+     "high80": 14.5835
+    },
+    {
+     "month": "2027-04",
+     "mean": 12.9471,
+     "low80": 11.0339,
+     "high80": 14.8604
+    },
+    {
+     "month": "2027-05",
+     "mean": 12.4038,
+     "low80": 10.4982,
+     "high80": 14.3094
+    },
+    {
+     "month": "2027-06",
+     "mean": 12.0482,
+     "low80": 10.1162,
+     "high80": 13.9802
+    },
+    {
+     "month": "2027-07",
+     "mean": 7.8402,
+     "low80": 5.5427,
+     "high80": 10.1377
+    },
+    {
+     "month": "2027-08",
+     "mean": 9.5682,
+     "low80": 7.6299,
+     "high80": 11.5065
+    },
+    {
+     "month": "2027-09",
+     "mean": 10.7832,
+     "low80": 8.7287,
+     "high80": 12.8377
+    },
+    {
+     "month": "2027-10",
+     "mean": 12.7877,
+     "low80": 10.8421,
+     "high80": 14.7333
+    },
+    {
+     "month": "2027-11",
+     "mean": 12.8188,
+     "low80": 10.9126,
+     "high80": 14.725
+    },
+    {
+     "month": "2027-12",
+     "mean": 13.2022,
+     "low80": 11.2357,
+     "high80": 15.1687
+    },
+    {
+     "month": "2028-01",
+     "mean": 13.5558,
+     "low80": 11.6161,
+     "high80": 15.4955
+    },
+    {
+     "month": "2028-02",
+     "mean": 13.5528,
+     "low80": 11.6303,
+     "high80": 15.4753
+    },
+    {
+     "month": "2028-03",
+     "mean": 13.2377,
+     "low80": 11.3054,
+     "high80": 15.1699
+    },
+    {
+     "month": "2028-04",
+     "mean": 13.521,
+     "low80": 11.5958,
+     "high80": 15.4461
+    },
+    {
+     "month": "2028-05",
+     "mean": 12.9777,
+     "low80": 11.0606,
+     "high80": 14.8947
+    },
+    {
+     "month": "2028-06",
+     "mean": 12.6221,
+     "low80": 10.6777,
+     "high80": 14.5665
+    },
+    {
+     "month": "2028-07",
+     "mean": 8.414,
+     "low80": 6.1132,
+     "high80": 10.7149
+    },
+    {
+     "month": "2028-08",
+     "mean": 10.142,
+     "low80": 8.1985,
+     "high80": 12.0856
+    },
+    {
+     "month": "2028-09",
+     "mean": 11.357,
+     "low80": 9.2953,
+     "high80": 13.4188
+    },
+    {
+     "month": "2028-10",
+     "mean": 13.3616,
+     "low80": 11.4034,
+     "high80": 15.3198
+    },
+    {
+     "month": "2028-11",
+     "mean": 13.3927,
+     "low80": 11.4739,
+     "high80": 15.3115
+    },
+    {
+     "month": "2028-12",
+     "mean": 13.776,
+     "low80": 11.7938,
+     "high80": 15.7582
+    }
+   ]
+  },
+  "temp": {
+   "history": [
+    {
+     "month": "2017-01",
+     "value": 21.5282
+    },
+    {
+     "month": "2017-02",
+     "value": 24.8786
+    },
+    {
+     "month": "2017-03",
+     "value": 28.6597
+    },
+    {
+     "month": "2017-04",
+     "value": 31.5243
+    },
+    {
+     "month": "2017-05",
+     "value": 34.1727
+    },
+    {
+     "month": "2017-06",
+     "value": 32.1204
+    },
+    {
+     "month": "2017-07",
+     "value": 28.3387
+    },
+    {
+     "month": "2017-08",
+     "value": 28.727
+    },
+    {
+     "month": "2017-09",
+     "value": 29.2733
+    },
+    {
+     "month": "2017-10",
+     "value": 29.1288
+    },
+    {
+     "month": "2017-11",
+     "value": 25.0211
+    },
+    {
+     "month": "2017-12",
+     "value": 21.612
+    },
+    {
+     "month": "2018-01",
+     "value": 22.0509
+    },
+    {
+     "month": "2018-02",
+     "value": 24.8942
+    },
+    {
+     "month": "2018-03",
+     "value": 29.1867
+    },
+    {
+     "month": "2018-04",
+     "value": 32.4933
+    },
+    {
+     "month": "2018-05",
+     "value": 34.378
+    },
+    {
+     "month": "2018-06",
+     "value": 32.6456
+    },
+    {
+     "month": "2018-07",
+     "value": 28.4487
+    },
+    {
+     "month": "2018-08",
+     "value": 28.2649
+    },
+    {
+     "month": "2018-09",
+     "value": 28.3289
+    },
+    {
+     "month": "2018-10",
+     "value": 29.1595
+    },
+    {
+     "month": "2018-11",
+     "value": 26.1915
+    },
+    {
+     "month": "2018-12",
+     "value": 21.2488
+    },
+    {
+     "month": "2019-01",
+     "value": 20.3668
+    },
+    {
+     "month": "2019-02",
+     "value": 22.9942
+    },
+    {
+     "month": "2019-03",
+     "value": 27.5417
+    },
+    {
+     "month": "2019-04",
+     "value": 32.5532
+    },
+    {
+     "month": "2019-05",
+     "value": 33.4823
+    },
+    {
+     "month": "2019-06",
+     "value": 32.306
+    },
+    {
+     "month": "2019-07",
+     "value": 29.8409
+    },
+    {
+     "month": "2019-08",
+     "value": 28.0234
+    },
+    {
+     "month": "2019-09",
+     "value": 28.1311
+    },
+    {
+     "month": "2019-10",
+     "value": 28.3792
+    },
+    {
+     "month": "2019-11",
+     "value": 26.9121
+    },
+    {
+     "month": "2019-12",
+     "value": 22.6523
+    },
+    {
+     "month": "2020-01",
+     "value": 20.3918
+    },
+    {
+     "month": "2020-02",
+     "value": 24.101
+    },
+    {
+     "month": "2020-03",
+     "value": 27.1309
+    },
+    {
+     "month": "2020-04",
+     "value": 32.9815
+    },
+    {
+     "month": "2020-05",
+     "value": 34.6242
+    },
+    {
+     "month": "2020-06",
+     "value": 30.9911
+    },
+    {
+     "month": "2020-07",
+     "value": 29.9168
+    },
+    {
+     "month": "2020-08",
+     "value": 28.0179
+    },
+    {
+     "month": "2020-09",
+     "value": 29.6129
+    },
+    {
+     "month": "2020-10",
+     "value": 29.2169
+    },
+    {
+     "month": "2020-11",
+     "value": 25.0732
+    },
+    {
+     "month": "2020-12",
+     "value": 22.0309
+    },
+    {
+     "month": "2021-01",
+     "value": 21.7586
+    },
+    {
+     "month": "2021-02",
+     "value": 24.3693
+    },
+    {
+     "month": "2021-03",
+     "value": 29.1102
+    },
+    {
+     "month": "2021-04",
+     "value": 32.3593
+    },
+    {
+     "month": "2021-05",
+     "value": 32.6712
+    },
+    {
+     "month": "2021-06",
+     "value": 30.859
+    },
+    {
+     "month": "2021-07",
+     "value": 30.123
+    },
+    {
+     "month": "2021-08",
+     "value": 28.9722
+    },
+    {
+     "month": "2021-09",
+     "value": 28.0011
+    },
+    {
+     "month": "2021-10",
+     "value": 28.3628
+    },
+    {
+     "month": "2021-11",
+     "value": 25.6633
+    },
+    {
+     "month": "2021-12",
+     "value": 21.5367
+    },
+    {
+     "month": "2022-01",
+     "value": 20.1676
+    },
+    {
+     "month": "2022-02",
+     "value": 23.3972
+    },
+    {
+     "month": "2022-03",
+     "value": 29.4024
+    },
+    {
+     "month": "2022-04",
+     "value": 32.4328
+    },
+    {
+     "month": "2022-05",
+     "value": 33.6878
+    },
+    {
+     "month": "2022-06",
+     "value": 32.0808
+    },
+    {
+     "month": "2022-07",
+     "value": 28.2296
+    },
+    {
+     "month": "2022-08",
+     "value": 28.4993
+    },
+    {
+     "month": "2022-09",
+     "value": 29.1383
+    },
+    {
+     "month": "2022-10",
+     "value": 27.5993
+    },
+    {
+     "month": "2022-11",
+     "value": 24.4144
+    },
+    {
+     "month": "2022-12",
+     "value": 23.0058
+    },
+    {
+     "month": "2023-01",
+     "value": 20.1477
+    },
+    {
+     "month": "2023-02",
+     "value": 24.2993
+    },
+    {
+     "month": "2023-03",
+     "value": 27.7778
+    },
+    {
+     "month": "2023-04",
+     "value": 31.4289
+    },
+    {
+     "month": "2023-05",
+     "value": 33.1105
+    },
+    {
+     "month": "2023-06",
+     "value": 31.6915
+    },
+    {
+     "month": "2023-07",
+     "value": 28.7527
+    },
+    {
+     "month": "2023-08",
+     "value": 29.0013
+    },
+    {
+     "month": "2023-09",
+     "value": 29.2004
+    },
+    {
+     "month": "2023-10",
+     "value": 28.9223
+    },
+    {
+     "month": "2023-11",
+     "value": 25.5474
+    },
+    {
+     "month": "2023-12",
+     "value": 23.0507
+    },
+    {
+     "month": "2024-01",
+     "value": 21.418
+    },
+    {
+     "month": "2024-02",
+     "value": 24.3747
+    },
+    {
+     "month": "2024-03",
+     "value": 27.4527
+    },
+    {
+     "month": "2024-04",
+     "value": 31.7171
+    },
+    {
+     "month": "2024-05",
+     "value": 34.0633
+    },
+    {
+     "month": "2024-06",
+     "value": 32.6864
+    },
+    {
+     "month": "2024-07",
+     "value": 28.9888
+    },
+    {
+     "month": "2024-08",
+     "value": 28.1897
+    },
+    {
+     "month": "2024-09",
+     "value": 28.3829
+    },
+    {
+     "month": "2024-10",
+     "value": 29.2124
+    },
+    {
+     "month": "2024-11",
+     "value": 25.1358
+    },
+    {
+     "month": "2024-12",
+     "value": 21.987
+    },
+    {
+     "month": "2025-01",
+     "value": 22.1512
+    },
+    {
+     "month": "2025-02",
+     "value": 24.9196
+    },
+    {
+     "month": "2025-03",
+     "value": 28.9333
+    },
+    {
+     "month": "2025-04",
+     "value": 32.4068
+    },
+    {
+     "month": "2025-05",
+     "value": 31.2425
+    },
+    {
+     "month": "2025-06",
+     "value": 30.2118
+    },
+    {
+     "month": "2025-07",
+     "value": 28.5247
+    },
+    {
+     "month": "2025-08",
+     "value": 28.2333
+    },
+    {
+     "month": "2025-09",
+     "value": 28.2535
+    },
+    {
+     "month": "2025-10",
+     "value": 27.4684
+    },
+    {
+     "month": "2025-11",
+     "value": 23.479
+    },
+    {
+     "month": "2025-12",
+     "value": 21.3824
+    },
+    {
+     "month": "2026-01",
+     "value": 21.3241
+    },
+    {
+     "month": "2026-02",
+     "value": 25.3786
+    },
+    {
+     "month": "2026-03",
+     "value": 28.7892
+    },
+    {
+     "month": "2026-04",
+     "value": 31.4615
+    },
+    {
+     "month": "2026-05",
+     "value": 33.8577
+    },
+    {
+     "month": "2026-06",
+     "value": 33.0285
+    },
+    {
+     "month": "2026-07",
+     "value": 28.698
+    },
+    {
+     "month": "2026-08",
+     "value": 28.5071
+    },
+    {
+     "month": "2026-09",
+     "value": 28.8993
+    },
+    {
+     "month": "2026-10",
+     "value": 29.0579
+    },
+    {
+     "month": "2026-11",
+     "value": 26.1837
+    }
+   ],
+   "projection": [
+    {
+     "month": "2027-01",
+     "mean": 21.3241,
+     "low80": 19.7123,
+     "high80": 22.5944
+    },
+    {
+     "month": "2027-02",
+     "mean": 25.3786,
+     "low80": 23.7668,
+     "high80": 26.6489
+    },
+    {
+     "month": "2027-03",
+     "mean": 28.7892,
+     "low80": 27.1774,
+     "high80": 30.0595
+    },
+    {
+     "month": "2027-04",
+     "mean": 31.4615,
+     "low80": 29.8497,
+     "high80": 32.7318
+    },
+    {
+     "month": "2027-05",
+     "mean": 33.8577,
+     "low80": 32.2459,
+     "high80": 35.128
+    },
+    {
+     "month": "2027-06",
+     "mean": 33.0285,
+     "low80": 31.4167,
+     "high80": 34.2988
+    },
+    {
+     "month": "2027-07",
+     "mean": 28.698,
+     "low80": 27.0862,
+     "high80": 29.9683
+    },
+    {
+     "month": "2027-08",
+     "mean": 28.5071,
+     "low80": 26.8953,
+     "high80": 29.7774
+    },
+    {
+     "month": "2027-09",
+     "mean": 28.8993,
+     "low80": 27.2875,
+     "high80": 30.1696
+    },
+    {
+     "month": "2027-10",
+     "mean": 29.0579,
+     "low80": 27.4461,
+     "high80": 30.3282
+    },
+    {
+     "month": "2027-11",
+     "mean": 26.1837,
+     "low80": 24.5719,
+     "high80": 27.454
+    },
+    {
+     "month": "2027-12",
+     "mean": 21.3824,
+     "low80": 19.7706,
+     "high80": 22.6527
+    },
+    {
+     "month": "2028-01",
+     "mean": 21.3241,
+     "low80": 19.7123,
+     "high80": 22.5944
+    },
+    {
+     "month": "2028-02",
+     "mean": 25.3786,
+     "low80": 23.7668,
+     "high80": 26.6489
+    },
+    {
+     "month": "2028-03",
+     "mean": 28.7892,
+     "low80": 27.1774,
+     "high80": 30.0595
+    },
+    {
+     "month": "2028-04",
+     "mean": 31.4615,
+     "low80": 29.8497,
+     "high80": 32.7318
+    },
+    {
+     "month": "2028-05",
+     "mean": 33.8577,
+     "low80": 32.2459,
+     "high80": 35.128
+    },
+    {
+     "month": "2028-06",
+     "mean": 33.0285,
+     "low80": 31.4167,
+     "high80": 34.2988
+    },
+    {
+     "month": "2028-07",
+     "mean": 28.698,
+     "low80": 27.0862,
+     "high80": 29.9683
+    },
+    {
+     "month": "2028-08",
+     "mean": 28.5071,
+     "low80": 26.8953,
+     "high80": 29.7774
+    },
+    {
+     "month": "2028-09",
+     "mean": 28.8993,
+     "low80": 27.2875,
+     "high80": 30.1696
+    },
+    {
+     "month": "2028-10",
+     "mean": 29.0579,
+     "low80": 27.4461,
+     "high80": 30.3282
+    },
+    {
+     "month": "2028-11",
+     "mean": 26.1837,
+     "low80": 24.5719,
+     "high80": 27.454
+    },
+    {
+     "month": "2028-12",
+     "mean": 21.3824,
+     "low80": 19.7706,
+     "high80": 22.6527
+    }
+   ]
+  },
+  "rain": {
+   "history": [
+    {
+     "month": "2017-01",
+     "value": 0.0
+    },
+    {
+     "month": "2017-02",
+     "value": 0.0
+    },
+    {
+     "month": "2017-03",
+     "value": 0.0
+    },
+    {
+     "month": "2017-04",
+     "value": 0.0
+    },
+    {
+     "month": "2017-05",
+     "value": 0.0
+    },
+    {
+     "month": "2017-06",
+     "value": 91.7
+    },
+    {
+     "month": "2017-07",
+     "value": 373.9
+    },
+    {
+     "month": "2017-08",
+     "value": 188.2
+    },
+    {
+     "month": "2017-09",
+     "value": 122.1
+    },
+    {
+     "month": "2017-10",
+     "value": 6.5
+    },
+    {
+     "month": "2017-11",
+     "value": 0.0
+    },
+    {
+     "month": "2017-12",
+     "value": 80.1
+    },
+    {
+     "month": "2018-01",
+     "value": 0.0
+    },
+    {
+     "month": "2018-02",
+     "value": 0.0
+    },
+    {
+     "month": "2018-03",
+     "value": 0.0
+    },
+    {
+     "month": "2018-04",
+     "value": 0.0
+    },
+    {
+     "month": "2018-05",
+     "value": 0.0
+    },
+    {
+     "month": "2018-06",
+     "value": 40.8
+    },
+    {
+     "month": "2018-07",
+     "value": 307.7
+    },
+    {
+     "month": "2018-08",
+     "value": 195.9
+    },
+    {
+     "month": "2018-09",
+     "value": 38.9
+    },
+    {
+     "month": "2018-10",
+     "value": 0.2
+    },
+    {
+     "month": "2018-11",
+     "value": 0.0
+    },
+    {
+     "month": "2018-12",
+     "value": 0.0
+    },
+    {
+     "month": "2019-01",
+     "value": 0.0
+    },
+    {
+     "month": "2019-02",
+     "value": 0.0
+    },
+    {
+     "month": "2019-03",
+     "value": 0.0
+    },
+    {
+     "month": "2019-04",
+     "value": 5.4
+    },
+    {
+     "month": "2019-05",
+     "value": 0.0
+    },
+    {
+     "month": "2019-06",
+     "value": 124.2
+    },
+    {
+     "month": "2019-07",
+     "value": 227.9
+    },
+    {
+     "month": "2019-08",
+     "value": 634.9
+    },
+    {
+     "month": "2019-09",
+     "value": 350.8
+    },
+    {
+     "month": "2019-10",
+     "value": 44.5
+    },
+    {
+     "month": "2019-11",
+     "value": 21.3
+    },
+    {
+     "month": "2019-12",
+     "value": 0.0
+    },
+    {
+     "month": "2020-01",
+     "value": 0.0
+    },
+    {
+     "month": "2020-02",
+     "value": 0.0
+    },
+    {
+     "month": "2020-03",
+     "value": 4.0
+    },
+    {
+     "month": "2020-04",
+     "value": 0.0
+    },
+    {
+     "month": "2020-05",
+     "value": 0.0
+    },
+    {
+     "month": "2020-06",
+     "value": 85.9
+    },
+    {
+     "month": "2020-07",
+     "value": 142.7
+    },
+    {
+     "month": "2020-08",
+     "value": 484.6
+    },
+    {
+     "month": "2020-09",
+     "value": 79.2
+    },
+    {
+     "month": "2020-10",
+     "value": 15.0
+    },
+    {
+     "month": "2020-11",
+     "value": 0.1
+    },
+    {
+     "month": "2020-12",
+     "value": 17.9
+    },
+    {
+     "month": "2021-01",
+     "value": 0.6
+    },
+    {
+     "month": "2021-02",
+     "value": 0.0
+    },
+    {
+     "month": "2021-03",
+     "value": 0.0
+    },
+    {
+     "month": "2021-04",
+     "value": 2.4
+    },
+    {
+     "month": "2021-05",
+     "value": 96.8
+    },
+    {
+     "month": "2021-06",
+     "value": 75.1
+    },
+    {
+     "month": "2021-07",
+     "value": 143.9
+    },
+    {
+     "month": "2021-08",
+     "value": 72.6
+    },
+    {
+     "month": "2021-09",
+     "value": 373.9
+    },
+    {
+     "month": "2021-10",
+     "value": 9.7
+    },
+    {
+     "month": "2021-11",
+     "value": 1.7
+    },
+    {
+     "month": "2021-12",
+     "value": 23.4
+    },
+    {
+     "month": "2022-01",
+     "value": 1.7
+    },
+    {
+     "month": "2022-02",
+     "value": 0.0
+    },
+    {
+     "month": "2022-03",
+     "value": 1.7
+    },
+    {
+     "month": "2022-04",
+     "value": 0.2
+    },
+    {
+     "month": "2022-05",
+     "value": 0.0
+    },
+    {
+     "month": "2022-06",
+     "value": 44.5
+    },
+    {
+     "month": "2022-07",
+     "value": 350.6
+    },
+    {
+     "month": "2022-08",
+     "value": 254.1
+    },
+    {
+     "month": "2022-09",
+     "value": 199.0
+    },
+    {
+     "month": "2022-10",
+     "value": 70.5
+    },
+    {
+     "month": "2022-11",
+     "value": 0.0
+    },
+    {
+     "month": "2022-12",
+     "value": 0.8
+    },
+    {
+     "month": "2023-01",
+     "value": 0.3
+    },
+    {
+     "month": "2023-02",
+     "value": 0.0
+    },
+    {
+     "month": "2023-03",
+     "value": 9.0
+    },
+    {
+     "month": "2023-04",
+     "value": 0.3
+    },
+    {
+     "month": "2023-05",
+     "value": 4.4
+    },
+    {
+     "month": "2023-06",
+     "value": 142.2
+    },
+    {
+     "month": "2023-07",
+     "value": 502.5
+    },
+    {
+     "month": "2023-08",
+     "value": 39.6
+    },
+    {
+     "month": "2023-09",
+     "value": 219.0
+    },
+    {
+     "month": "2023-10",
+     "value": 0.6
+    },
+    {
+     "month": "2023-11",
+     "value": 73.4
+    },
+    {
+     "month": "2023-12",
+     "value": 1.9
+    },
+    {
+     "month": "2024-01",
+     "value": 0.0
+    },
+    {
+     "month": "2024-02",
+     "value": 0.2
+    },
+    {
+     "month": "2024-03",
+     "value": 0.3
+    },
+    {
+     "month": "2024-04",
+     "value": 0.4
+    },
+    {
+     "month": "2024-05",
+     "value": 2.7
+    },
+    {
+     "month": "2024-06",
+     "value": 69.8
+    },
+    {
+     "month": "2024-07",
+     "value": 314.8
+    },
+    {
+     "month": "2024-08",
+     "value": 667.5
+    },
+    {
+     "month": "2024-09",
+     "value": 330.5
+    },
+    {
+     "month": "2024-10",
+     "value": 61.5
+    },
+    {
+     "month": "2024-11",
+     "value": 0.0
+    },
+    {
+     "month": "2024-12",
+     "value": 0.6
+    },
+    {
+     "month": "2025-01",
+     "value": 0.0
+    },
+    {
+     "month": "2025-02",
+     "value": 0.0
+    },
+    {
+     "month": "2025-03",
+     "value": 0.0
+    },
+    {
+     "month": "2025-04",
+     "value": 0.0
+    },
+    {
+     "month": "2025-05",
+     "value": 69.0
+    },
+    {
+     "month": "2025-06",
+     "value": 459.0
+    },
+    {
+     "month": "2025-07",
+     "value": 254.2
+    },
+    {
+     "month": "2025-08",
+     "value": 298.3
+    },
+    {
+     "month": "2025-09",
+     "value": 240.6
+    },
+    {
+     "month": "2025-10",
+     "value": 131.1
+    },
+    {
+     "month": "2025-11",
+     "value": 6.7
+    },
+    {
+     "month": "2025-12",
+     "value": 0.0
+    },
+    {
+     "month": "2026-01",
+     "value": 0.1
+    },
+    {
+     "month": "2026-02",
+     "value": 0.2
+    },
+    {
+     "month": "2026-03",
+     "value": 0.1
+    },
+    {
+     "month": "2026-04",
+     "value": 1.5
+    },
+    {
+     "month": "2026-05",
+     "value": 0.0
+    },
+    {
+     "month": "2026-06",
+     "value": 8.4
+    },
+    {
+     "month": "2026-07",
+     "value": 506.1
+    },
+    {
+     "month": "2026-08",
+     "value": 263.8
+    },
+    {
+     "month": "2026-09",
+     "value": 125.5
+    },
+    {
+     "month": "2026-10",
+     "value": 0.3
+    },
+    {
+     "month": "2026-11",
+     "value": 0.0
+    }
+   ],
+   "projection": [
+    {
+     "month": "2027-01",
+     "mean": 0.1,
+     "low80": -89.8,
+     "high80": 111.6
+    },
+    {
+     "month": "2027-02",
+     "mean": 0.2,
+     "low80": -89.7,
+     "high80": 111.7
+    },
+    {
+     "month": "2027-03",
+     "mean": 0.1,
+     "low80": -89.8,
+     "high80": 111.6
+    },
+    {
+     "month": "2027-04",
+     "mean": 1.5,
+     "low80": -88.4,
+     "high80": 113.0
+    },
+    {
+     "month": "2027-05",
+     "mean": 0.0,
+     "low80": -89.9,
+     "high80": 111.5
+    },
+    {
+     "month": "2027-06",
+     "mean": 8.4,
+     "low80": -81.5,
+     "high80": 119.9
+    },
+    {
+     "month": "2027-07",
+     "mean": 506.1,
+     "low80": 416.2,
+     "high80": 617.6
+    },
+    {
+     "month": "2027-08",
+     "mean": 263.8,
+     "low80": 173.9,
+     "high80": 375.3
+    },
+    {
+     "month": "2027-09",
+     "mean": 125.5,
+     "low80": 35.6,
+     "high80": 237.0
+    },
+    {
+     "month": "2027-10",
+     "mean": 0.3,
+     "low80": -89.6,
+     "high80": 111.8
+    },
+    {
+     "month": "2027-11",
+     "mean": 0.0,
+     "low80": -89.9,
+     "high80": 111.5
+    },
+    {
+     "month": "2027-12",
+     "mean": 0.0,
+     "low80": -89.9,
+     "high80": 111.5
+    },
+    {
+     "month": "2028-01",
+     "mean": 0.1,
+     "low80": -89.8,
+     "high80": 111.6
+    },
+    {
+     "month": "2028-02",
+     "mean": 0.2,
+     "low80": -89.7,
+     "high80": 111.7
+    },
+    {
+     "month": "2028-03",
+     "mean": 0.1,
+     "low80": -89.8,
+     "high80": 111.6
+    },
+    {
+     "month": "2028-04",
+     "mean": 1.5,
+     "low80": -88.4,
+     "high80": 113.0
+    },
+    {
+     "month": "2028-05",
+     "mean": 0.0,
+     "low80": -89.9,
+     "high80": 111.5
+    },
+    {
+     "month": "2028-06",
+     "mean": 8.4,
+     "low80": -81.5,
+     "high80": 119.9
+    },
+    {
+     "month": "2028-07",
+     "mean": 506.1,
+     "low80": 416.2,
+     "high80": 617.6
+    },
+    {
+     "month": "2028-08",
+     "mean": 263.8,
+     "low80": 173.9,
+     "high80": 375.3
+    },
+    {
+     "month": "2028-09",
+     "mean": 125.5,
+     "low80": 35.6,
+     "high80": 237.0
+    },
+    {
+     "month": "2028-10",
+     "mean": 0.3,
+     "low80": -89.6,
+     "high80": 111.8
+    },
+    {
+     "month": "2028-11",
+     "mean": 0.0,
+     "low80": -89.9,
+     "high80": 111.5
+    },
+    {
+     "month": "2028-12",
+     "mean": 0.0,
+     "low80": -89.9,
+     "high80": 111.5
+    }
+   ]
+  },
+  "wind": {
+   "history": [
+    {
+     "month": "2017-01",
+     "value": 7.9609
+    },
+    {
+     "month": "2017-02",
+     "value": 8.1771
+    },
+    {
+     "month": "2017-03",
+     "value": 7.7851
+    },
+    {
+     "month": "2017-04",
+     "value": 11.1292
+    },
+    {
+     "month": "2017-05",
+     "value": 12.0036
+    },
+    {
+     "month": "2017-06",
+     "value": 14.265
+    },
+    {
+     "month": "2017-07",
+     "value": 14.0304
+    },
+    {
+     "month": "2017-08",
+     "value": 12.1892
+    },
+    {
+     "month": "2017-09",
+     "value": 7.316
+    },
+    {
+     "month": "2017-10",
+     "value": 6.9371
+    },
+    {
+     "month": "2017-11",
+     "value": 7.0851
+    },
+    {
+     "month": "2017-12",
+     "value": 8.9899
+    },
+    {
+     "month": "2018-01",
+     "value": 7.4864
+    },
+    {
+     "month": "2018-02",
+     "value": 7.5247
+    },
+    {
+     "month": "2018-03",
+     "value": 7.5883
+    },
+    {
+     "month": "2018-04",
+     "value": 8.7749
+    },
+    {
+     "month": "2018-05",
+     "value": 11.8359
+    },
+    {
+     "month": "2018-06",
+     "value": 16.3332
+    },
+    {
+     "month": "2018-07",
+     "value": 14.1046
+    },
+    {
+     "month": "2018-08",
+     "value": 13.6628
+    },
+    {
+     "month": "2018-09",
+     "value": 9.5451
+    },
+    {
+     "month": "2018-10",
+     "value": 5.8691
+    },
+    {
+     "month": "2018-11",
+     "value": 6.8654
+    },
+    {
+     "month": "2018-12",
+     "value": 8.6065
+    },
+    {
+     "month": "2019-01",
+     "value": 9.0909
+    },
+    {
+     "month": "2019-02",
+     "value": 8.381
+    },
+    {
+     "month": "2019-03",
+     "value": 7.9964
+    },
+    {
+     "month": "2019-04",
+     "value": 8.319
+    },
+    {
+     "month": "2019-05",
+     "value": 11.6173
+    },
+    {
+     "month": "2019-06",
+     "value": 13.6022
+    },
+    {
+     "month": "2019-07",
+     "value": 14.2456
+    },
+    {
+     "month": "2019-08",
+     "value": 12.5637
+    },
+    {
+     "month": "2019-09",
+     "value": 8.8262
+    },
+    {
+     "month": "2019-10",
+     "value": 7.4469
+    },
+    {
+     "month": "2019-11",
+     "value": 5.9543
+    },
+    {
+     "month": "2019-12",
+     "value": 8.7641
+    },
+    {
+     "month": "2020-01",
+     "value": 8.7251
+    },
+    {
+     "month": "2020-02",
+     "value": 8.8101
+    },
+    {
+     "month": "2020-03",
+     "value": 8.8586
+    },
+    {
+     "month": "2020-04",
+     "value": 8.3319
+    },
+    {
+     "month": "2020-05",
+     "value": 10.7856
+    },
+    {
+     "month": "2020-06",
+     "value": 11.7571
+    },
+    {
+     "month": "2020-07",
+     "value": 12.4668
+    },
+    {
+     "month": "2020-08",
+     "value": 13.1306
+    },
+    {
+     "month": "2020-09",
+     "value": 6.9121
+    },
+    {
+     "month": "2020-10",
+     "value": 6.563
+    },
+    {
+     "month": "2020-11",
+     "value": 8.0757
+    },
+    {
+     "month": "2020-12",
+     "value": 7.6926
+    },
+    {
+     "month": "2021-01",
+     "value": 7.3667
+    },
+    {
+     "month": "2021-02",
+     "value": 7.3882
+    },
+    {
+     "month": "2021-03",
+     "value": 7.4565
+    },
+    {
+     "month": "2021-04",
+     "value": 7.6282
+    },
+    {
+     "month": "2021-05",
+     "value": 11.3
+    },
+    {
+     "month": "2021-06",
+     "value": 13.4518
+    },
+    {
+     "month": "2021-07",
+     "value": 13.1949
+    },
+    {
+     "month": "2021-08",
+     "value": 11.0719
+    },
+    {
+     "month": "2021-09",
+     "value": 9.5274
+    },
+    {
+     "month": "2021-10",
+     "value": 6.3339
+    },
+    {
+     "month": "2021-11",
+     "value": 9.0686
+    },
+    {
+     "month": "2021-12",
+     "value": 8.7496
+    },
+    {
+     "month": "2022-01",
+     "value": 8.4544
+    },
+    {
+     "month": "2022-02",
+     "value": 7.306
+    },
+    {
+     "month": "2022-03",
+     "value": 8.0988
+    },
+    {
+     "month": "2022-04",
+     "value": 8.2403
+    },
+    {
+     "month": "2022-05",
+     "value": 13.966
+    },
+    {
+     "month": "2022-06",
+     "value": 13.3518
+    },
+    {
+     "month": "2022-07",
+     "value": 11.3776
+    },
+    {
+     "month": "2022-08",
+     "value": 11.0427
+    },
+    {
+     "month": "2022-09",
+     "value": 7.1007
+    },
+    {
+     "month": "2022-10",
+     "value": 6.9353
+    },
+    {
+     "month": "2022-11",
+     "value": 7.2547
+    },
+    {
+     "month": "2022-12",
+     "value": 7.6696
+    },
+    {
+     "month": "2023-01",
+     "value": 9.1102
+    },
+    {
+     "month": "2023-02",
+     "value": 7.6969
+    },
+    {
+     "month": "2023-03",
+     "value": 7.8215
+    },
+    {
+     "month": "2023-04",
+     "value": 7.7636
+    },
+    {
+     "month": "2023-05",
+     "value": 10.6563
+    },
+    {
+     "month": "2023-06",
+     "value": 15.5229
+    },
+    {
+     "month": "2023-07",
+     "value": 11.2562
+    },
+    {
+     "month": "2023-08",
+     "value": 13.9816
+    },
+    {
+     "month": "2023-09",
+     "value": 10.3006
+    },
+    {
+     "month": "2023-10",
+     "value": 6.4423
+    },
+    {
+     "month": "2023-11",
+     "value": 7.5356
+    },
+    {
+     "month": "2023-12",
+     "value": 8.3536
+    },
+    {
+     "month": "2024-01",
+     "value": 8.3801
+    },
+    {
+     "month": "2024-02",
+     "value": 8.2329
+    },
+    {
+     "month": "2024-03",
+     "value": 7.3216
+    },
+    {
+     "month": "2024-04",
+     "value": 7.9893
+    },
+    {
+     "month": "2024-05",
+     "value": 10.5781
+    },
+    {
+     "month": "2024-06",
+     "value": 13.0344
+    },
+    {
+     "month": "2024-07",
+     "value": 13.3702
+    },
+    {
+     "month": "2024-08",
+     "value": 12.3688
+    },
+    {
+     "month": "2024-09",
+     "value": 8.814
+    },
+    {
+     "month": "2024-10",
+     "value": 5.8532
+    },
+    {
+     "month": "2024-11",
+     "value": 6.9032
+    },
+    {
+     "month": "2024-12",
+     "value": 8.1563
+    },
+    {
+     "month": "2025-01",
+     "value": 8.4228
+    },
+    {
+     "month": "2025-02",
+     "value": 7.8231
+    },
+    {
+     "month": "2025-03",
+     "value": 7.6973
+    },
+    {
+     "month": "2025-04",
+     "value": 9.7082
+    },
+    {
+     "month": "2025-05",
+     "value": 10.8272
+    },
+    {
+     "month": "2025-06",
+     "value": 13.3344
+    },
+    {
+     "month": "2025-07",
+     "value": 12.5147
+    },
+    {
+     "month": "2025-08",
+     "value": 11.4767
+    },
+    {
+     "month": "2025-09",
+     "value": 9.754
+    },
+    {
+     "month": "2025-10",
+     "value": 7.9798
+    },
+    {
+     "month": "2025-11",
+     "value": 7.4942
+    },
+    {
+     "month": "2025-12",
+     "value": 7.9911
+    },
+    {
+     "month": "2026-01",
+     "value": 7.7387
+    },
+    {
+     "month": "2026-02",
+     "value": 7.1493
+    },
+    {
+     "month": "2026-03",
+     "value": 7.6319
+    },
+    {
+     "month": "2026-04",
+     "value": 9.0786
+    },
+    {
+     "month": "2026-05",
+     "value": 12.7751
+    },
+    {
+     "month": "2026-06",
+     "value": 15.4233
+    },
+    {
+     "month": "2026-07",
+     "value": 13.4234
+    },
+    {
+     "month": "2026-08",
+     "value": 12.5282
+    },
+    {
+     "month": "2026-09",
+     "value": 9.7579
+    },
+    {
+     "month": "2026-10",
+     "value": 6.8386
+    },
+    {
+     "month": "2026-11",
+     "value": 7.7407
+    }
+   ],
+   "projection": [
+    {
+     "month": "2027-01",
+     "mean": 7.7387,
+     "low80": 6.2522,
+     "high80": 9.8069
+    },
+    {
+     "month": "2027-02",
+     "mean": 7.1493,
+     "low80": 5.6627,
+     "high80": 9.2175
+    },
+    {
+     "month": "2027-03",
+     "mean": 7.6319,
+     "low80": 6.1453,
+     "high80": 9.7
+    },
+    {
+     "month": "2027-04",
+     "mean": 9.0786,
+     "low80": 7.5921,
+     "high80": 11.1468
+    },
+    {
+     "month": "2027-05",
+     "mean": 12.7751,
+     "low80": 11.2886,
+     "high80": 14.8433
+    },
+    {
+     "month": "2027-06",
+     "mean": 15.4233,
+     "low80": 13.9368,
+     "high80": 17.4915
+    },
+    {
+     "month": "2027-07",
+     "mean": 13.4234,
+     "low80": 11.9369,
+     "high80": 15.4916
+    },
+    {
+     "month": "2027-08",
+     "mean": 12.5282,
+     "low80": 11.0417,
+     "high80": 14.5964
+    },
+    {
+     "month": "2027-09",
+     "mean": 9.7579,
+     "low80": 8.2714,
+     "high80": 11.8261
+    },
+    {
+     "month": "2027-10",
+     "mean": 6.8386,
+     "low80": 5.352,
+     "high80": 8.9068
+    },
+    {
+     "month": "2027-11",
+     "mean": 7.7407,
+     "low80": 6.2542,
+     "high80": 9.8089
+    },
+    {
+     "month": "2027-12",
+     "mean": 7.9911,
+     "low80": 6.5046,
+     "high80": 10.0593
+    },
+    {
+     "month": "2028-01",
+     "mean": 7.7387,
+     "low80": 6.2522,
+     "high80": 9.8069
+    },
+    {
+     "month": "2028-02",
+     "mean": 7.1493,
+     "low80": 5.6627,
+     "high80": 9.2175
+    },
+    {
+     "month": "2028-03",
+     "mean": 7.6319,
+     "low80": 6.1453,
+     "high80": 9.7
+    },
+    {
+     "month": "2028-04",
+     "mean": 9.0786,
+     "low80": 7.5921,
+     "high80": 11.1468
+    },
+    {
+     "month": "2028-05",
+     "mean": 12.7751,
+     "low80": 11.2886,
+     "high80": 14.8433
+    },
+    {
+     "month": "2028-06",
+     "mean": 15.4233,
+     "low80": 13.9368,
+     "high80": 17.4915
+    },
+    {
+     "month": "2028-07",
+     "mean": 13.4234,
+     "low80": 11.9369,
+     "high80": 15.4916
+    },
+    {
+     "month": "2028-08",
+     "mean": 12.5282,
+     "low80": 11.0417,
+     "high80": 14.5964
+    },
+    {
+     "month": "2028-09",
+     "mean": 9.7579,
+     "low80": 8.2714,
+     "high80": 11.8261
+    },
+    {
+     "month": "2028-10",
+     "mean": 6.8386,
+     "low80": 5.352,
+     "high80": 8.9068
+    },
+    {
+     "month": "2028-11",
+     "mean": 7.7407,
+     "low80": 6.2542,
+     "high80": 9.8089
+    },
+    {
+     "month": "2028-12",
+     "mean": 7.9911,
+     "low80": 6.5046,
+     "high80": 10.0593
+    }
+   ]
+  }
+ },
+ "ground_outlook": [
+  {
+   "month": "2027-01",
+   "ground_aqi_2026": null,
+   "aqi_expected": null,
+   "aqi_low": null,
+   "aqi_high": null,
+   "ground_pm2_5_2026": null,
+   "pm2_5_low": null,
+   "pm2_5_high": null,
+   "year_to_year_variation_pct": 10.8,
+   "note": "no 2026 ground baseline (1 days measured)",
+   "category_expected": null,
+   "category_high": null
+  },
+  {
+   "month": "2027-02",
+   "ground_aqi_2026": 153.5,
+   "aqi_expected": 153.5,
+   "aqi_low": 115.3,
+   "aqi_high": 191.7,
+   "ground_pm2_5_2026": 72.9,
+   "pm2_5_low": 54.8,
+   "pm2_5_high": 91.1,
+   "year_to_year_variation_pct": 24.9,
+   "note": "",
+   "category_expected": "Moderate",
+   "category_high": "Moderate"
+  },
+  {
+   "month": "2027-03",
+   "ground_aqi_2026": 106.8,
+   "aqi_expected": 106.8,
+   "aqi_low": 92.4,
+   "aqi_high": 121.3,
+   "ground_pm2_5_2026": 49.5,
+   "pm2_5_low": 42.8,
+   "pm2_5_high": 56.2,
+   "year_to_year_variation_pct": 13.6,
+   "note": "",
+   "category_expected": "Moderate",
+   "category_high": "Moderate"
+  },
+  {
+   "month": "2027-04",
+   "ground_aqi_2026": 111.9,
+   "aqi_expected": 111.9,
+   "aqi_low": 103.1,
+   "aqi_high": 120.8,
+   "ground_pm2_5_2026": 51.9,
+   "pm2_5_low": 47.8,
+   "pm2_5_high": 56.1,
+   "year_to_year_variation_pct": 7.9,
+   "note": "",
+   "category_expected": "Moderate",
+   "category_high": "Moderate"
+  },
+  {
+   "month": "2027-05",
+   "ground_aqi_2026": 99.0,
+   "aqi_expected": 99.0,
+   "aqi_low": 88.1,
+   "aqi_high": 109.8,
+   "ground_pm2_5_2026": 43.4,
+   "pm2_5_low": 38.7,
+   "pm2_5_high": 48.2,
+   "year_to_year_variation_pct": 11.0,
+   "note": "",
+   "category_expected": "Satisfactory",
+   "category_high": "Moderate"
+  },
+  {
+   "month": "2027-06",
+   "ground_aqi_2026": 87.6,
+   "aqi_expected": 87.6,
+   "aqi_low": 71.6,
+   "aqi_high": 103.7,
+   "ground_pm2_5_2026": 32.1,
+   "pm2_5_low": 26.2,
+   "pm2_5_high": 37.9,
+   "year_to_year_variation_pct": 18.3,
+   "note": "",
+   "category_expected": "Satisfactory",
+   "category_high": "Moderate"
+  },
+  {
+   "month": "2027-07",
+   "ground_aqi_2026": 94.5,
+   "aqi_expected": 94.5,
+   "aqi_low": 83.3,
+   "aqi_high": 105.6,
+   "ground_pm2_5_2026": 28.8,
+   "pm2_5_low": 25.4,
+   "pm2_5_high": 32.2,
+   "year_to_year_variation_pct": 11.8,
+   "note": "",
+   "category_expected": "Satisfactory",
+   "category_high": "Moderate"
+  },
+  {
+   "month": "2027-08",
+   "ground_aqi_2026": 79.0,
+   "aqi_expected": 79.0,
+   "aqi_low": 68.2,
+   "aqi_high": 89.7,
+   "ground_pm2_5_2026": 27.2,
+   "pm2_5_low": 23.5,
+   "pm2_5_high": 31.0,
+   "year_to_year_variation_pct": 13.6,
+   "note": "",
+   "category_expected": "Satisfactory",
+   "category_high": "Satisfactory"
+  },
+  {
+   "month": "2027-09",
+   "ground_aqi_2026": 87.3,
+   "aqi_expected": 87.3,
+   "aqi_low": 74.7,
+   "aqi_high": 100.0,
+   "ground_pm2_5_2026": 27.7,
+   "pm2_5_low": 23.7,
+   "pm2_5_high": 31.7,
+   "year_to_year_variation_pct": 14.5,
+   "note": "",
+   "category_expected": "Satisfactory",
+   "category_high": "Satisfactory"
+  },
+  {
+   "month": "2027-10",
+   "ground_aqi_2026": 110.8,
+   "aqi_expected": 110.8,
+   "aqi_low": 105.1,
+   "aqi_high": 116.5,
+   "ground_pm2_5_2026": 52.1,
+   "pm2_5_low": 49.4,
+   "pm2_5_high": 54.8,
+   "year_to_year_variation_pct": 5.2,
+   "note": "",
+   "category_expected": "Moderate",
+   "category_high": "Moderate"
+  },
+  {
+   "month": "2027-11",
+   "ground_aqi_2026": 131.2,
+   "aqi_expected": 131.2,
+   "aqi_low": 116.4,
+   "aqi_high": 146.1,
+   "ground_pm2_5_2026": 62.0,
+   "pm2_5_low": 55.0,
+   "pm2_5_high": 69.0,
+   "year_to_year_variation_pct": 11.3,
+   "note": "",
+   "category_expected": "Moderate",
+   "category_high": "Moderate"
+  },
+  {
+   "month": "2027-12",
+   "ground_aqi_2026": 123.5,
+   "aqi_expected": 123.5,
+   "aqi_low": 104.0,
+   "aqi_high": 143.1,
+   "ground_pm2_5_2026": 66.7,
+   "pm2_5_low": 56.1,
+   "pm2_5_high": 77.3,
+   "year_to_year_variation_pct": 15.9,
+   "note": "",
+   "category_expected": "Moderate",
+   "category_high": "Moderate"
+  },
+  {
+   "month": "2028-01",
+   "ground_aqi_2026": null,
+   "aqi_expected": null,
+   "aqi_low": null,
+   "aqi_high": null,
+   "ground_pm2_5_2026": null,
+   "pm2_5_low": null,
+   "pm2_5_high": null,
+   "year_to_year_variation_pct": 10.8,
+   "note": "no 2026 ground baseline (1 days measured)",
+   "category_expected": null,
+   "category_high": null
+  },
+  {
+   "month": "2028-02",
+   "ground_aqi_2026": 153.5,
+   "aqi_expected": 153.5,
+   "aqi_low": 115.3,
+   "aqi_high": 191.7,
+   "ground_pm2_5_2026": 72.9,
+   "pm2_5_low": 54.8,
+   "pm2_5_high": 91.1,
+   "year_to_year_variation_pct": 24.9,
+   "note": "",
+   "category_expected": "Moderate",
+   "category_high": "Moderate"
+  },
+  {
+   "month": "2028-03",
+   "ground_aqi_2026": 106.8,
+   "aqi_expected": 106.8,
+   "aqi_low": 92.4,
+   "aqi_high": 121.3,
+   "ground_pm2_5_2026": 49.5,
+   "pm2_5_low": 42.8,
+   "pm2_5_high": 56.2,
+   "year_to_year_variation_pct": 13.6,
+   "note": "",
+   "category_expected": "Moderate",
+   "category_high": "Moderate"
+  },
+  {
+   "month": "2028-04",
+   "ground_aqi_2026": 111.9,
+   "aqi_expected": 111.9,
+   "aqi_low": 103.1,
+   "aqi_high": 120.8,
+   "ground_pm2_5_2026": 51.9,
+   "pm2_5_low": 47.8,
+   "pm2_5_high": 56.1,
+   "year_to_year_variation_pct": 7.9,
+   "note": "",
+   "category_expected": "Moderate",
+   "category_high": "Moderate"
+  },
+  {
+   "month": "2028-05",
+   "ground_aqi_2026": 99.0,
+   "aqi_expected": 99.0,
+   "aqi_low": 88.1,
+   "aqi_high": 109.8,
+   "ground_pm2_5_2026": 43.4,
+   "pm2_5_low": 38.7,
+   "pm2_5_high": 48.2,
+   "year_to_year_variation_pct": 11.0,
+   "note": "",
+   "category_expected": "Satisfactory",
+   "category_high": "Moderate"
+  },
+  {
+   "month": "2028-06",
+   "ground_aqi_2026": 87.6,
+   "aqi_expected": 87.6,
+   "aqi_low": 71.6,
+   "aqi_high": 103.7,
+   "ground_pm2_5_2026": 32.1,
+   "pm2_5_low": 26.2,
+   "pm2_5_high": 37.9,
+   "year_to_year_variation_pct": 18.3,
+   "note": "",
+   "category_expected": "Satisfactory",
+   "category_high": "Moderate"
+  },
+  {
+   "month": "2028-07",
+   "ground_aqi_2026": 94.5,
+   "aqi_expected": 94.5,
+   "aqi_low": 83.3,
+   "aqi_high": 105.6,
+   "ground_pm2_5_2026": 28.8,
+   "pm2_5_low": 25.4,
+   "pm2_5_high": 32.2,
+   "year_to_year_variation_pct": 11.8,
+   "note": "",
+   "category_expected": "Satisfactory",
+   "category_high": "Moderate"
+  },
+  {
+   "month": "2028-08",
+   "ground_aqi_2026": 79.0,
+   "aqi_expected": 79.0,
+   "aqi_low": 68.2,
+   "aqi_high": 89.7,
+   "ground_pm2_5_2026": 27.2,
+   "pm2_5_low": 23.5,
+   "pm2_5_high": 31.0,
+   "year_to_year_variation_pct": 13.6,
+   "note": "",
+   "category_expected": "Satisfactory",
+   "category_high": "Satisfactory"
+  },
+  {
+   "month": "2028-09",
+   "ground_aqi_2026": 87.3,
+   "aqi_expected": 87.3,
+   "aqi_low": 74.7,
+   "aqi_high": 100.0,
+   "ground_pm2_5_2026": 27.7,
+   "pm2_5_low": 23.7,
+   "pm2_5_high": 31.7,
+   "year_to_year_variation_pct": 14.5,
+   "note": "",
+   "category_expected": "Satisfactory",
+   "category_high": "Satisfactory"
+  },
+  {
+   "month": "2028-10",
+   "ground_aqi_2026": 110.8,
+   "aqi_expected": 110.8,
+   "aqi_low": 105.1,
+   "aqi_high": 116.5,
+   "ground_pm2_5_2026": 52.1,
+   "pm2_5_low": 49.4,
+   "pm2_5_high": 54.8,
+   "year_to_year_variation_pct": 5.2,
+   "note": "",
+   "category_expected": "Moderate",
+   "category_high": "Moderate"
+  },
+  {
+   "month": "2028-11",
+   "ground_aqi_2026": 131.2,
+   "aqi_expected": 131.2,
+   "aqi_low": 116.4,
+   "aqi_high": 146.1,
+   "ground_pm2_5_2026": 62.0,
+   "pm2_5_low": 55.0,
+   "pm2_5_high": 69.0,
+   "year_to_year_variation_pct": 11.3,
+   "note": "",
+   "category_expected": "Moderate",
+   "category_high": "Moderate"
+  },
+  {
+   "month": "2028-12",
+   "ground_aqi_2026": 123.5,
+   "aqi_expected": 123.5,
+   "aqi_low": 104.0,
+   "aqi_high": 143.1,
+   "ground_pm2_5_2026": 66.7,
+   "pm2_5_low": 56.1,
+   "pm2_5_high": 77.3,
+   "year_to_year_variation_pct": 15.9,
+   "note": "",
+   "category_expected": "Moderate",
+   "category_high": "Moderate"
+  }
+ ]
+}

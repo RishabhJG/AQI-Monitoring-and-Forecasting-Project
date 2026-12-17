@@ -445,12 +445,313 @@ function renderData(D) {
   });
 }
 
+/* ======================================================== shared bits for the new views */
+/* horizontal % bars: items [{answer, pct, n}] */
+function hbars(items, { color = "var(--blue)", max = 100, highlight = [], note = (x) => `${fmt(x.pct)} %` } = {}) {
+  return `<div class="hbars">${items.map((x) => `<div class="hb ${highlight.includes(x.answer ?? x.group) ? "hi" : ""}">
+    <span class="hb-l">${esc(x.answer ?? x.group)}</span>
+    <span class="hb-t"><span class="hb-f" style="width:${Math.min(100, (100 * x.pct) / max)}%;background:${color}"></span></span>
+    <span class="hb-v">${note(x)}</span></div>`).join("")}</div>`;
+}
+/* one 100 % stacked bar with a legend: parts [{answer, pct}], colours aligned */
+function stack100(label, parts, colors) {
+  return `<div class="s100"><span class="s100-l">${esc(label)}</span><span class="s100-bar">${parts.map((p, i) => p.pct > 0 ? `<span style="width:${p.pct}%;background:${colors[i]}" title="${esc(p.answer)} ${fmt(p.pct)} %">${p.pct >= 7 ? `${fmt(p.pct)}%` : ""}</span>` : "").join("")}</span></div>`;
+}
+const stackLegend = (parts, colors) => legend(parts.map((p, i) => [colors[i], p.answer, true]));
+const pval = (ct) => `<span class="pv ${ct.significant ? "sig" : ""}">${ct.significant ? "Significant" : "Not significant"} · p = ${ct.p_value}</span>`;
+const conclusion = (text) => `<p class="concl"><b>→</b> ${text}</p>`;
+const findPct = (arr, ans) => (arr.find((x) => x.answer === ans) || {}).pct;
+
+/* ======================================================== ON GROUND SURVEY */
+function renderSurvey(S) {
+  const pc = S.perception, ct = S.crosstabs, fr = S.frequency;
+  const RATE = ["Very good", "Good", "Average", "Bad", "Very bad", "Not sure"];
+  const RATE_C = ["var(--c-good)", "var(--c-sat)", "var(--c-mod)", "var(--c-poor)", "var(--c-vpoor)", "var(--g2)"];
+  const FREQ_C = ["var(--g7)", "var(--g5)", "var(--g3)", "var(--g2)", "var(--g0)"];
+  const order = (arr, keys) => keys.map((k) => arr.find((x) => x.answer === k) || { answer: k, pct: 0 });
+  const dist = (rows) => rows.map((r) => ({ ...r, group: `${r.group} (n=${r.n})` }));
+  const aqiAw = S.awareness.aqi, pmAw = S.awareness.pm25;
+  const symptomsShown = S.health.filter((h) => !["None of these", "Prefer not to answer"].includes(h.answer));
+
+  $("#view-survey").innerHTML = `
+  <div class="page-head"><div><h1 id="survey-title">On ground survey</h1>
+    <p>What ${S.survey.responses} households in Vasna–Bhayli told our ${S.survey.surveyors} surveyors on 8–9 Dec 2026, set against what the instruments measure.</p></div></div>
+  <div class="readouts four">
+    <div class="readout"><span class="v">${fmt(pc.good_before_pct)}→${fmt(pc.good_now_pct)}%</span><span class="t">Rate the air good</span><span class="d">a few years ago → now</span></div>
+    <div class="readout"><span class="v">${fmt(findPct(fr.freq_dust, "Daily"))}%</span><span class="t">See dust every day</span><span class="d">another ${fmt(findPct(fr.freq_dust, "Often"))} % often</span></div>
+    <div class="readout"><span class="v">${fmt(S.respiratory_pct)}%</span><span class="t">Cough, wheeze or throat trouble</span><span class="d">in the household</span></div>
+    <div class="readout"><span class="v">${fmt(findPct(aqiAw, "Check it regularly"))}%</span><span class="t">Check the AQI regularly</span><span class="d">${fmt(findPct(aqiAw, "Never heard of it"))} % never heard of it</span></div>
+  </div>
+  ${sheet("Then vs now", `How residents rate their locality's air · ${pc.n_rated_both} rated both`, `
+    ${stack100("A few years ago", order(S.perception.before, RATE), RATE_C)}
+    ${stack100("Now", order(S.perception.now, RATE), RATE_C)}
+    ${stackLegend(order(S.perception.now, RATE), RATE_C)}
+    ${conclusion(`<b>${fmt(pc.worse_pct)} %</b> rate the air worse than a few years ago, ${fmt(pc.same_pct)} % the same, ${fmt(pc.better_pct)} % better. "Bad" or "very bad" went from ${fmt(pc.bad_before_pct)} % to <b>${fmt(pc.bad_now_pct)} %</b>.`)}
+    <p class="small muted" style="margin-top:6px">City-scale satellite and model records show no clear pollution trend since 2022 (see Outlook). The worsening people feel is most likely local: dust and traffic right next to homes.</p>`)}
+  <div class="split">
+    ${sheet("What residents blame", "Major sources, select all that apply", hbars(S.sources, { highlight: ["Vehicle emissions", "Construction dust", "Road dust"] }) +
+      conclusion("Residents and instruments agree: <b>traffic</b> (CO sets the CPCB AQI on 55 % of days) and <b>dust</b> (PM10 is about 2.1 × PM2.5, Bhayli is the city's #1 construction hotspot)."))}
+    ${sheet("Is traffic growing?", "Vehicle traffic and smoke vs 2–3 years ago", hbars(S.traffic_change, { color: "var(--g6)" }) +
+      conclusion(`<b>${fmt(findPct(S.traffic_change, "Much more") + findPct(S.traffic_change, "Slightly more"))} %</b> see more traffic. New-vehicle registrations in Vadodara stay at their highest level.`))}
+  </div>
+  <div class="split">
+    ${sheet("Living next to construction", "Households seeing dust every day, by distance to the nearest site", hbars(dist(ct.daily_dust_by_construction_distance.rows), { color: "var(--c-poor)" }) +
+      `<div style="margin-top:8px">${pval(ct.daily_dust_by_construction_distance)}</div>` +
+      conclusion(`Within 100 m of a site, <b>${fmt(ct.daily_dust_by_construction_distance.rows[0].pct)} %</b> see dust daily, against ${fmt(ct.daily_dust_by_construction_distance.rows[ct.daily_dust_by_construction_distance.rows.length - 1].pct)} % with no site nearby.`))}
+    ${sheet("How fast dust comes back", "After cleaning window sills or parked vehicles", hbars(S.dust_settles, { color: "var(--g6)" }) +
+      `<div style="margin-top:14px" class="label">Same day, by distance to construction</div>` + hbars(dist(ct.same_day_dust_by_construction_distance.rows), { color: "var(--c-poor)" }) +
+      `<div style="margin-top:8px">${pval(ct.same_day_dust_by_construction_distance)}</div>`)}
+  </div>
+  <div class="split">
+    ${sheet("Health effects", "Problems faced in the family, select all that apply", hbars(symptomsShown, { color: "var(--c-vpoor)" }) +
+      `<p class="small muted" style="margin-top:8px">${fmt(findPct(S.health, "None of these"))} % reported none; ${fmt(findPct(S.health, "Prefer not to answer"))} % preferred not to answer.</p>`)}
+    ${sheet("Near a main road", "Any respiratory symptom, by distance to the main road", hbars(dist(ct.symptoms_by_road_distance.rows), { color: "var(--c-vpoor)" }) +
+      `<div style="margin-top:8px">${pval(ct.symptoms_by_road_distance)}</div>` +
+      conclusion("Homes within 500 m of a main road report breathing symptoms more often. The far groups are small, so read them as a direction, not an exact rate."))}
+  </div>
+  <div class="split">
+    ${sheet("When it's worst", "Time of day residents notice more dust or pollution", hbars(S.time_of_day, { highlight: ["Evening"] }) +
+      conclusion("The evening peak matches the CPCB station: PM10 and NO₂ peak at 8–10 pm, when traffic is heavy and the air near the ground is still."))}
+    ${sheet("Festivals", "When pollution rises, select all that apply", hbars(S.festivals, { highlight: ["Diwali"] }) +
+      conclusion(`<b>${fmt(findPct(S.festivals, "Diwali"))} %</b> name Diwali. CPCB measured ground PM2.5 at about twice the normal level at Diwali 2026.`))}
+  </div>
+  <div class="split">
+    ${sheet("Do people know the numbers?", "Awareness of AQI and PM2.5", `
+      ${stack100("AQI", aqiAw, ["var(--blue)", "var(--g4)", "var(--g3)", "var(--g2)"])}${stackLegend(aqiAw, ["var(--blue)", "var(--g4)", "var(--g3)", "var(--g2)"])}
+      <div style="height:14px"></div>
+      ${stack100("PM2.5", pmAw, ["var(--blue)", "var(--g3)", "var(--g2)"])}${stackLegend(pmAw, ["var(--blue)", "var(--g3)", "var(--g2)"])}
+      ${conclusion(`Only <b>${fmt(findPct(aqiAw, "Check it regularly"))} %</b> check the AQI regularly and ${fmt(findPct(pmAw, "No"))} % have never heard of PM2.5. A daily, simple forecast message would reach most homes for the first time.`)}`)}
+    ${sheet("How people protect themselves", "Measures taken, select all that apply", hbars(S.measures, { color: "var(--g6)", highlight: ["No specific measures"] }) +
+      conclusion(`<b>${fmt(findPct(S.measures, "No specific measures"))} %</b> take no step at all, and only ${fmt(findPct(S.measures, "Air purifier"))} % use a purifier.`))}
+  </div>
+  <div class="split">
+    ${sheet("What residents want done", "The one action that would help the area most", hbars(S.best_action, { highlight: ["Covering construction sites", "Planting more trees"] }) +
+      conclusion("Covering construction sites and planting trees tie for first place, then road cleaning. All three target dust, the problem residents see every day."))}
+    ${sheet("How it affects daily life", "Share answering 'a lot' or 'moderately'", hbars([
+      { answer: "Keeping windows and doors closed", pct: findPct(S.effects.eff_windows, "A lot") + findPct(S.effects.eff_windows, "Moderately") },
+      { answer: "Avoiding outdoor activities", pct: findPct(S.effects.eff_outdoor, "A lot") + findPct(S.effects.eff_outdoor, "Moderately") },
+      { answer: "Comfort at home", pct: findPct(S.effects.eff_comfort, "A lot") + findPct(S.effects.eff_comfort, "Moderately") },
+    ], { color: "var(--g6)" }) + `<div style="margin-top:14px" class="label">Greenery near home</div>` + hbars(S.greenery, { color: "var(--c-good)" }))}
+  </div>
+  ${sheet("Conclusions", "Simple takeaways for the remedy module", `<div class="prose">
+    <p><b>1. Dust is the everyday problem.</b> Half the homes see it daily, and it's strongly tied to living near a construction site. Site covering, sprinkling and road cleaning are what residents ask for, and what the data supports.</p>
+    <p><b>2. Traffic is the other half.</b> Most residents see more traffic, homes near main roads report more symptoms, and the CPCB station is CO-led with rush-hour peaks.</p>
+    <p><b>3. People feel a big decline that city-wide data doesn't show.</b> The local, close-to-home sources above are the likely reason. A low-cost sensor in Bhayli would settle it.</p>
+    <p><b>4. Awareness is the cheapest win.</b> Few people check the AQI and a third take no precautions. Simple daily guidance (see Outlook &amp; remedies) can change that.</p></div>`)}
+  ${sheet("Who answered", `${S.survey.responses} households · ${esc(S.survey.note)}`, `<div class="split three flat">
+    <div><div class="label">Area (from the written locality)</div>${hbars(S.survey.zones.map((z) => ({ ...z })), { color: "var(--g4)", max: Math.max(...S.survey.zones.map((z) => z.pct)), note: (x) => x.n })}</div>
+    <div><div class="label">Age group</div>${hbars(S.respondents.age, { color: "var(--g4)", max: 50 })}</div>
+    <div><div class="label">Distance to a construction site</div>${hbars(S.proximity.dist_construction, { color: "var(--g4)", max: 50 })}</div></div>`)}`;
+}
+
+/* ======================================================== OUTLOOK & REMEDIES */
+function rangeBars({ w = 1200, h = 300, rows, yMax = 250, label }) {
+  // rows: [{label, v, lo, hi, cat, hatch}] -> bar per month with a low-high whisker
+  const m = { l: 44, r: 12, t: 14, b: 34 }, bw = (w - m.l - m.r) / rows.length;
+  const y = (v) => h - m.b - (Math.min(v, yMax) / yMax) * (h - m.t - m.b);
+  let s = axisY(m.l, w - m.r, y, yMax, [0, 50, 100, 150, 200, 250]);
+  s += `<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(17,20,24,.28)" stroke-width="1.5"/></pattern></defs>`;
+  rows.forEach((r, i) => {
+    const x0 = m.l + i * bw;
+    if (r.v == null) { s += `<text x="${x0 + bw / 2}" y="${y(10)}" text-anchor="middle" style="fill:var(--g4)">n/a</text>`; }
+    else {
+      const fill = (CATS[r.cat] || CATS.Moderate).fill;
+      s += `<rect x="${x0 + bw * 0.2}" y="${y(r.v)}" width="${bw * 0.6}" height="${y(0) - y(r.v)}" fill="${fill}" stroke="var(--g7)" stroke-width="1"/>`;
+      if (r.hatch) s += `<rect x="${x0 + bw * 0.2}" y="${y(r.v)}" width="${bw * 0.6}" height="${y(0) - y(r.v)}" fill="url(#hatch)"/>`;
+      if (r.lo != null) s += `<line x1="${x0 + bw / 2}" x2="${x0 + bw / 2}" y1="${y(r.hi)}" y2="${y(r.lo)}" stroke="var(--g7)" stroke-width="1.5"/><line x1="${x0 + bw / 2 - 5}" x2="${x0 + bw / 2 + 5}" y1="${y(r.hi)}" y2="${y(r.hi)}" stroke="var(--g7)" stroke-width="1.5"/><line x1="${x0 + bw / 2 - 5}" x2="${x0 + bw / 2 + 5}" y1="${y(r.lo)}" y2="${y(r.lo)}" stroke="var(--g7)" stroke-width="1.5"/>`;
+    }
+    s += `<text x="${x0 + bw / 2}" y="${h - 18}" text-anchor="middle">${esc(r.label)}</text>`;
+    if (r.year) s += `<text x="${x0 + bw / 2}" y="${h - 3}" text-anchor="middle" style="fill:var(--g7);font-weight:600">${r.year}</text>`;
+    if (r.seam) s += `<line x1="${x0}" x2="${x0}" y1="${m.t}" y2="${h - m.b}" stroke="var(--g7)" stroke-width="2"/>`;
+  });
+  s += `<line x1="${m.l}" x2="${w - m.r}" y1="${h - m.b}" y2="${h - m.b}" stroke="var(--g7)" stroke-width="1.5"/>`;
+  return svgEl(w, h, s, label);
+}
+
+function trendMini(O, key, { digits = 0, yMax } = {}) {
+  const sr = O.series[key], r = O.summary.find((x) => x.series === key);
+  const hist = sr.history, proj = sr.projection;
+  const labels = [...hist.map((p) => p.month), ...proj.map((p) => p.month)];
+  const n = hist.length;
+  const all = [...hist.map((p) => p.value), ...proj.map((p) => p.high80)];
+  const top = yMax || Math.ceil((Math.max(...all) * 1.1) / 10 ** Math.floor(Math.log10(Math.max(...all)))) * 10 ** Math.floor(Math.log10(Math.max(...all)));
+  const ticks = [0, top / 4, top / 2, (3 * top) / 4, top];
+  const chart = lineChart({ w: 560, h: 220, labels: labels.map((l) => (l.endsWith("-01") ? l.slice(0, 4) : "")), yMax: top, yTicks: ticks.map((t) => +t.toFixed(digits + (top < 2 ? 2 : 0))), xEvery: 1,
+    series: [{ values: [...hist.map((p) => p.value), ...proj.map(() => null)], color: "var(--g7)", width: 1.5 },
+      { values: [...hist.map(() => null), ...proj.map((p) => p.mean)], color: "var(--blue)", width: 2.5 },
+      { values: [...hist.map(() => null), ...proj.map((p) => p.high80)], color: "var(--blue)", width: 1, dash: "3 3" },
+      { values: [...hist.map(() => null), ...proj.map((p) => p.low80)], color: "var(--blue)", width: 1, dash: "3 3" }],
+    label: `${r.label}: monthly history and 2027–28 projection` });
+  const verdictCls = r.projection === "trend" ? "sig" : "";
+  return `<div class="mini"><div class="mini-h"><h3>${esc(r.label)}</h3><span class="pv ${verdictCls}">${esc(r.direction)}</span></div>${chart}
+    <p class="small muted">${esc(r.start)} → ${esc(r.end)} · long-term ${r.slope_pct_per_year > 0 ? "+" : ""}${fmt(r.slope_pct_per_year, 1)} %/yr (p = ${r.p_value}) · 2026 avg ${fmt(r.mean_2026, digits)} → 2028 ${fmt(r.mean_2028, digits)} ${esc(r.unit)}</p></div>`;
+}
+
+function renderOutlook({ outlook: O, remedies: R }) {
+  const g = O.ground_outlook;
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const rows = g.map((r, i) => ({ label: MON[+r.month.slice(5) - 1], year: r.month.endsWith("-01") || i === 0 ? r.month.slice(0, 4) : "", v: r.aqi_expected, lo: r.aqi_low, hi: r.aqi_high, cat: r.category_expected, seam: i === 12 }));
+  const worst = g.slice(0, 12).filter((r) => r.aqi_expected).sort((a, b) => b.aqi_expected - a.aqi_expected);
+  const verdict = (r) => r.projection === "trend" ? (r.slope_per_year > 0 ? "Rising" : "Falling") : (r.p_value < 0.05 ? "Not held" : "Flat");
+  const groups = { pollution: "Pollution", regional: "Regional reference", driver: "Driver", weather: "Weather" };
+
+  $("#view-outlook").innerHTML = `
+  <div class="page-head"><div><h1 id="outlook-title">Outlook &amp; remedies</h1><p>Where Vadodara's air is heading in 2027–28, and what residents, builders and the city can do about it.</p></div>
+    <button class="btn primary" type="button" data-ask>Ask the assistant ${SLASH}</button></div>
+  ${sheet("In short", "", `<div class="prose">${R.headline.map((t) => `<p>${esc(t)}</p>`).join("")}</div>`)}
+  ${sheet("2027–28 month by month at the CPCB station", "Expected monthly AQI · bar = 2026 level · whisker = normal year-to-year range", rangeBars({ rows, label: "Expected monthly CPCB AQI for 2027 and 2028 with year-to-year range" }) +
+    `<p class="small muted" style="margin-top:8px">No pollution series showed a trend that held up in testing, so the best estimate is the 2026 pattern measured at CPCB Bapunagar. The whiskers show how much each month varied between 2022 and 2026. January has no 2026 baseline. Worst months: ${worst.slice(0, 3).map((r) => `${MON[+r.month.slice(5) - 1]} (~${fmt(r.aqi_expected)})`).join(", ")}; cleanest: ${worst.slice(-2).reverse().map((r) => `${MON[+r.month.slice(5) - 1]} (~${fmt(r.aqi_expected)})`).join(", ")}.</p>`)}
+  ${sheet("Trend signals, 2017–2026", "A trend is projected only if it's significant AND beats 'repeat last year' in a 2025–26 test", `<div class="table-wrap"><table><thead><tr><th>Series</th><th class="hide-sm">Type</th><th class="hide-sm">Data</th><th class="num">Long-term %/yr</th><th class="num hide-sm">p</th><th>Verdict</th><th class="num hide-sm">2026</th><th class="num hide-sm">2028</th></tr></thead><tbody>
+    ${O.summary.map((r) => `<tr><td><b>${esc(r.label)}</b></td><td class="hide-sm">${groups[r.group]}</td><td class="hide-sm">${esc(r.start)} → ${esc(r.end)}</td><td class="num">${r.slope_pct_per_year > 0 ? "+" : ""}${fmt(r.slope_pct_per_year, 1)}</td><td class="num hide-sm">${r.p_value}</td><td><span class="pv ${r.projection === "trend" ? "sig" : ""}">${verdict(r)}</span></td><td class="num hide-sm">${fmt(r.mean_2026, r.mean_2026 < 2 ? 2 : 0)}</td><td class="num hide-sm">${fmt(r.mean_2028, r.mean_2028 < 2 ? 2 : 0)}</td></tr>`).join("")}</tbody></table></div>
+    <p class="small muted" style="margin-top:8px"><b>Rising/Falling</b> = trend projected. <b>Not held</b> = a long-term slope exists but didn't hold in the 2025–26 test (cycles, recent levelling), so the latest year is repeated. <b>Flat</b> = no significant slope. ${esc(O.method)}</p>`)}
+  <div class="split">${sheet("Aerosol and traffic", "Monthly history (black) and 2027–28 projection (blue, dashed = 80 % range)", trendMini(O, "merra2_aod", { digits: 2, yMax: 1.4 }) + trendMini(O, "veh_regs"))}
+    ${sheet("Construction and urban activity", "Same layout", trendMini(O, "rera_bhayli", { yMax: 140 }) + trendMini(O, "nightlight", { digits: 1 }))}</div>
+  ${sheet("Precautions by AQI level", "What to do on each kind of day · CPCB categories", `<div class="prec">${R.precautions_by_category.map((p) => `<div class="prec-row">${chip(p.category)}<span class="small muted">${esc(p.range)}</span><p>${esc(p.advice)}</p></div>`).join("")}</div>`)}
+  ${sheet("Precautions for households", "Practical steps, with the evidence behind each", `<div class="cards">${R.household_precautions.map((p, i) => `<article class="card"><span class="card-n">${String(i + 1).padStart(2, "0")}</span><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><p class="small muted ev">${esc(p.evidence)}</p></article>`).join("")}</div>`)}
+  ${sheet("Remedies by source", "Click a source for the evidence and the actions", R.remedies_by_source.map((r, i) => `<details class="rem" ${i < 2 ? "open" : ""}><summary><span class="rem-s">${esc(r.source)}</span><span class="pv ${r.priority === "High" ? "sig" : ""}">${esc(r.priority)}</span><span class="plus" aria-hidden="true"></span></summary>
+    <div class="rem-b"><div><div class="label">Evidence</div><p>${esc(r.evidence)}</p></div><div><div class="label">Actions</div><ul>${r.actions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div></div></details>`).join(""))}
+  <div class="split">${sheet("Who does what", "", `<div class="table-wrap"><table class="stack"><tbody>${R.who_does_what.map((w) => `<tr><td><b>${esc(w.who)}</b></td><td data-k="Role">${esc(w.what)}</td></tr>`).join("")}</tbody></table></div>`)}
+    ${sheet("Through the year", "", `<div class="prose"><p>${esc(R.seasonal_calendar_note)}</p><p class="small muted" style="margin-top:10px">${esc(R.basis)}</p>
+      <p style="margin-top:14px"><button class="btn" type="button" data-ask>Ask a question about this ${SLASH}</button></p></div>`)}</div>`;
+}
+
+/* ======================================================== CHAT (full page) */
+const CHAT = { messages: [], busy: false, ctrl: null, models: null };
+const SUGGEST = ["What is the AQI right now, and is it OK to go for a walk?", "Is it safe for children to play outside this week?", "Which months of 2027 will have the worst air?", "What can our housing society do about construction dust?", "Which mask should I use, and when?", "Why do residents feel the air got worse?", "Diwali precautions for someone with asthma"];
+
+/* small, safe markdown for chat answers: everything is escaped first, then
+   bold / italics / code, headings, bullet and numbered lists, tables, quotes, dividers */
+function md(text) {
+  const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[\s(])\*(?!\s)(.+?)\*(?=[\s).,;:!?]|$)/g, "$1<i>$2</i>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  const cells = (row) => row.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+  const isSep = (row) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(row);
+  const lines = text.split(/\r?\n/), out = [];
+  let list = null;
+  const close = () => { if (list) { out.push(`</${list}>`); list = null; } };
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    // table: header row, separator row, then body rows starting with "|"
+    if (line.trim().startsWith("|") && i + 1 < lines.length && isSep(lines[i + 1])) {
+      close();
+      const head = cells(line), body = [];
+      i += 2;
+      while (i < lines.length && lines[i].trim().startsWith("|")) body.push(cells(lines[i++]));
+      i--;
+      out.push(`<div class="table-wrap"><table><thead><tr>${head.map((h) => `<th>${inline(h)}</th>`).join("")}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+      continue;
+    }
+    const ul = line.match(/^\s*[-*•]\s+(.*)/), ol = line.match(/^\s*\d+[.)]\s+(.*)/), hd = line.match(/^\s*#{1,4}\s+(.*)/), bq = line.match(/^\s*>\s?(.*)/);
+    if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)) { close(); out.push("<hr>"); }
+    else if (ul || ol) { const t = ul ? "ul" : "ol"; if (list !== t) { close(); out.push(`<${t}>`); list = t; } out.push(`<li>${inline((ul || ol)[1])}</li>`); }
+    else if (hd) { close(); out.push(`<h4>${inline(hd[1])}</h4>`); }
+    else if (bq) { close(); out.push(`<blockquote>${inline(bq[1])}</blockquote>`); }
+    else if (line.trim() === "") { close(); }
+    else { close(); out.push(`<p>${inline(line)}</p>`); }
+  }
+  close();
+  return out.join("");
+}
+
+function chatRender() {
+  const log = $("#chat-log");
+  if (!CHAT.messages.length) {
+    log.innerHTML = `<div class="chat-empty"><h3>Ask about Bhayli's air</h3><p class="muted">Answers use this project's forecast, 2027–28 outlook, survey and remedies, and can check live CPCB readings, the weather forecast and the CAMS air-quality forecast.</p>
+      <div class="chips">${SUGGEST.map((q) => `<button class="filter" type="button" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div></div>`;
+    return;
+  }
+  log.innerHTML = CHAT.messages.map((m) => `<div class="msg ${m.role}${m.error ? " err" : ""}"><div class="who label">${m.role === "user" ? "You" : "Assistant"}${m.model ? ` · <span class="mdl">${esc(m.model.replace(":free", ""))}</span>` : ""}</div>
+    ${m.tools?.length ? `<div class="tools">${m.tools.map((t) => `<span class="tool-chip">✓ ${esc(t)}</span>`).join("")}</div>` : ""}
+    <div class="body">${m.role === "user" ? `<p>${esc(m.content)}</p>` : m.content ? md(m.content) : `<p class="muted typing">${m.tools?.length ? "Reading live data" : m.thinking ? "The model is reasoning" : "Waiting for a free model"} · <span data-elapsed>${Math.round((Date.now() - (m.t0 || Date.now())) / 1000)}</span> s</p>`}</div></div>`).join("");
+  log.scrollTop = log.scrollHeight;
+}
+
+async function chatModels() {
+  if (CHAT.models) return;
+  try {
+    const d = await api("/api/chat/models");
+    CHAT.models = d.models;
+    $("#chat-model").innerHTML = `<option value="">Auto (best free)</option>` + d.models.map((m) => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join("");
+    if (!d.configured) CHAT.notice = "The assistant isn't configured: add OPENROUTER_API_KEY to the project's .env and restart the dashboard.";
+  } catch { CHAT.models = null; }
+}
+
+function setBusy(b) {
+  CHAT.busy = b;
+  $("#chat-send").textContent = b ? "Stop" : "Send";
+  $("#chat-input").disabled = false;
+}
+
+async function chatSend(text) {
+  text = (text || "").trim();
+  if (!text || CHAT.busy) return;
+  CHAT.messages.push({ role: "user", content: text });
+  const reply = { role: "assistant", content: "", t0: Date.now() };
+  CHAT.messages.push(reply);
+  $("#chat-input").value = ""; autoGrow();
+  chatRender(); setBusy(true);
+  const tick = setInterval(() => { const el = document.querySelector("#chat-log [data-elapsed]"); if (el) el.textContent = Math.round((Date.now() - reply.t0) / 1000); }, 1000);
+  CHAT.ctrl = new AbortController();
+  try {
+    const history = CHAT.messages.filter((m) => m !== reply && !m.error).map(({ role, content }) => ({ role, content }));
+    const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: history, model: $("#chat-model").value || null }), signal: CHAT.ctrl.signal });
+    if (!r.ok || !r.body) throw new Error((await r.json().catch(() => ({}))).error || `Request failed (${r.status})`);
+    const reader = r.body.getReader(), dec = new TextDecoder();
+    let buf = "", pending = false;
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let i;
+      while ((i = buf.indexOf("\n")) >= 0) {
+        const line = buf.slice(0, i); buf = buf.slice(i + 1);
+        if (!line.trim()) continue;
+        const ev = JSON.parse(line);
+        if (ev.t === "delta") reply.content += ev.v;
+        else if (ev.t === "model") reply.model = ev.v;
+        else if (ev.t === "thinking") reply.thinking = true;
+        else if (ev.t === "tool") (reply.tools ||= []).push(ev.v);
+        else if (ev.t === "error") { reply.content = ev.v; reply.error = true; }
+      }
+      if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; chatRender(); }); }
+    }
+    if (!reply.content) { reply.content = "No answer came back. Try again or pick another model."; reply.error = true; }
+  } catch (e) {
+    if (e.name === "AbortError") { reply.content = (reply.content || "") + "\n\n*(stopped)*"; }
+    else { reply.content = e.message || "Something went wrong."; reply.error = true; }
+  } finally {
+    clearInterval(tick); setBusy(false); chatRender(); $("#chat-input").focus();
+  }
+}
+
+function autoGrow() { const t = $("#chat-input"); t.style.height = "auto"; t.style.height = `${Math.min(200, t.scrollHeight)}px`; }
+
+async function chatOpen(prefill) {
+  const dlg = $("#chat");
+  if (!dlg.open) dlg.showModal();
+  chatRender();
+  await chatModels();
+  if (CHAT.notice && !CHAT.messages.length) $("#chat-log").insertAdjacentHTML("afterbegin", `<div class="notice warn" style="margin-bottom:16px"><span>${esc(CHAT.notice)}</span></div>`);
+  if (prefill) { $("#chat-input").value = prefill; autoGrow(); }
+  $("#chat-input").focus();
+}
+
+$("#ask-open").onclick = () => chatOpen();
+document.addEventListener("click", (e) => { if (e.target.closest("[data-ask]")) chatOpen(); });
+$("#chat-close").onclick = () => $("#chat").close();
+$("#chat-new").onclick = () => { if (CHAT.busy) CHAT.ctrl?.abort(); CHAT.messages = []; chatRender(); $("#chat-input").focus(); };
+$("#chat-log").addEventListener("click", (e) => { const b = e.target.closest("[data-q]"); if (b) chatSend(b.dataset.q); });
+$("#chat-form").addEventListener("submit", (e) => { e.preventDefault(); if (CHAT.busy) CHAT.ctrl?.abort(); else chatSend($("#chat-input").value); });
+$("#chat-input").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (!CHAT.busy) chatSend(e.target.value); } });
+$("#chat-input").addEventListener("input", autoGrow);
+
 /* ======================================================== shell */
 const LOADERS = {
   forecast: async () => renderForecast(await api("/api/forecast")),
   live: () => loadLive(false),
   drivers: async () => renderDrivers(await api("/api/drivers")),
   data: async () => renderData(await api("/api/data")),
+  survey: async () => renderSurvey(await api("/api/survey")),
+  outlook: async () => renderOutlook(await api("/api/outlook")),
 };
 async function show(view) {
   if (!LOADERS[view]) view = "forecast";
@@ -478,6 +779,16 @@ document.addEventListener("keydown", (e) => {
 });
 $("#zoom-close").onclick = () => $("#zoom").close();
 $("#zoom").addEventListener("click", (e) => { if (e.target.id === "zoom") $("#zoom").close(); });
-window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+/* phone menu: the tabs open as a list under the top bar */
+const menuBtn = $("#menu-btn");
+const setMenu = (open) => {
+  document.body.classList.toggle("menu-open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+};
+menuBtn.onclick = () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true");
+$("#tabs").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("menu-open")) { setMenu(false); menuBtn.focus(); } });
+window.addEventListener("hashchange", () => { setMenu(false); show(location.hash.slice(1)); });
 show(location.hash.slice(1) || "forecast");
 status();

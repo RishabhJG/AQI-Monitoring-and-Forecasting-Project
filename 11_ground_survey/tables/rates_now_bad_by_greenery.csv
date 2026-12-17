@@ -1,0 +1,4 @@
+group,n,pct,p_value
+A few trees,233,39.9,0.1033
+Many trees / lots of greenery,95,40.0,0.1033
+No trees or greenery,44,56.8,0.1033

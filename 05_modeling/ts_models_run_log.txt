@@ -1,0 +1,185 @@
+aqi order=(1, 0, 0), K=2 16.07
+aqi order=(1, 0, 0), K=3 16.11
+C:\Users\hp\AppData\Local\Python\pythoncore-3.11-64\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+aqi order=(1, 0, 1), K=2 16.14
+aqi order=(1, 0, 1), K=3 16.15
+C:\Users\hp\AppData\Local\Python\pythoncore-3.11-64\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+aqi order=(2, 0, 1), K=2 16.18
+C:\Users\hp\AppData\Local\Python\pythoncore-3.11-64\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+aqi order=(2, 0, 1), K=3 16.12
+aqi order=(2, 0, 2), K=2 16.06
+aqi order=(2, 0, 2), K=3 16.12
+Seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+`Trainer.fit` stopped: `max_steps=300` reached.
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+aqi input_size=30, max_steps=300, size=default 20.7
+Seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+`Trainer.fit` stopped: `max_steps=300` reached.
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+aqi input_size=30, max_steps=300, size=small 20.0
+Seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+`Trainer.fit` stopped: `max_steps=300` reached.
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+aqi input_size=60, max_steps=300, size=small 20.21
+Seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+aqi input_size=30, max_steps=1000, size=small 19.93
+pm2_5 order=(1, 0, 0), K=2 10.3
+pm2_5 order=(1, 0, 0), K=3 10.16
+pm2_5 order=(1, 0, 1), K=2 10.38
+pm2_5 order=(1, 0, 1), K=3 10.21
+C:\Users\hp\AppData\Local\Python\pythoncore-3.11-64\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-stationary starting autoregressive parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\hp\AppData\Local\Python\pythoncore-3.11-64\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+pm2_5 order=(2, 0, 1), K=2 10.3
+C:\Users\hp\AppData\Local\Python\pythoncore-3.11-64\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-stationary starting autoregressive parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\hp\AppData\Local\Python\pythoncore-3.11-64\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+pm2_5 order=(2, 0, 1), K=3 10.13
+pm2_5 order=(2, 0, 2), K=2 10.3
+pm2_5 order=(2, 0, 2), K=3 10.14
+Seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+`Trainer.fit` stopped: `max_steps=300` reached.
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+pm2_5 input_size=30, max_steps=300, size=default 11.67
+Seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+`Trainer.fit` stopped: `max_steps=300` reached.
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+pm2_5 input_size=30, max_steps=300, size=small 11.03
+Seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+`Trainer.fit` stopped: `max_steps=300` reached.
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+pm2_5 input_size=60, max_steps=300, size=small 11.38
+Seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+pm2_5 input_size=30, max_steps=1000, size=small 11.28
+C:\Users\hp\AppData\Local\Python\pythoncore-3.11-64\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+Seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+`Trainer.fit` stopped: `max_steps=1000` reached.
+Seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+`Trainer.fit` stopped: `max_steps=1000` reached.
+Seed set to 3
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+aqi oracle done
+aqi nwp done
+C:\Users\hp\AppData\Local\Python\pythoncore-3.11-64\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-stationary starting autoregressive parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\hp\AppData\Local\Python\pythoncore-3.11-64\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+Seed set to 1
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+`Trainer.fit` stopped: `max_steps=300` reached.
+Seed set to 2
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+`Trainer.fit` stopped: `max_steps=300` reached.
+Seed set to 3
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+`Trainer.fit` stopped: `max_steps=300` reached.
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+pm2_5 oracle done
+pm2_5 nwp done
+target   model                                    setting  val_MAE
+   aqi SARIMAX                       order=(1, 0, 0), K=2    16.07
+   aqi SARIMAX                       order=(1, 0, 0), K=3    16.11
+   aqi SARIMAX                       order=(1, 0, 1), K=2    16.14
+   aqi SARIMAX                       order=(1, 0, 1), K=3    16.15
+   aqi SARIMAX                       order=(2, 0, 1), K=2    16.18
+   aqi SARIMAX                       order=(2, 0, 1), K=3    16.12
+   aqi SARIMAX                       order=(2, 0, 2), K=2    16.06
+   aqi SARIMAX                       order=(2, 0, 2), K=3    16.12
+   aqi  N-HiTS input_size=30, max_steps=300, size=default    20.70
+   aqi  N-HiTS   input_size=30, max_steps=300, size=small    20.00
+   aqi  N-HiTS   input_size=60, max_steps=300, size=small    20.21
+   aqi  N-HiTS  input_size=30, max_steps=1000, size=small    19.93
+ pm2_5 SARIMAX                       order=(1, 0, 0), K=2    10.30
+ pm2_5 SARIMAX                       order=(1, 0, 0), K=3    10.16
+ pm2_5 SARIMAX                       order=(1, 0, 1), K=2    10.38
+ pm2_5 SARIMAX                       order=(1, 0, 1), K=3    10.21
+ pm2_5 SARIMAX                       order=(2, 0, 1), K=2    10.30
+ pm2_5 SARIMAX                       order=(2, 0, 1), K=3    10.13
+ pm2_5 SARIMAX                       order=(2, 0, 2), K=2    10.30
+ pm2_5 SARIMAX                       order=(2, 0, 2), K=3    10.14
+ pm2_5  N-HiTS input_size=30, max_steps=300, size=default    11.67
+ pm2_5  N-HiTS   input_size=30, max_steps=300, size=small    11.03
+ pm2_5  N-HiTS   input_size=60, max_steps=300, size=small    11.38
+ pm2_5  N-HiTS  input_size=30, max_steps=1000, size=small    11.28
+target       model  MAE_oracle_h1-15  R2_oracle_h1-15  cat_acc_oracle_h1-15  MAE_nwp_h1-7
+   aqi    LightGBM            17.179            0.735                 0.837        19.033
+   aqi Climatology            24.152            0.525                 0.842           NaN
+   aqi Persistence            30.586            0.240                 0.736           NaN
+   aqi     SARIMAX            18.912            0.695                 0.834        19.603
+   aqi      N-HiTS            23.342            0.559                 0.792        23.142
+ pm2_5    LightGBM             8.109            0.527                 0.756         8.498
+ pm2_5 Climatology             9.096            0.415                 0.755           NaN
+ pm2_5 Persistence            11.650            0.050                 0.700           NaN
+ pm2_5     SARIMAX             8.124            0.560                 0.773         7.987
+ pm2_5      N-HiTS             9.939            0.217                 0.718         9.914
+target         model weather       MAE
+   aqi        N-HiTS     nwp 23.141995
+   aqi        N-HiTS  oracle 23.342275
+   aqi N-HiTS seed 1     nwp 23.561909
+   aqi N-HiTS seed 1  oracle 23.731452
+   aqi N-HiTS seed 2     nwp 24.183935
+   aqi N-HiTS seed 2  oracle 24.434140
+   aqi N-HiTS seed 3     nwp 23.841092
+   aqi N-HiTS seed 3  oracle 24.094644
+ pm2_5        N-HiTS     nwp  9.914291
+ pm2_5        N-HiTS  oracle  9.939168
+ pm2_5 N-HiTS seed 1     nwp 10.026604
+ pm2_5 N-HiTS seed 1  oracle 10.074401
+ pm2_5 N-HiTS seed 2     nwp 10.286890
+ pm2_5 N-HiTS seed 2  oracle 10.253278
+ pm2_5 N-HiTS seed 3     nwp  9.937893
+ pm2_5 N-HiTS seed 3  oracle 10.095110

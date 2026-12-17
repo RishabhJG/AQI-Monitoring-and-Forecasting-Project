@@ -1,0 +1,16 @@
+series,group,label,unit,start,end,months,slope_per_year,slope_pct_per_year,p_value,backtest_mae_trend,backtest_mae_flat,projection,mean_2026,mean_2027,mean_2028,direction
+cams_aqi,pollution,"CAMS AQI (model scale, ozone-led)",AQI,2022-08,2026-12,53,4.0406,3.05,0.0013,12.4817,10.839,flat (latest year repeated),139.269,139.269,139.269,"long-term rise, not projected (failed 2025-26 test)"
+cams_pm2_5,pollution,CAMS PM2.5 (model scale),µg/m³,2022-08,2026-12,53,-0.3772,-1.17,0.5323,6.0835,4.0225,flat (latest year repeated),32.816,32.816,32.816,no clear trend
+merra2_aod,pollution,Aerosol optical depth (MERRA-2),AOD,2017-01,2026-09,117,0.0095,1.63,0.0117,0.1326,0.1335,trend,0.63,0.635,0.645,rising
+s5p_no2,pollution,"NO₂ column, traffic/combustion (Sentinel-5P)",µmol/m²,2018-07,2026-11,101,0.6163,1.22,0.1278,7.8894,6.1281,flat (latest year repeated),50.359,51.282,51.282,no clear trend
+ahmedabad_aqi,regional,Ahmedabad CPCB bulletin AQI (regional reference),AQI,2017-01,2026-10,111,-6.825,-5.38,0.0,18.7321,11.8599,flat (latest year repeated),107.6,113.609,113.609,"long-term fall, not projected (failed 2025-26 test)"
+veh_regs,driver,"New vehicle registrations, Vadodara RTO",per month,2017-01,2026-09,117,330.3612,3.31,0.0235,2632.4721,2593.0,flat (latest year repeated),12300.222,13636.417,13636.417,"long-term rise, not projected (failed 2025-26 test)"
+veh_ev,driver,"New electric vehicles, Vadodara RTO",per month,2017-01,2026-09,117,116.26,35.18,0.0,199.5233,322.381,trend,1078.556,991.211,1107.657,rising
+rera_active,driver,"Active GujRERA construction projects, Vadodara",projects,2017-01,2026-12,120,51.6509,4.29,0.0,274.419,111.75,flat (latest year repeated),1234.417,1234.417,1234.417,"long-term rise, not projected (failed 2025-26 test)"
+rera_bhayli,driver,Active GujRERA projects in Bhayli (PIN 391410),projects,2017-01,2026-12,120,-3.3037,-3.87,0.0092,32.2249,21.5,flat (latest year repeated),89.417,89.417,89.417,"long-term fall, not projected (failed 2025-26 test)"
+built_share,driver,"Built-up land share, Vadodara box",%,2017-01,2026-12,120,0.7808,2.76,0.0,1.7638,0.92,flat (latest year repeated),31.6,31.6,31.6,"long-term rise, not projected (failed 2025-26 test)"
+tree_share,driver,"Tree cover share, Vadodara box",%,2017-01,2026-12,120,0.626,4.77,0.0001,3.4797,3.24,flat (latest year repeated),17.24,17.24,17.24,"long-term rise, not projected (failed 2025-26 test)"
+nightlight,driver,"Night-time lights (VIIRS), urban activity",nW/cm²/sr,2017-01,2026-09,117,0.5727,6.6,0.0,1.4748,1.6505,trend,11.399,11.919,12.493,rising
+temp,weather,Mean temperature (ERA5),°C,2017-01,2026-11,119,-0.0282,-0.1,0.2968,0.7967,0.824,flat (latest year repeated),28.653,28.047,28.047,no clear trend
+rain,weather,Rainfall (ERA5),mm/month,2017-01,2026-11,119,3.8162,4.45,0.1205,62.5164,86.0739,flat (latest year repeated),82.364,75.5,75.5,no clear trend
+wind,weather,Mean wind speed (ERA5),km/h,2017-01,2026-11,119,-0.0226,-0.24,0.4247,0.7659,0.8416,flat (latest year repeated),10.008,9.84,9.84,no clear trend

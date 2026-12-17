@@ -10,7 +10,7 @@ It reads the backend pipeline's output files **read-only**. Nothing outside this
 
 ## Run it
 ```bash
-# from the project root (needs: fastapi, uvicorn, pandas, requests, all already installed)
+# from the project root (needs: fastapi, uvicorn, pandas, requests)
 python frontend_dashboard_ui/run_dashboard.py              # opens http://127.0.0.1:8230
 python frontend_dashboard_ui/run_dashboard.py --port 9000 --no-browser
 ```
@@ -29,6 +29,22 @@ The dashboard itself never starts the pipeline, by design for the exhibition.
 | **Live stations** | CPCB Bapunagar now: AQI, pollutant sub-indices, freshness and status (Live / Last logged / Unavailable). Last 30 archived days, a station map, and the source registry, including the slot for the team API. | live call to data.gov.in (in memory only), the files above |
 | **Drivers & hotspots** | A sources → evidence → remedies table; construction (GujRERA); daily pollution cycle; dust signature; traffic (Vahan); land use; fires (ISRO Bhuvan); roads and industry; VMC tenders | `09_drivers_and_hotspots/tables/*` |
 | **Data & EDA** | Dataset catalogue (provider, role, coverage, legitimacy, why chosen, limits); every tested or rejected alternative; stage-1 accuracy; ground-data validation; 22 EDA and validation charts with explanations (click to enlarge) | `03_eda/tables/*`, `03_eda/figures/*`, `07_ground_truth_validation/*`, `05_modeling/results/test_summary.csv`, dataset `metadata.json` files |
+
+### New pages
+| Page | What it shows | Backend files it reads |
+|---|---|---|
+| **On ground survey** | 372-household survey (8–9 Dec 2026): then-vs-now rating, sources, dust vs construction distance, symptoms vs road distance, awareness, protection, wanted actions, conclusions. Surveyor names and free-text localities are not shown. | `11_ground_survey/outputs/survey_summary.json` |
+| **Outlook & remedies** | 2027–28 monthly AQI pattern at the CPCB station, tested trend signals, trend charts, precautions by AQI level, household precautions, remedies by source, who does what | `10_trend_outlook/outputs/trend_outlook.json`, `12_remedies/remedies.json` |
+
+### AI assistant (Ask AI, full page)
+- **Model:** OpenRouter, **free models only**. The server lists models at runtime and only sends ids ending in `:free` with zero listed price (up to 3 as a fallback chain; fastest first, from a 16 Dec 2026 benchmark). Pick a specific free model in the chat header, or leave it on Auto.
+- **Key:** `OPENROUTER_API_KEY` in the project's `.env` (git-ignored). It stays on the server and is never sent to the browser.
+- **What it knows:** a system message built from the project files on every question: the 15-day forecast, the 2027–28 outlook, the survey summary, the measured source evidence and the full remedies list. No personal data.
+- **Project-data tools (agent, `server/data_tools.py`):** `query_survey` (any survey question, split by another with a chi-square p-value, or filtered by an answer; anonymised responses only), `query_timeseries` (CPCB ground 2026, CAMS model and ERA5 weather 2022–26 by day/month/year), `get_table` (19 whitelisted result tables: vehicles, construction, land cover, fires, tenders, industry, hourly/monthly profiles, model accuracy, trends, 2027–28 outlook). Read-only.
+- **Chat limits:** 6 questions a minute and 60 a day per visitor, 600 a day for the whole site (`ChatLimiter` in `server/app.py`).
+- **Live tools (agent):** the model can call `get_live_cpcb_reading` (data.gov.in, with logged fallback), `get_recent_cpcb_days`, `get_weather` (Open-Meteo) and `get_cams_air_quality_forecast` (CAMS via Open-Meteo). It can make at most 4 rounds; tools used are shown as chips on the answer.
+- **Speed:** free models reason before answering, typically 7–15 s. When the preferred models are rate-limited, the fallback can take 40 s+.
+- API: `POST /api/chat` (NDJSON stream: model, thinking, tool, delta, error, done events), `GET /api/chat/models`, `GET /api/survey`, `GET /api/outlook`.
 
 ## Adding the team's real-time API
 Edit `config/sources.json`, entry `team_api`:

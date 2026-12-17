@@ -51,3 +51,33 @@ As the horizon grows, information about the past (group A) loses value. Informat
 - **No scaling for the tree models.** Trees are scale-invariant. Ridge gets a `StandardScaler` inside its pipeline.
 - **No target transform.** AQI is close to symmetric (skewness 0.34). PM2.5 is right-skewed (1.21), but tree models handle this without a log transform, and a log would bias the back-transformed mean.
 - **No static features** (population, geology, industrial inventory). They are constant for a single site, so they carry zero information in a single-site time series. See `01_data_collection/README.md`.
+
+## 5. Time-series export for statistical and deep models (`build_timeseries_dataset.py`)
+The matrices above suit tree models (one row per origin, one model per horizon). Time-series libraries (statsmodels SARIMAX, darts, Nixtla `statsforecast` / `neuralforecast`) want something else: a continuous daily series, with covariates tagged by **when they are known**. `build_timeseries_dataset.py` writes that to `output/timeseries/`. It applies no lags or windows, because the library builds its own.
+
+| File | Format | For |
+|---|---|---|
+| `ts_dataset.csv` | one row per day: targets, covariates, ground values, `split` | statsmodels, darts |
+| `ts_long.csv` | `unique_id` (`aqi`, `pm2_5`), `ds`, `y` + covariates | Nixtla |
+| `ts_schema.json` | role of every column, split counts, train-only mean/std, excluded columns and why | everyone; this is the leakage contract |
+
+**Column roles:**
+| Role | Columns | Rule |
+|---|---|---|
+| target | `aqi`, `pm2_5` (CAMS scale), `log_pm2_5` (optional) | gap-free, 1,593 days |
+| past covariate | `pm10, no2, so2, o3_8h, co_8h, dust, aerosol_optical_depth, temp_max, temp_min, wind_max, gust_max` | the value for day t is known only at the end of day t; feed lagged values only |
+| future covariate (weather) | the 11 `FUTURE_WEATHER` variables | ERA5 observed in training; from the 16-day NWP forecast at inference |
+| future covariate (calendar) | annual Fourier terms (K = 3), `dow`, `weekend`, `month`, festival flags | exact |
+| optional past covariate | `fires_25km`, `fires_100km` | 32 NaN days; Bhuvan's coverage changes across years; no gain in the ablation |
+| calibration target | `aqi_ground`, `pm2_5_ground` (CPCB Bapunagar) | NaN where missing; for stage 2 only, too short for a standalone 15-day model |
+
+**Split:** train ≤ 2025-06-30 (1,061 days), valid ≤ 2025-12-31 (184), test 2026 (348). These are the `common/config.py` dates, so the results compare directly with `05_modeling`.
+
+**Properties measured on the series (these drive the format):**
+- **AQI:** stationary in level (ADF p < 0.001, KPSS p = 0.10), so no differencing. Skew 0.34; a log makes it −0.55, so no transform.
+- **PM2.5:** skew 1.21 → −0.34 in log space; `log_pm2_5` is provided for models that assume Gaussian errors.
+- **Seasonality:**
+  - Annual seasonality is strong: STL (period 365) seasonal strength 0.64, ACF at lag 365 0.44, monthly mean AQI 72 (Aug) to 177 (Mar).
+  - Weekly seasonality is negligible: day-of-week means span 129.6–134.6.
+  - Training holds only about 2.9 annual cycles. That's too few for seasonal ARIMA with s = 365, so the annual cycle is given as Fourier terms.
+- **What the CAMS "AQI" actually is:** it equals the O3 sub-index on 97.4 % of days (r = 0.985). The ground AQI is set by CO and PM, and correlates only r = 0.59 with the CAMS AQI over the 288 overlapping days (PM2.5: r = 0.77). A model trained on `aqi` learns CAMS ozone dynamics; stage 2 maps it to the ground scale.

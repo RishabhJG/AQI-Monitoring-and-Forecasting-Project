@@ -1,0 +1,11 @@
+target,model,MAE_oracle_h1-15,R2_oracle_h1-15,cat_acc_oracle_h1-15,MAE_nwp_h1-7
+aqi,LightGBM,17.179,0.735,0.837,19.033
+aqi,Climatology,24.152,0.525,0.842,
+aqi,Persistence,30.586,0.24,0.736,
+aqi,SARIMAX,18.912,0.695,0.834,19.603
+aqi,N-HiTS,23.342,0.559,0.792,23.142
+pm2_5,LightGBM,8.109,0.527,0.756,8.498
+pm2_5,Climatology,9.096,0.415,0.755,
+pm2_5,Persistence,11.65,0.05,0.7,
+pm2_5,SARIMAX,8.124,0.56,0.773,7.987
+pm2_5,N-HiTS,9.939,0.217,0.718,9.914

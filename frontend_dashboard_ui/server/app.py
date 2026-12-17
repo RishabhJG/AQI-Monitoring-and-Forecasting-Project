@@ -3,7 +3,8 @@
 Serves the static dashboard (../web) and a read-only JSON API over the
 backend pipeline's output files. Nothing outside frontend_dashboard_ui/ is
 ever written: backend files are opened for reading only, and live API data
-is held in memory.
+is held in memory. /api/chat relays questions to OpenRouter (free models only,
+key from OPENROUTER_API_KEY in the project's .env; see assistant.py).
 
 Run from the project root or anywhere:
     python frontend_dashboard_ui/run_dashboard.py
@@ -20,14 +21,15 @@ from pathlib import Path
 
 import pandas as pd
 import requests
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 UI = Path(__file__).resolve().parents[1]
 ROOT = UI.parent                      # the KHJ230 project (backend)
 sys.path.insert(0, str(UI / "server"))
 import catalog  # noqa: E402
+import assistant  # noqa: E402
 
 WEB = UI / "web"
 SOURCES_FILE = UI / "config" / "sources.json"
@@ -47,7 +49,24 @@ P = {
     "drivers": ROOT / "09_drivers_and_hotspots" / "tables",
     "eda_tables": ROOT / "03_eda" / "tables",
     "ground_val": ROOT / "07_ground_truth_validation" / "tables",
+    "outlook": ROOT / "10_trend_outlook" / "outputs" / "trend_outlook.json",
+    "survey": ROOT / "11_ground_survey" / "outputs" / "survey_summary.json",
+    "remedies": ROOT / "12_remedies" / "remedies.json",
 }
+
+
+def load_env_file(path: Path):
+    """Read KEY=VALUE lines from the project's .env (no override of real environment variables)."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+load_env_file(ROOT / ".env")
 FIG_DIRS = {
     "eda": ROOT / "03_eda" / "figures",
     "validation": ROOT / "07_ground_truth_validation" / "figures",
@@ -59,6 +78,17 @@ PM25_BP = [(0, 30, 0, 50), (30, 60, 50, 100), (60, 90, 100, 200), (90, 120, 200,
 CATS = [(50, "Good"), (100, "Satisfactory"), (200, "Moderate"), (300, "Poor"), (400, "Very Poor"), (10 ** 9, "Severe")]
 
 app = FastAPI(title="KHJ230 AQI dashboard", docs_url="/api/docs", redoc_url=None)
+
+
+@app.middleware("http")
+async def revalidate_static(request: Request, call_next):
+    """Make browsers re-check the page, CSS and JS on every load (cheap 304 if unchanged),
+    so a deploy is never shown as new HTML with a stale cached stylesheet."""
+    response = await call_next(request)
+    path = request.url.path
+    if path == "/" or path.endswith((".html", ".css", ".js")):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
 
 
 # ------------------------------------------------------------------ helpers
@@ -337,6 +367,94 @@ def data():
         "summary_statistics": records(pd.read_csv(stats).rename(columns={"Unnamed: 0": "variable"})) if stats.exists() else [],
         "stage1_test": records(pd.read_csv(test)) if test.exists() else [],
     }
+
+
+@app.get("/api/survey")
+def survey():
+    need(P["survey"])
+    return json.loads(P["survey"].read_text(encoding="utf-8"))
+
+
+@app.get("/api/outlook")
+def outlook():
+    need(P["outlook"])
+    need(P["remedies"])
+    return {"outlook": json.loads(P["outlook"].read_text(encoding="utf-8")),
+            "remedies": json.loads(P["remedies"].read_text(encoding="utf-8"))}
+
+
+@app.get("/api/chat/models")
+def chat_models():
+    try:
+        models = assistant.free_models()
+    except requests.RequestException as e:
+        return {"configured": bool(assistant.api_key()), "models": [], "error": friendly_error(e)}
+    return {"configured": bool(assistant.api_key()), "models": models}
+
+
+class ChatLimiter:
+    """In-memory sliding-window limits for /api/chat: every question spends the project's
+    OpenRouter quota, so cap each visitor (by IP) and the whole site.
+    Behind Caddy, uvicorn takes the client IP from X-Forwarded-For (it trusts 127.0.0.1 only)."""
+    PER_IP = [(60, 6), (86400, 60)]   # (window seconds, max questions): 6 a minute, 60 a day
+    SITE_PER_DAY = 600
+
+    def __init__(self):
+        self.hits: dict[str, list[float]] = {}
+        self.site: list[float] = []
+
+    def check(self, ip: str) -> str | None:
+        now = time.time()
+        self.site = [t for t in self.site if now - t < 86400]
+        mine = [t for t in self.hits.get(ip, []) if now - t < 86400]
+        if len(self.site) >= self.SITE_PER_DAY:
+            return "The assistant has reached today's limit for the whole site. Please try again tomorrow."
+        for window, cap in self.PER_IP:
+            if sum(now - t < window for t in mine) >= cap:
+                return ("Too many questions in a minute. Wait a moment and ask again." if window == 60
+                        else "You've reached today's question limit. Please try again tomorrow.")
+        mine.append(now); self.site.append(now)
+        self.hits[ip] = mine
+        if len(self.hits) > 5000:  # drop idle visitors so memory stays bounded
+            self.hits = {k: v for k, v in self.hits.items() if v and now - v[-1] < 86400}
+        return None
+
+
+chat_limiter = ChatLimiter()
+
+
+@app.post("/api/chat")
+async def chat(request: Request):
+    try:
+        body = await request.json()
+    except Exception:
+        raise HTTPException(400, "Body must be JSON.")
+    refused = chat_limiter.check(request.client.host if request.client else "unknown")
+    if refused:
+        return JSONResponse({"error": refused}, status_code=429, headers={"Retry-After": "60"})
+    return StreamingResponse(assistant.stream_chat(P, body.get("messages"), body.get("model"), AGENT_LIVE), media_type="application/x-ndjson")
+
+
+def agent_cpcb_live() -> dict:
+    """Live CPCB reading for the assistant: data.gov.in feed, else the last logged snapshot (labelled)."""
+    src = next((s for s in load_sources() if s.get("type") == "datagov_aqi" and s.get("enabled")), None)
+    if src:
+        try:
+            return {"status": "live from data.gov.in", **fetch_datagov(src)}
+        except Exception as e:
+            logged = latest_logged()
+            return {"status": f"live feed unavailable ({friendly_error(e)}); last logged reading", **(logged or {})}
+    return {"status": "no live source configured", **(latest_logged() or {})}
+
+
+def agent_cpcb_days(days: int) -> dict:
+    g = ground_daily().dropna(subset=["aqi"]).tail(days).reset_index()
+    g["date"] = g["date"].dt.strftime("%Y-%m-%d")
+    return {"source": "CPCB Bapunagar daily AQI (station archive; 'live' rows from the real-time feed)",
+            "days": records(g[["date", "aqi", "pm2_5", "prominent_pollutant", "aqi_category", "source"]].round(1))}
+
+
+AGENT_LIVE = {"cpcb_live": agent_cpcb_live, "cpcb_days": agent_cpcb_days}
 
 
 @app.get("/figures/{group}/{name}")

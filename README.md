@@ -28,6 +28,10 @@ Khoj 230 - AQI Monitoring and Predicting/
 ├── 07_ground_truth_validation/ CPCB data checks, CAMS vs ground comparison
 ├── 08_calibrated_forecast/    Stage 2: MOS calibration to the CPCB ground AQI
 ├── 09_drivers_and_hotspots/   driver feature tests + source evidence for the remedy module
+├── 10_trend_outlook/          2027–28 monthly trend outlook (pollution, drivers, weather; backtested)
+├── 11_ground_survey/          household survey, Vasna–Bhayli, 372 homes (Dec 2026)
+├── 12_remedies/               remedies and precautions (remedies.json, used by the dashboard and the assistant)
+├── frontend_dashboard_ui/     dashboard + AI assistant (OpenRouter free models, live-data tools)
 └── _superseded/               NASA POWER / NASA FIRMS files replaced by IMD / ISRO Bhuvan (not used)
 ```
 Each phase folder has its own **README.md**. Read them in order (01 → 05, 07 → 09, then 06) as the chapters of the report.
@@ -98,7 +102,9 @@ With real weather forecasts, the stage-1 error is MAE 15.5 at day 1, 19.2 at day
 |---|---|
 | Ground-truth calibration | ✅ Done (phases 7–8) |
 | Construction, vehicle and land-cover driver analysis | ✅ Done (phase 9). No forecast gain; used as remedy evidence. |
-| **Environmental Remedy Recommendation Module** | **Next.** Inputs are ready: the 15-day forecast plus the source evidence in `09_drivers_and_hotspots/tables/evidence.json`. |
+| **Environmental Remedy Recommendation Module** | ✅ First version: `12_remedies/remedies.json` (from phases 9–11), shown in the dashboard's *Outlook & remedies* tab and used by the AI assistant. |
+| 2-year trend outlook | ✅ `10_trend_outlook/`: no tested pollution trend; drivers (urban activity, EVs) rising |
+| On-ground survey | ✅ `11_ground_survey/`: 372 households; dust tied to construction distance, symptoms to road distance |
 | Monthly retraining of the calibration | Run `08_calibrated_forecast/train_calibration.py` as ground data accumulates |
 | Low-cost PM2.5 sensor at Bhayli (IoT) | Future. Would give a hyper-local ground truth; the stage-2 design accepts it directly. |
 | Free **data.gov.in API key** (`DATA_GOV_IN_API_KEY`) | Recommended. Regular use of the CPCB live feed; the public demo key is rate-limited. |

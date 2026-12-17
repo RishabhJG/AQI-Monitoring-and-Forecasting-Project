@@ -1,0 +1,252 @@
+{
+  "site": "Bhayli, Vadodara, Gujarat",
+  "frequency": "D",
+  "horizon_days": 15,
+  "start": "2022-08-05",
+  "end": "2026-12-14",
+  "rows": 1593,
+  "split_rule": "train <= 2025-06-30 < valid <= 2025-12-31 < test (by target date, as in 05_modeling)",
+  "split_rows": {
+    "train": 1061,
+    "valid": 184,
+    "test": 348
+  },
+  "roles": {
+    "target": [
+      "aqi",
+      "pm2_5",
+      "log_pm2_5"
+    ],
+    "past_covariate": [
+      "pm10",
+      "no2",
+      "so2",
+      "o3_8h",
+      "co_8h",
+      "dust",
+      "aerosol_optical_depth",
+      "temp_max",
+      "temp_min",
+      "wind_max",
+      "gust_max"
+    ],
+    "future_covariate_weather": [
+      "temp_mean",
+      "temp_range",
+      "rh_mean",
+      "dewpoint_mean",
+      "precip_sum",
+      "pressure_mean",
+      "cloud_mean",
+      "wind_mean",
+      "wind_u",
+      "wind_v",
+      "radiation_sum"
+    ],
+    "future_covariate_calendar": [
+      "doy_sin1",
+      "doy_cos1",
+      "doy_sin2",
+      "doy_cos2",
+      "doy_sin3",
+      "doy_cos3",
+      "dow",
+      "weekend",
+      "month",
+      "is_diwali",
+      "is_holi",
+      "is_uttarayan",
+      "is_navratri",
+      "diwali_window"
+    ],
+    "optional_past_covariate": [
+      "fires_25km",
+      "fires_100km"
+    ],
+    "calibration_target": [
+      "aqi_ground",
+      "pm2_5_ground"
+    ],
+    "meta": [
+      "split"
+    ]
+  },
+  "notes": {
+    "target_scale": "CAMS-derived CPCB NAQI. On 97 % of days it equals the O3 sub-index; ground AQI is set by CO/PM. Stage 2 (08_calibrated_forecast) maps forecasts to the ground scale.",
+    "future_weather": "ERA5 observed values here (perfect prognosis). At inference these come from the 16-day NWP forecast; real-forecast skill is lower (see 05_modeling/results/realistic_weather_eval.csv).",
+    "past_covariate": "Value for day t is known only at the end of day t. Never feed a past covariate for a target day.",
+    "scaling": "Fit any scaler on the train split only; train_stats below are provided for that.",
+    "calibration_target": "289 valid ground days from 2026-01-31; gaps left as NaN."
+  },
+  "excluded_columns": {
+    "si_pm10, si_pm2_5, si_no2, si_so2, si_o3, si_co": "deterministic transforms of the pollutants; si_o3 equals the AQI on 97 % of days",
+    "aqi_category, prominent_pollutant": "derived from the same-day target",
+    "wind_dir": "circular angle; wind_u / wind_v carry the same information"
+  },
+  "train_stats": {
+    "aqi": {
+      "mean": 133.3027,
+      "std": 47.0994
+    },
+    "pm2_5": {
+      "mean": 32.434,
+      "std": 16.9965
+    },
+    "log_pm2_5": {
+      "mean": 3.3424,
+      "std": 0.5417
+    },
+    "pm10": {
+      "mean": 50.8904,
+      "std": 22.2524
+    },
+    "no2": {
+      "mean": 21.1956,
+      "std": 12.9984
+    },
+    "so2": {
+      "mean": 12.3743,
+      "std": 5.1828
+    },
+    "o3_8h": {
+      "mean": 119.2945,
+      "std": 33.7527
+    },
+    "co_8h": {
+      "mean": 0.562,
+      "std": 0.294
+    },
+    "dust": {
+      "mean": 16.521,
+      "std": 19.4541
+    },
+    "aerosol_optical_depth": {
+      "mean": 0.4231,
+      "std": 0.2149
+    },
+    "temp_max": {
+      "mean": 33.6462,
+      "std": 4.3894
+    },
+    "temp_min": {
+      "mean": 22.4818,
+      "std": 4.4569
+    },
+    "wind_max": {
+      "mean": 4.1283,
+      "std": 1.3861
+    },
+    "gust_max": {
+      "mean": 8.2625,
+      "std": 2.6466
+    },
+    "temp_mean": {
+      "mean": 27.5728,
+      "std": 3.9825
+    },
+    "temp_range": {
+      "mean": 11.1644,
+      "std": 3.9594
+    },
+    "rh_mean": {
+      "mean": 57.7329,
+      "std": 20.5396
+    },
+    "dewpoint_mean": {
+      "mean": 16.6871,
+      "std": 6.9357
+    },
+    "precip_sum": {
+      "mean": 3.2186,
+      "std": 11.4435
+    },
+    "pressure_mean": {
+      "mean": 1005.0468,
+      "std": 5.0398
+    },
+    "cloud_mean": {
+      "mean": 36.5178,
+      "std": 36.9848
+    },
+    "wind_mean": {
+      "mean": 2.7084,
+      "std": 1.0617
+    },
+    "wind_u": {
+      "mean": 0.6839,
+      "std": 1.6513
+    },
+    "wind_v": {
+      "mean": 0.2073,
+      "std": 1.9419
+    },
+    "radiation_sum": {
+      "mean": 19.0757,
+      "std": 4.4519
+    },
+    "doy_sin1": {
+      "mean": 0.009,
+      "std": 0.7165
+    },
+    "doy_cos1": {
+      "mean": 0.0314,
+      "std": 0.6975
+    },
+    "doy_sin2": {
+      "mean": -0.0166,
+      "std": 0.711
+    },
+    "doy_cos2": {
+      "mean": -0.026,
+      "std": 0.7031
+    },
+    "doy_sin3": {
+      "mean": 0.0215,
+      "std": 0.7063
+    },
+    "doy_cos3": {
+      "mean": 0.0193,
+      "std": 0.708
+    },
+    "dow": {
+      "mean": 3.0028,
+      "std": 2.0026
+    },
+    "weekend": {
+      "mean": 0.2865,
+      "std": 0.4523
+    },
+    "month": {
+      "mean": 6.5024,
+      "std": 3.5049
+    },
+    "is_diwali": {
+      "mean": 0.0028,
+      "std": 0.0531
+    },
+    "is_holi": {
+      "mean": 0.0028,
+      "std": 0.0531
+    },
+    "is_uttarayan": {
+      "mean": 0.0028,
+      "std": 0.0531
+    },
+    "is_navratri": {
+      "mean": 0.0254,
+      "std": 0.1576
+    },
+    "diwali_window": {
+      "mean": 0.017,
+      "std": 0.1292
+    },
+    "fires_25km": {
+      "mean": 0.0029,
+      "std": 0.0535
+    },
+    "fires_100km": {
+      "mean": 2.0774,
+      "std": 6.3494
+    }
+  }
+}

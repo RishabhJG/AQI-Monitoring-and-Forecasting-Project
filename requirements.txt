@@ -9,3 +9,6 @@ matplotlib>=3.8
 seaborn>=0.13
 joblib>=1.3
 imdlib>=0.4
+neuralforecast>=3.4   # only for 05_modeling/train_timeseries_models.py (N-HiTS)
+fastapi>=0.110   # dashboard
+uvicorn>=0.29    # dashboard
